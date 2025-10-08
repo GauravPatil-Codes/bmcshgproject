@@ -45,7 +45,7 @@ export const StatsCard = ({
                 <span className={`text-sm font-medium ${trend.positive ? "text-success" : "text-destructive"}`}>
                   {trend.positive ? "↑" : "↓"} {Math.abs(trend.value)}%
                 </span>
-                <span className="text-xs text-muted-foreground">vs last month</span>
+                <span className="text-xs text-muted-foreground"> last month</span>
               </div>
             )}
           </div>
