@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { StatsCard } from "@/components/dashboard/StatsCard";
 
 // Define the TrainingSession type locally
 interface TrainingSession {
@@ -179,38 +180,45 @@ export default function TrainingPage() {
               </div>
 
               {/* Training KPIs */}
-              <div className="grid gap-4 md:grid-cols-4">
-                <KPICard
-                  title="Total Sessions"
-                  value={trainingList.length}
-                  subtitle="Scheduled and completed"
-                  icon={GraduationCap}
-                  testId="card-total-sessions"
-                />
-                <KPICard
-                  title="Total Participants"
-                  value={totalParticipants.toLocaleString()}
-                  subtitle="Enrolled across all sessions"
-                  icon={Users}
-                  testId="card-total-participants"
-                />
-                <KPICard
-                  title="Completion Rate"
-                  value={`${completionRate}%`}
-                  subtitle={`${totalCompleted} completed`}
-                  icon={TrendingUp}
-                  trend={{ value: 12, isPositive: true }}
-                  testId="card-completion-rate"
-                />
-                <KPICard
-                  title="Certifications Issued"
-                  value={totalCertified.toLocaleString()}
-                  subtitle="Across all programs"
-                  icon={Award}
-                  testId="card-certifications"
-                />
-              </div>
 
+<div className="grid gap-4 md:grid-cols-4">
+  <StatsCard
+    title="Total Sessions"
+    value={trainingList.length.toString()}
+    subtitle="Scheduled and completed"
+    icon={GraduationCap}
+    trend={{ value: 5, positive: true }}
+    variant="default"
+    // testId="card-total-sessions"
+  />
+  <StatsCard
+    title="Total Participants"
+    value={totalParticipants.toLocaleString()}
+    subtitle="Enrolled across all sessions"
+    icon={Users}
+    trend={{ value: 8, positive: true }}
+    variant="accent"
+    // testId="card-total-participants"
+  />
+  <StatsCard
+    title="Completion Rate"
+    value={`${completionRate}%`}
+    subtitle={`${totalCompleted} completed`}
+    icon={TrendingUp}
+    trend={{ value: 12, positive: true }}
+    variant="success"
+    // testId="card-completion-rate"
+  />
+  <StatsCard
+    title="Certifications Issued"
+    value={totalCertified.toLocaleString()}
+    subtitle="Across all programs"
+    icon={Award}
+    trend={{ value: 15, positive: true }}
+    variant="warning"
+    // testId="card-certifications"
+  />
+</div>
               {/* Training Sessions Table */}
               <Card>
                 <CardHeader>
