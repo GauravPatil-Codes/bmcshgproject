@@ -18,7 +18,7 @@ const Members = () => {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64">
-          <div className="container ">
+          <div className=" pt-1 ">
           <MemberDashboard/>
           </div>
         </main>

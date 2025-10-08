@@ -470,7 +470,7 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="father_husband_name">Father/Husband Name</Label>
+              <Label htmlFor="father_husband_name">SHG Name</Label>
               <Input id="father_husband_name" {...form.register("father_husband_name")} />
             </div>
 
