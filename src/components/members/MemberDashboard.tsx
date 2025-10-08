@@ -59,7 +59,7 @@ export const MemberDashboard = () => {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
+    <div className="p-1 space-y-1">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Member Dashboard</h1>
@@ -73,9 +73,9 @@ export const MemberDashboard = () => {
         </Button>
       </div>
 
-      <Card>
+      {/* <Card> */}
         <CardHeader>
-          <CardTitle>SHG Members</CardTitle>
+          {/* <CardTitle>SHG Members</CardTitle> */}
           {/* <CardDescription>
             View and manage all members of your Self Help Group
           </CardDescription> */}
@@ -86,7 +86,7 @@ export const MemberDashboard = () => {
             onAdd={handleAddMember}
           />
         </CardContent>
-      </Card>
+      {/* </Card> */}
 
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
