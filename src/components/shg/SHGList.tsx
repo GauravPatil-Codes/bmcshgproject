@@ -10,9 +10,10 @@ import { useState } from "react";
 
 interface SHGListProps {
   onEdit: (shgId: string) => void;
+  onView: (shgId: string) => void;
 }
 
-export const SHGList = ({ onEdit }: SHGListProps) => {
+export const SHGList = ({ onEdit, onView }: SHGListProps) => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const { data: shgs, isLoading } = useQuery({
@@ -107,15 +108,23 @@ export const SHGList = ({ onEdit }: SHGListProps) => {
                 <Users className="h-4 w-4 text-muted-foreground" />
                 <span>Grade: {shg.grading || "Not graded"}</span>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full gap-2"
-                onClick={() => onEdit(shg.id)}
-              >
-                <Edit className="h-4 w-4" />
-                Edit Details
-              </Button>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex-1 gap-2"
+                  onClick={() => onView(shg.id)}
+                >
+                  View Details
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onEdit(shg.id)}
+                >
+                  <Edit className="h-4 w-4" />
+                </Button>
+              </div>
             </CardContent>
           </Card>
         ))}
