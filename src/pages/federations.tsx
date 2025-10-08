@@ -37,13 +37,20 @@ type CLF = {
 };
 
 export default function FederationsPage() {
-  const { data: alfs, isLoading: alfsLoading } = useQuery<ALF[]>({
-    queryKey: ["/api/alfs"],
-  });
+const { data: alfs, isLoading: alfsLoading } = useQuery<ALF[]>({
+  queryKey: ["/api/alfs"],
+  queryFn: async () => [
+    { id: 1, alfCode: "ALF-101", alfName: "Santacruz ALF", zone: "West", performanceScore: 85, currentBalance: "20000", active: true },
+    { id: 2, alfCode: "ALF-102", alfName: "Andheri ALF", zone: "North", performanceScore: 90, currentBalance: "35000", active: true },
+  ],
+});
 
-  const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
-    queryKey: ["/api/clfs"],
-  });
+const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
+  queryKey: ["/api/clfs"],
+  queryFn: async () => [
+    { id: 1, clfName: "Mumbai CLF", registrationNumber: "CLF-MUM-001", formationDate: "2020-01-15", presidentName: "Anita Deshmukh", performanceScore: 92, federationFund: "500000" },
+  ],
+});
 
   const isLoading = alfsLoading || clfsLoading;
 
@@ -77,7 +84,7 @@ export default function FederationsPage() {
           <div className="container py-8">
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight" data-testid="text-federations-title">
+        <h1 className="text-3xl font-bold tracking-tight">
           Federation Management
         </h1>
         <p className="text-muted-foreground mt-1">
