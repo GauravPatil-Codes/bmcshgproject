@@ -155,14 +155,14 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
                   <TableBody>
                     {alfsList.map((alf) => (
                       <TableRow key={alf.id} className="hover-elevate" data-testid={`row-alf-${alf.id}`}>
-                        <TableCell className="font-mono text-sm">{alf.alfCode}</TableCell>
+                        <TableCell className="text-sm">{alf.alfCode}</TableCell>
                         <TableCell className="font-medium">{alf.alfName}</TableCell>
                         <TableCell>{alf.zone}</TableCell>
-                        <TableCell className="font-mono">--</TableCell>
+                        <TableCell className="">--</TableCell>
                         <TableCell>
-                          <span className="font-mono">{alf.performanceScore || 0}%</span>
+                          <span className="">{alf.performanceScore || 0}%</span>
                         </TableCell>
-                        <TableCell className="font-mono">
+                        <TableCell className="">
                           {alf.currentBalance ? parseFloat(alf.currentBalance).toLocaleString() : "0"}
                         </TableCell>
                         <TableCell className="text-right">
@@ -203,15 +203,15 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
                     {clfsList.map((clf) => (
                       <TableRow key={clf.id} className="hover-elevate" data-testid={`row-clf-${clf.id}`}>
                         <TableCell className="font-medium">{clf.clfName}</TableCell>
-                        <TableCell className="font-mono text-sm">{clf.registrationNumber || "--"}</TableCell>
+                        <TableCell className=" text-sm">{clf.registrationNumber || "--"}</TableCell>
                         <TableCell className="text-sm">
                           {clf.formationDate ? new Date(clf.formationDate).toLocaleDateString() : "--"}
                         </TableCell>
                         <TableCell>{clf.presidentName || "--"}</TableCell>
                         <TableCell>
-                          <span className="font-mono">{clf.performanceScore || 0}%</span>
+                          <span className="">{clf.performanceScore || 0}%</span>
                         </TableCell>
-                        <TableCell className="font-mono">
+                        <TableCell className="">
                           {clf.federationFund ? parseFloat(clf.federationFund).toLocaleString() : "0"}
                         </TableCell>
                         <TableCell className="text-right">
