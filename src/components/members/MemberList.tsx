@@ -166,7 +166,7 @@ interface Member {
   loans_received: number;
   loans_repaid: number;
   poverty_status: "BPL" | "APL";
-  zone: "NORTH" | "SOUTH" | "EAST" | "WEST";
+  zone: "ZONE1" | "ZONE2" | "ZONE3" | "ZONE4" | "ZONE5" | "ZONE6" | "ZONE7" | "ZONE8";
 }
 
 interface MemberTableProps {
@@ -204,7 +204,7 @@ export const MemberList = ({ onEdit, onAdd }: MemberTableProps) => {
       loans_received: 20000,
       loans_repaid: 15000,
       poverty_status: "APL",
-      zone: "WEST",
+      zone: "ZONE2",
     },
     {
       id: "2",
@@ -228,7 +228,7 @@ export const MemberList = ({ onEdit, onAdd }: MemberTableProps) => {
       loans_received: 15000,
       loans_repaid: 10000,
       poverty_status: "APL",
-      zone: "NORTH",
+      zone: "ZONE1",
     },
     {
       id: "3",
@@ -252,7 +252,7 @@ export const MemberList = ({ onEdit, onAdd }: MemberTableProps) => {
       loans_received: 10000,
       loans_repaid: 5000,
       poverty_status: "BPL",
-      zone: "SOUTH",
+      zone: "ZONE4",
     },
     {
       id: "4",
@@ -276,7 +276,7 @@ export const MemberList = ({ onEdit, onAdd }: MemberTableProps) => {
       loans_received: 18000,
       loans_repaid: 12000,
       poverty_status: "BPL",
-      zone: "EAST",
+      zone: "ZONE3",
     },
   ];
 
@@ -376,10 +376,14 @@ export const MemberList = ({ onEdit, onAdd }: MemberTableProps) => {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Zones</SelectItem>
-                  <SelectItem value="NORTH">North</SelectItem>
-                  <SelectItem value="SOUTH">South</SelectItem>
-                  <SelectItem value="EAST">East</SelectItem>
-                  <SelectItem value="WEST">West</SelectItem>
+                  <SelectItem value="NORTH">Zone 1</SelectItem>
+                  <SelectItem value="SOUTH">Zone 2</SelectItem>
+                  <SelectItem value="EAST">Zone 3</SelectItem>
+                  <SelectItem value="WEST">Zone 4</SelectItem>
+                  <SelectItem value="WEST">Zone 5</SelectItem>
+                  <SelectItem value="WEST">Zone 6</SelectItem>
+                  <SelectItem value="WEST">Zone 7</SelectItem>
+                  <SelectItem value="WEST">Zone 8</SelectItem>
                 </SelectContent>
               </Select>
 
