@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import logo from "@/assets/logo.png";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -37,8 +38,8 @@ const Login = () => {
       <Card className="w-full max-w-md mx-4">
         <CardHeader className="space-y-4 text-center">
           <div className="flex justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-primary">
-              <Building2 className="h-10 w-10 text-primary-foreground" />
+            <div className="flex h-17 w-17 items-center justify-center rounded-xl ">
+              <img src={logo} alt="NMMC Logo" className="h-20 w-20" />
             </div>
           </div>
           <div>

@@ -10,11 +10,16 @@ import {
   Award,
   ShoppingBag,
   BookOpen,
+  User2,
+  Group,
+  UserCogIcon,
+  UserPlus2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 const navigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
   { name: "SHG Management", href: "/shgs", icon: Users },
+  { name: "Add Members", href: "/shgmembers", icon: UserPlus2 },
   { name: "Federations", href: "/federations", icon: Building2 },
   { name: "Analytics", href: "/analytics", icon: TrendingUp },
   { name: "Training", href: "/training", icon: Calendar },

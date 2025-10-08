@@ -14,6 +14,7 @@ import Marketplace from "./pages/marketplace";
 import Training from "./pages/training";
 import Reports from "./pages/reports";
 import Settings from "./pages/settings";
+import Members from "./pages/Member";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,8 @@ const App = () => (
           <Route path="/signup" element={<Signup />} />
           <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
+          <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
+
            <Route path="/federations" element={<Federation />} />
            <Route path="/market" element={<Marketplace />} />
            <Route path="/training" element={<Training />} />
