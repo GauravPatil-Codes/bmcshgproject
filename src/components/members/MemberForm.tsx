@@ -340,11 +340,13 @@ interface MemberFormProps {
   shgId: string;
   memberId?: string | null;
   onSuccess: () => void;
-  onSubmit?: (data: MemberFormData) => Promise<void>; // Added optional onSubmit prop
+  onSubmit?: (data: MemberFormData) => Promise<void>;
 }
 
 export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormProps) => {
   const [loading, setLoading] = useState(false);
+  const [currentStep, setCurrentStep] = useState("basic");
+  const [completedSteps, setCompletedSteps] = useState<string[]>([]);
   const queryClient = useQueryClient();
 
   const form = useForm<MemberFormData>({
@@ -358,6 +360,7 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
       loans_received: 0,
       loans_repaid: 0,
     },
+    mode: "onChange",
   });
 
   useEffect(() => {
@@ -369,7 +372,6 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
   const loadMember = async () => {
     if (!memberId) return;
 
-    // If using custom onSubmit (in-memory storage), we don't load from Supabase
     if (onSubmit) {
       return;
     }
@@ -399,19 +401,102 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
         education_level: data.education_level || "",
         occupation: data.occupation || "",
       });
+      // Mark all steps as completed when editing existing member
+      setCompletedSteps(["basic", "personal", "financial"]);
+    }
+  };
+
+  // Validate current step fields
+  const validateCurrentStep = async (): Promise<boolean> => {
+    const fieldsToValidate = getStepFields(currentStep);
+    
+    let result = true;
+    
+    // Only validate if there are required fields for this step
+    if (fieldsToValidate.length > 0) {
+      result = await form.trigger(fieldsToValidate as any);
+    }
+    
+    if (result) {
+      // Mark step as completed if not already
+      if (!completedSteps.includes(currentStep)) {
+        setCompletedSteps(prev => [...prev, currentStep]);
+      }
+    } else {
+      // Remove from completed steps if validation fails
+      setCompletedSteps(prev => prev.filter(step => step !== currentStep));
+    }
+    
+    return result;
+  };
+
+  // Get required fields for each step
+  const getStepFields = (step: string): string[] => {
+    switch (step) {
+      case "basic":
+        return ["member_name", "join_date"];
+      case "personal":
+        return []; // No required fields for personal step
+      case "financial":
+        return []; // No required fields for financial step
+      default:
+        return [];
+    }
+  };
+
+  const handleNext = async () => {
+    const isValid = await validateCurrentStep();
+    
+    if (isValid) {
+      const steps = ["basic", "personal", "financial"];
+      const currentIndex = steps.indexOf(currentStep);
+      if (currentIndex < steps.length - 1) {
+        setCurrentStep(steps[currentIndex + 1]);
+        
+        // Auto-mark personal and financial steps as completed since they have no required fields
+        const nextStep = steps[currentIndex + 1];
+        if ((nextStep === "personal" || nextStep === "financial") && !completedSteps.includes(nextStep)) {
+          setCompletedSteps(prev => [...prev, nextStep]);
+        }
+      }
+    }
+  };
+
+  const handlePrevious = () => {
+    const steps = ["basic", "personal", "financial"];
+    const currentIndex = steps.indexOf(currentStep);
+    if (currentIndex > 0) {
+      setCurrentStep(steps[currentIndex - 1]);
+    }
+  };
+
+  const handleTabChange = async (value: string) => {
+    const isValid = await validateCurrentStep();
+    if (isValid) {
+      setCurrentStep(value);
+      
+      // Auto-mark personal and financial steps as completed when navigating to them
+      if ((value === "personal" || value === "financial") && !completedSteps.includes(value)) {
+        setCompletedSteps(prev => [...prev, value]);
+      }
     }
   };
 
   const handleSubmit = async (data: MemberFormData) => {
+    // Final validation before submit
+    const isValid = await form.trigger();
+    if (!isValid) {
+      toast.error("Please fix validation errors before submitting");
+      return;
+    }
+
     setLoading(true);
 
     try {
       if (onSubmit) {
-        // Use the provided onSubmit function for in-memory storage
         await onSubmit(data);
         toast.success(memberId ? "Member updated successfully" : "Member added successfully");
       } else {
-        // Original Supabase code
         const memberData: any = {
           ...data,
           shg_id: shgId,
@@ -450,13 +535,40 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
     }
   };
 
+  // Check if all steps are completed
+  const isFormComplete = completedSteps.includes("basic") && 
+                        completedSteps.includes("personal") && 
+                        completedSteps.includes("financial");
+
+  // Check if current step is valid
+  const isCurrentStepValid = async (): Promise<boolean> => {
+    const fieldsToValidate = getStepFields(currentStep);
+    if (fieldsToValidate.length === 0) return true;
+    return await form.trigger(fieldsToValidate as any);
+  };
+
   return (
     <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
-      <Tabs defaultValue="basic" className="w-full">
+      <Tabs value={currentStep} onValueChange={handleTabChange} className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="basic">Basic Info</TabsTrigger>
-          <TabsTrigger value="personal">Personal Details</TabsTrigger>
-          <TabsTrigger value="financial">Financial</TabsTrigger>
+          <TabsTrigger 
+            value="basic" 
+            className={completedSteps.includes("basic") ? "bg-green-50 text-green-700 border-green-200" : ""}
+          >
+            Basic Info {completedSteps.includes("basic") && "✓"}
+          </TabsTrigger>
+          <TabsTrigger 
+            value="personal" 
+            className={completedSteps.includes("personal") ? "bg-green-50 text-green-700 border-green-200" : ""}
+          >
+            Personal Details {completedSteps.includes("personal") && "✓"}
+          </TabsTrigger>
+          <TabsTrigger 
+            value="financial" 
+            className={completedSteps.includes("financial") ? "bg-green-50 text-green-700 border-green-200" : ""}
+          >
+            Financial {completedSteps.includes("financial") && "✓"}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="basic" className="space-y-4">
@@ -498,6 +610,9 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
             <div className="space-y-2">
               <Label htmlFor="join_date">Join Date *</Label>
               <Input id="join_date" type="date" {...form.register("join_date")} />
+              {form.formState.errors.join_date && (
+                <p className="text-sm text-destructive">{form.formState.errors.join_date.message}</p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -599,15 +714,43 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
         </TabsContent>
       </Tabs>
 
-      <div className="flex justify-end gap-2 pt-4 border-t">
-        <Button type="button" variant="outline" onClick={onSuccess}>
-          Cancel
-        </Button>
-        <Button type="submit" disabled={loading}>
-          {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          {memberId ? "Update Member" : "Add Member"}
-        </Button>
+      <div className="flex justify-between gap-2 pt-4 border-t">
+        <div>
+          {currentStep !== "basic" && (
+            <Button type="button" variant="outline" onClick={handlePrevious}>
+              Previous
+            </Button>
+          )}
+        </div>
+        
+        <div className="flex gap-2">
+          <Button type="button" variant="outline" onClick={onSuccess}>
+            Cancel
+          </Button>
+          
+          {currentStep !== "financial" ? (
+            <Button type="button" onClick={handleNext}>
+              Next
+            </Button>
+          ) : (
+            <Button 
+              type="submit" 
+              disabled={loading || !isFormComplete}
+              className={!isFormComplete ? "opacity-50 cursor-not-allowed" : ""}
+            >
+              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {memberId ? "Update Member" : "Add Member"}
+            </Button>
+          )}
+        </div>
       </div>
+
+      {/* Debug info - remove in production */}
+      {process.env.NODE_ENV === 'development' && (
+        <div className="text-xs text-gray-500 p-2 bg-gray-100 rounded">
+          Completed Steps: {completedSteps.join(", ")} | Form Complete: {isFormComplete ? "Yes" : "No"}
+        </div>
+      )}
     </form>
   );
 };
