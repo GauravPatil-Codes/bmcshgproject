@@ -10,6 +10,10 @@ import Signup from "./pages/Signup";
 import SHGManagement from "./pages/SHGManagement";
 import Federation from "./pages/federations";
 import NotFound from "./pages/NotFound";
+import Marketplace from "./pages/marketplace";
+import Training from "./pages/training";
+import Reports from "./pages/reports";
+import Settings from "./pages/settings";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +29,10 @@ const App = () => (
           <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
            <Route path="/federations" element={<Federation />} />
+           <Route path="/market" element={<Marketplace />} />
+           <Route path="/training" element={<Training />} />
+           <Route path="/reports" element={<Reports />} />
+           <Route path="/settings" element={<Settings />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
 

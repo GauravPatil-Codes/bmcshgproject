@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { StatsCard } from "@/components/dashboard/StatsCard";
 // import type { ALF, CLF } from "@shared/schema";
 type ALF = {
   id: number;
@@ -94,29 +95,31 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
 
       {/* Federation KPIs */}
       <div className="grid gap-4 md:grid-cols-3">
-        <KPICard
-          title="Total ALFs"
-          value={alfsList.length}
-          subtitle={`${activeALFs} Active Federations`}
-          icon={Building2}
-          testId="card-total-alfs"
-        />
-        <KPICard
-          title="CLF Status"
-          value={clfsList.length}
-          subtitle="City Level Federation"
-          icon={Building2}
-          testId="card-clf-count"
-        />
-        <KPICard
-          title="Average Performance"
-          value={`${avgPerformance}%`}
-          subtitle="Across all federations"
-          icon={TrendingUp}
-          trend={{ value: 5, isPositive: true }}
-          testId="card-avg-performance"
-        />
-      </div>
+  <StatsCard
+    title="Total ALFs"
+    value={alfsList.length.toString()}
+    subtitle={`${activeALFs} Active Federations`}
+    icon={Building2}
+    trend={{ value: 5, positive: true }}
+    variant="default"
+  />
+  <StatsCard
+    title="CLF Status"
+    value={clfsList.length.toString()}
+    subtitle="City Level Federation"
+    icon={Building2}
+    trend={{ value: 2, positive: true }}
+    variant="success"
+  />
+  <StatsCard
+    title="Average Performance"
+    value={`${avgPerformance}%`}
+    subtitle="Across all federations"
+    icon={TrendingUp}
+    trend={{ value: 5, positive: true }}
+    variant="accent"
+  />
+</div>
 
       {/* Federation Tabs */}
       <Tabs defaultValue="alfs" className="space-y-4">
