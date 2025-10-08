@@ -104,12 +104,15 @@ const Dashboard = () => {
       </div>
 
       {/* Dashboard Content */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-1">
         <div className="lg:col-span-2">
           <WardPerformance />
         </div>
-        <div className="space-y-6">
+        <div className="space-y-2">
           <ProgramProgress />
+        </div>
+
+        <div className="space-y-2">
           <QuickActions />
         </div>
       </div>
