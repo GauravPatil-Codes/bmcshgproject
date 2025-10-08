@@ -21,13 +21,14 @@ const navigation = [
   { name: "SHG Management", href: "/shgs", icon: Users },
   { name: "Add Members", href: "/shgmembers", icon: UserPlus2 },
   { name: "Federations", href: "/federations", icon: Building2 },
-  { name: "Analytics", href: "/analytics", icon: TrendingUp },
   { name: "Training", href: "/training", icon: Calendar },
   { name: "Market Access", href: "/market", icon: ShoppingBag },
-  { name: "Compliance", href: "/compliance", icon: Award },
-  { name: "Library", href: "/library", icon: BookOpen },
   { name: "Reports", href: "/reports", icon: FileText },
   { name: "Settings", href: "/settings", icon: Settings },
+    { name: "Compliance", href: "/compliance", icon: Award },
+  { name: "Library", href: "/library", icon: BookOpen },
+  { name: "Analytics", href: "/analytics", icon: TrendingUp },
+
 ];
 
 export const Sidebar = () => {
