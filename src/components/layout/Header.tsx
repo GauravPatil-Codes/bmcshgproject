@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NotificationPanel } from "@/components/notifications/NotificationPanel";
+import logo from "@/assets/logo.png";
 
 export const Header = () => {
   const { user, signOut } = useAuth();
@@ -16,8 +17,8 @@ export const Header = () => {
             <Menu className="h-5 w-5" />
           </Button>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-              <Building2 className="h-6 w-6 text-primary-foreground" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg ">
+             <img src={logo} alt="NMMC Logo" className="h-12 w-12" />
             </div>
             <div className="hidden md:block">
               <h1 className="text-lg font-bold leading-tight text-primary">NMMC</h1>
