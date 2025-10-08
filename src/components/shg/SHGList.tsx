@@ -351,22 +351,17 @@ export const SHGList = ({ onEdit, onView, onAddNew }: SHGListProps) => {
 
             <div className="space-y-2">
               <label className="text-sm font-medium">Zone</label>
-              <Select value={zoneFilter} onValueChange={setZoneFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Zones" />
-                </SelectTrigger>               
-                 <SelectContent>
-                  <SelectItem value="all">All Zones</SelectItem>
-                  <SelectItem value="NORTH">Zone 1</SelectItem>
-                  <SelectItem value="SOUTH">Zone 2</SelectItem>
-                  <SelectItem value="EAST">Zone 3</SelectItem>
-                  <SelectItem value="WEST">Zone 4</SelectItem>
-                  <SelectItem value="WEST">Zone 5</SelectItem>
-                  <SelectItem value="WEST">Zone 6</SelectItem>
-                  <SelectItem value="WEST">Zone 7</SelectItem>
-                  <SelectItem value="WEST">Zone 8</SelectItem>
-                </SelectContent>           
-              </Select>
+              <SelectContent position="popper" side="bottom" align="start" sideOffset={5}>
+  <SelectItem value="all">All Zones</SelectItem>
+  <SelectItem value="NORTH">Zone 1</SelectItem>
+  <SelectItem value="SOUTH">Zone 2</SelectItem>
+  <SelectItem value="EAST">Zone 3</SelectItem>
+  <SelectItem value="WEST">Zone 4</SelectItem>
+  <SelectItem value="WEST">Zone 5</SelectItem>
+  <SelectItem value="WEST">Zone 6</SelectItem>
+  <SelectItem value="WEST">Zone 7</SelectItem>
+  <SelectItem value="WEST">Zone 8</SelectItem>
+</SelectContent>
             </div>
 
             <div className="space-y-2">
