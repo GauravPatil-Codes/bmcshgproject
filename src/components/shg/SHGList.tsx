@@ -189,7 +189,7 @@ const DUMMY_SHG_DATA = [
     id: "1",
     shg_name: "Asha Mahila Bachat Gat",
     shg_code: "SHG001",
-    zone: "Andheri West",
+    zone: "Zone 1",
     ward: "12",
     status: "ACTIVE",
     formation_date: "2023-01-15",
@@ -200,7 +200,7 @@ const DUMMY_SHG_DATA = [
     id: "2",
     shg_name: "Gaytri Mahila Bachat Gat",
     shg_code: "SHG002",
-    zone: "Thane",
+    zone: "Zone 2",
     ward: "8",
     status: "ACTIVE",
     formation_date: "2022-08-22",
@@ -211,7 +211,7 @@ const DUMMY_SHG_DATA = [
     id: "3",
     shg_name: "Sakhi Mahila Bachat Gat",
     shg_code: "SHG003",
-    zone: "Andheri East",
+    zone: "Zone 3",
     ward: "15",
     status: "ACTIVE",
     formation_date: "2021-11-05",
@@ -354,14 +354,18 @@ export const SHGList = ({ onEdit, onView, onAddNew }: SHGListProps) => {
               <Select value={zoneFilter} onValueChange={setZoneFilter}>
                 <SelectTrigger>
                   <SelectValue placeholder="All Zones" />
-                </SelectTrigger>
-                <SelectContent>
+                </SelectTrigger>               
+                 <SelectContent>
                   <SelectItem value="all">All Zones</SelectItem>
-                  <SelectItem value="NORTH">North</SelectItem>
-                  <SelectItem value="EAST">East</SelectItem>
-                  <SelectItem value="WEST">West</SelectItem>
-                  <SelectItem value="SOUTH">South</SelectItem>
-                </SelectContent>
+                  <SelectItem value="NORTH">Zone 1</SelectItem>
+                  <SelectItem value="SOUTH">Zone 2</SelectItem>
+                  <SelectItem value="EAST">Zone 3</SelectItem>
+                  <SelectItem value="WEST">Zone 4</SelectItem>
+                  <SelectItem value="WEST">Zone 5</SelectItem>
+                  <SelectItem value="WEST">Zone 6</SelectItem>
+                  <SelectItem value="WEST">Zone 7</SelectItem>
+                  <SelectItem value="WEST">Zone 8</SelectItem>
+                </SelectContent>           
               </Select>
             </div>
 
