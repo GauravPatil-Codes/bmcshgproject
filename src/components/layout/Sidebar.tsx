@@ -24,11 +24,10 @@ const navigation = [
   { name: "Training", href: "/training", icon: Calendar },
   { name: "Market Access", href: "/market", icon: ShoppingBag },
   { name: "Reports", href: "/reports", icon: FileText },
-  { name: "Settings", href: "/settings", icon: Settings },
-    { name: "Compliance", href: "/compliance", icon: Award },
+  { name: "Compliance", href: "/compliance", icon: Award },
   { name: "Library", href: "/library", icon: BookOpen },
   { name: "Analytics", href: "/analytics", icon: TrendingUp },
-
+  { name: "Settings", href: "/settings", icon: Settings },
 ];
 
 export const Sidebar = () => {
@@ -46,7 +45,7 @@ export const Sidebar = () => {
                   "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-smooth",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )
               }
             >
