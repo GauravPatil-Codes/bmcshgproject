@@ -170,11 +170,12 @@ interface Member {
 }
 
 interface MemberTableProps {
+  shgId?: string;
   onEdit: (memberId: string) => void;
   onAdd: () => void;
 }
 
-export const MemberList = ({ onEdit, onAdd }: MemberTableProps) => {
+export const MemberList = ({ shgId, onEdit, onAdd }: MemberTableProps) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [povertyFilter, setPovertyFilter] = useState<string>("all");
   const [zoneFilter, setZoneFilter] = useState<string>("all");
