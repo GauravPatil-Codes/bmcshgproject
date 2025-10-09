@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { MemberDashboard } from "@/components/members/MemberDashboard";
 import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -15,6 +16,9 @@ import Training from "./pages/training";
 import Reports from "./pages/reports";
 import Settings from "./pages/settings";
 import Members from "./pages/Member";
+import Compliance from "./pages/Compliance";
+import Library from "./pages/Library";
+import Analytics from "./pages/Analytics";
 
 const queryClient = new QueryClient();
 
@@ -30,12 +34,16 @@ const App = () => (
           <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
           <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
+          <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
 
            <Route path="/federations" element={<Federation />} />
            <Route path="/market" element={<Marketplace />} />
            <Route path="/training" element={<Training />} />
            <Route path="/reports" element={<Reports />} />
            <Route path="/settings" element={<Settings />} />
+           <Route path="/compliance" element={<Compliance />} />
+           <Route path="/library" element={<Library />} />
+           <Route path="/analytics" element={<Analytics />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
 

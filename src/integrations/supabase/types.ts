@@ -100,6 +100,521 @@ export type Database = {
           },
         ]
       }
+      baseline_surveys: {
+        Row: {
+          address_line1: string | null
+          address_line2: string | null
+          agreed_savings_amount: number | null
+          bank_account_number: string | null
+          bank_account_opening_date: string | null
+          bank_account_type: string | null
+          bank_loan_amount: number | null
+          bank_name: string | null
+          banking_support_person: string | null
+          banking_training_received: boolean | null
+          business_category: string | null
+          business_challenges1: string | null
+          business_challenges2: string | null
+          business_details: Json | null
+          capacity_building: Json | null
+          challenge1: string | null
+          challenge2: string | null
+          challenge3: string | null
+          challenge4: string | null
+          challenge5: string | null
+          closing_reasons: string[] | null
+          closure_reasons1: string | null
+          closure_reasons2: string | null
+          community_outreach: Json | null
+          community_survey: Json | null
+          confidence_without_bearers: string | null
+          consent: boolean | null
+          consent_document_url: string | null
+          created_at: string | null
+          crop_baseline: Json | null
+          current_savings_amount: number | null
+          discussion_topics: string[] | null
+          educational_survey: Json | null
+          election_frequency: string | null
+          election_ward_number: string | null
+          ever_taken_bank_loan: boolean | null
+          family_business_count: number | null
+          family_business_products: string[] | null
+          financial_survey: Json | null
+          formation_year: number | null
+          founder_president_name: string | null
+          future_plans1: string | null
+          future_plans2: string | null
+          govt_schemes_aware1: string | null
+          govt_schemes_aware2: string | null
+          group_vision1: string | null
+          group_vision2: string | null
+          guidance_source: string | null
+          has_account_officer: boolean | null
+          has_bank_account: boolean | null
+          has_bank_loan: boolean | null
+          has_bank_sakhi: boolean | null
+          has_business_activities: boolean | null
+          has_govt_bank_account: boolean | null
+          has_rating: boolean | null
+          has_received_grants: boolean | null
+          id: string
+          individual_business_count: number | null
+          individual_business_products: string[] | null
+          interest_rate: number | null
+          internal_lending_started: boolean | null
+          is_registered: boolean | null
+          last_panchasutri_training_date: string | null
+          last_savings_deposit_date: string | null
+          late_payment_fine: number | null
+          license_survey: Json | null
+          livelihood_impact: Json | null
+          loan_details: Json | null
+          loan_priority_method: string | null
+          loan_reason: string | null
+          market_research: Json | null
+          max_loan_amount: number | null
+          max_repayment_time: string | null
+          meeting_frequency: string | null
+          meeting_purpose: string | null
+          meeting_together_frequency: string | null
+          member_details: Json | null
+          members_interested: boolean | null
+          members_received_loan: number | null
+          mobile_no: string | null
+          ngo_help_revival: boolean | null
+          no_consent_reason1: string | null
+          no_consent_reason2: string | null
+          no_iga_other_reason: string | null
+          no_iga_reasons1: string | null
+          no_iga_reasons2: string | null
+          non_bearers_banking: boolean | null
+          non_repayment_action: string | null
+          not_interested_reason1: string | null
+          not_interested_reason2: string | null
+          number_of_members: number | null
+          panchasutri_knowledge1: string | null
+          panchasutri_knowledge2: string | null
+          panchasutri_other_details1: string | null
+          panchasutri_other_details2: string | null
+          panchasutri_trained: boolean | null
+          panchasutri_trainer: string | null
+          past_business_nature: string | null
+          past_business_other: string | null
+          president_address: string | null
+          president_mobile: string | null
+          president_name: string | null
+          president_phone: string | null
+          president_tenure_years: number | null
+          previous_savings_deposit_date: string | null
+          rating_benefits1: string | null
+          rating_benefits2: string | null
+          rating_score: string | null
+          records_update_frequency: string | null
+          register_name: string | null
+          registered_with: string | null
+          registration_number: string | null
+          registration_year: number | null
+          savings_frequency: string | null
+          scheme_survey: Json | null
+          shg_code: string | null
+          shg_id: string
+          shg_name: string | null
+          shg_status: string | null
+          skill_account_types: number | null
+          skill_apply_loan: number | null
+          skill_atm_pin_security: number | null
+          skill_atm_presence: number | null
+          skill_atm_withdrawal: number | null
+          skill_bank_account: number | null
+          skill_bill_payments: number | null
+          skill_card_loss_reporting: number | null
+          skill_card_pin_security: number | null
+          skill_deposit_cash: number | null
+          skill_financial_products: number | null
+          skill_fixed_deposits: number | null
+          skill_independent_banking: number | null
+          skill_insurance_knowledge: number | null
+          skill_joint_account: number | null
+          skill_joint_withdrawal: number | null
+          skill_loan_against_fd: number | null
+          skill_net_banking: number | null
+          skill_payment_apps_aware: number | null
+          skill_payment_apps_use: number | null
+          skill_personal_account: number | null
+          skill_requirements: Json | null
+          skill_self_withdrawal: number | null
+          skill_understand_interest: number | null
+          skill_withdraw_cheque: number | null
+          skill_write_cheque: number | null
+          social_impact: Json | null
+          support_person: string | null
+          support_systems: Json | null
+          supporting_bank: string | null
+          supporting_ngo: string | null
+          survey_date: string | null
+          surveyor_name: string | null
+          technology_adoption: Json | null
+          total_loans_given: number | null
+          total_trainings: number | null
+          training_1: boolean | null
+          training_2: boolean | null
+          training_3: boolean | null
+          training_4: boolean | null
+          updated_at: string | null
+          ward: string | null
+          women_children_schemes1: string | null
+          women_children_schemes2: string | null
+          working_products: string[] | null
+          working_women_count: number | null
+          zone: string | null
+        }
+        Insert: {
+          address_line1?: string | null
+          address_line2?: string | null
+          agreed_savings_amount?: number | null
+          bank_account_number?: string | null
+          bank_account_opening_date?: string | null
+          bank_account_type?: string | null
+          bank_loan_amount?: number | null
+          bank_name?: string | null
+          banking_support_person?: string | null
+          banking_training_received?: boolean | null
+          business_category?: string | null
+          business_challenges1?: string | null
+          business_challenges2?: string | null
+          business_details?: Json | null
+          capacity_building?: Json | null
+          challenge1?: string | null
+          challenge2?: string | null
+          challenge3?: string | null
+          challenge4?: string | null
+          challenge5?: string | null
+          closing_reasons?: string[] | null
+          closure_reasons1?: string | null
+          closure_reasons2?: string | null
+          community_outreach?: Json | null
+          community_survey?: Json | null
+          confidence_without_bearers?: string | null
+          consent?: boolean | null
+          consent_document_url?: string | null
+          created_at?: string | null
+          crop_baseline?: Json | null
+          current_savings_amount?: number | null
+          discussion_topics?: string[] | null
+          educational_survey?: Json | null
+          election_frequency?: string | null
+          election_ward_number?: string | null
+          ever_taken_bank_loan?: boolean | null
+          family_business_count?: number | null
+          family_business_products?: string[] | null
+          financial_survey?: Json | null
+          formation_year?: number | null
+          founder_president_name?: string | null
+          future_plans1?: string | null
+          future_plans2?: string | null
+          govt_schemes_aware1?: string | null
+          govt_schemes_aware2?: string | null
+          group_vision1?: string | null
+          group_vision2?: string | null
+          guidance_source?: string | null
+          has_account_officer?: boolean | null
+          has_bank_account?: boolean | null
+          has_bank_loan?: boolean | null
+          has_bank_sakhi?: boolean | null
+          has_business_activities?: boolean | null
+          has_govt_bank_account?: boolean | null
+          has_rating?: boolean | null
+          has_received_grants?: boolean | null
+          id?: string
+          individual_business_count?: number | null
+          individual_business_products?: string[] | null
+          interest_rate?: number | null
+          internal_lending_started?: boolean | null
+          is_registered?: boolean | null
+          last_panchasutri_training_date?: string | null
+          last_savings_deposit_date?: string | null
+          late_payment_fine?: number | null
+          license_survey?: Json | null
+          livelihood_impact?: Json | null
+          loan_details?: Json | null
+          loan_priority_method?: string | null
+          loan_reason?: string | null
+          market_research?: Json | null
+          max_loan_amount?: number | null
+          max_repayment_time?: string | null
+          meeting_frequency?: string | null
+          meeting_purpose?: string | null
+          meeting_together_frequency?: string | null
+          member_details?: Json | null
+          members_interested?: boolean | null
+          members_received_loan?: number | null
+          mobile_no?: string | null
+          ngo_help_revival?: boolean | null
+          no_consent_reason1?: string | null
+          no_consent_reason2?: string | null
+          no_iga_other_reason?: string | null
+          no_iga_reasons1?: string | null
+          no_iga_reasons2?: string | null
+          non_bearers_banking?: boolean | null
+          non_repayment_action?: string | null
+          not_interested_reason1?: string | null
+          not_interested_reason2?: string | null
+          number_of_members?: number | null
+          panchasutri_knowledge1?: string | null
+          panchasutri_knowledge2?: string | null
+          panchasutri_other_details1?: string | null
+          panchasutri_other_details2?: string | null
+          panchasutri_trained?: boolean | null
+          panchasutri_trainer?: string | null
+          past_business_nature?: string | null
+          past_business_other?: string | null
+          president_address?: string | null
+          president_mobile?: string | null
+          president_name?: string | null
+          president_phone?: string | null
+          president_tenure_years?: number | null
+          previous_savings_deposit_date?: string | null
+          rating_benefits1?: string | null
+          rating_benefits2?: string | null
+          rating_score?: string | null
+          records_update_frequency?: string | null
+          register_name?: string | null
+          registered_with?: string | null
+          registration_number?: string | null
+          registration_year?: number | null
+          savings_frequency?: string | null
+          scheme_survey?: Json | null
+          shg_code?: string | null
+          shg_id: string
+          shg_name?: string | null
+          shg_status?: string | null
+          skill_account_types?: number | null
+          skill_apply_loan?: number | null
+          skill_atm_pin_security?: number | null
+          skill_atm_presence?: number | null
+          skill_atm_withdrawal?: number | null
+          skill_bank_account?: number | null
+          skill_bill_payments?: number | null
+          skill_card_loss_reporting?: number | null
+          skill_card_pin_security?: number | null
+          skill_deposit_cash?: number | null
+          skill_financial_products?: number | null
+          skill_fixed_deposits?: number | null
+          skill_independent_banking?: number | null
+          skill_insurance_knowledge?: number | null
+          skill_joint_account?: number | null
+          skill_joint_withdrawal?: number | null
+          skill_loan_against_fd?: number | null
+          skill_net_banking?: number | null
+          skill_payment_apps_aware?: number | null
+          skill_payment_apps_use?: number | null
+          skill_personal_account?: number | null
+          skill_requirements?: Json | null
+          skill_self_withdrawal?: number | null
+          skill_understand_interest?: number | null
+          skill_withdraw_cheque?: number | null
+          skill_write_cheque?: number | null
+          social_impact?: Json | null
+          support_person?: string | null
+          support_systems?: Json | null
+          supporting_bank?: string | null
+          supporting_ngo?: string | null
+          survey_date?: string | null
+          surveyor_name?: string | null
+          technology_adoption?: Json | null
+          total_loans_given?: number | null
+          total_trainings?: number | null
+          training_1?: boolean | null
+          training_2?: boolean | null
+          training_3?: boolean | null
+          training_4?: boolean | null
+          updated_at?: string | null
+          ward?: string | null
+          women_children_schemes1?: string | null
+          women_children_schemes2?: string | null
+          working_products?: string[] | null
+          working_women_count?: number | null
+          zone?: string | null
+        }
+        Update: {
+          address_line1?: string | null
+          address_line2?: string | null
+          agreed_savings_amount?: number | null
+          bank_account_number?: string | null
+          bank_account_opening_date?: string | null
+          bank_account_type?: string | null
+          bank_loan_amount?: number | null
+          bank_name?: string | null
+          banking_support_person?: string | null
+          banking_training_received?: boolean | null
+          business_category?: string | null
+          business_challenges1?: string | null
+          business_challenges2?: string | null
+          business_details?: Json | null
+          capacity_building?: Json | null
+          challenge1?: string | null
+          challenge2?: string | null
+          challenge3?: string | null
+          challenge4?: string | null
+          challenge5?: string | null
+          closing_reasons?: string[] | null
+          closure_reasons1?: string | null
+          closure_reasons2?: string | null
+          community_outreach?: Json | null
+          community_survey?: Json | null
+          confidence_without_bearers?: string | null
+          consent?: boolean | null
+          consent_document_url?: string | null
+          created_at?: string | null
+          crop_baseline?: Json | null
+          current_savings_amount?: number | null
+          discussion_topics?: string[] | null
+          educational_survey?: Json | null
+          election_frequency?: string | null
+          election_ward_number?: string | null
+          ever_taken_bank_loan?: boolean | null
+          family_business_count?: number | null
+          family_business_products?: string[] | null
+          financial_survey?: Json | null
+          formation_year?: number | null
+          founder_president_name?: string | null
+          future_plans1?: string | null
+          future_plans2?: string | null
+          govt_schemes_aware1?: string | null
+          govt_schemes_aware2?: string | null
+          group_vision1?: string | null
+          group_vision2?: string | null
+          guidance_source?: string | null
+          has_account_officer?: boolean | null
+          has_bank_account?: boolean | null
+          has_bank_loan?: boolean | null
+          has_bank_sakhi?: boolean | null
+          has_business_activities?: boolean | null
+          has_govt_bank_account?: boolean | null
+          has_rating?: boolean | null
+          has_received_grants?: boolean | null
+          id?: string
+          individual_business_count?: number | null
+          individual_business_products?: string[] | null
+          interest_rate?: number | null
+          internal_lending_started?: boolean | null
+          is_registered?: boolean | null
+          last_panchasutri_training_date?: string | null
+          last_savings_deposit_date?: string | null
+          late_payment_fine?: number | null
+          license_survey?: Json | null
+          livelihood_impact?: Json | null
+          loan_details?: Json | null
+          loan_priority_method?: string | null
+          loan_reason?: string | null
+          market_research?: Json | null
+          max_loan_amount?: number | null
+          max_repayment_time?: string | null
+          meeting_frequency?: string | null
+          meeting_purpose?: string | null
+          meeting_together_frequency?: string | null
+          member_details?: Json | null
+          members_interested?: boolean | null
+          members_received_loan?: number | null
+          mobile_no?: string | null
+          ngo_help_revival?: boolean | null
+          no_consent_reason1?: string | null
+          no_consent_reason2?: string | null
+          no_iga_other_reason?: string | null
+          no_iga_reasons1?: string | null
+          no_iga_reasons2?: string | null
+          non_bearers_banking?: boolean | null
+          non_repayment_action?: string | null
+          not_interested_reason1?: string | null
+          not_interested_reason2?: string | null
+          number_of_members?: number | null
+          panchasutri_knowledge1?: string | null
+          panchasutri_knowledge2?: string | null
+          panchasutri_other_details1?: string | null
+          panchasutri_other_details2?: string | null
+          panchasutri_trained?: boolean | null
+          panchasutri_trainer?: string | null
+          past_business_nature?: string | null
+          past_business_other?: string | null
+          president_address?: string | null
+          president_mobile?: string | null
+          president_name?: string | null
+          president_phone?: string | null
+          president_tenure_years?: number | null
+          previous_savings_deposit_date?: string | null
+          rating_benefits1?: string | null
+          rating_benefits2?: string | null
+          rating_score?: string | null
+          records_update_frequency?: string | null
+          register_name?: string | null
+          registered_with?: string | null
+          registration_number?: string | null
+          registration_year?: number | null
+          savings_frequency?: string | null
+          scheme_survey?: Json | null
+          shg_code?: string | null
+          shg_id?: string
+          shg_name?: string | null
+          shg_status?: string | null
+          skill_account_types?: number | null
+          skill_apply_loan?: number | null
+          skill_atm_pin_security?: number | null
+          skill_atm_presence?: number | null
+          skill_atm_withdrawal?: number | null
+          skill_bank_account?: number | null
+          skill_bill_payments?: number | null
+          skill_card_loss_reporting?: number | null
+          skill_card_pin_security?: number | null
+          skill_deposit_cash?: number | null
+          skill_financial_products?: number | null
+          skill_fixed_deposits?: number | null
+          skill_independent_banking?: number | null
+          skill_insurance_knowledge?: number | null
+          skill_joint_account?: number | null
+          skill_joint_withdrawal?: number | null
+          skill_loan_against_fd?: number | null
+          skill_net_banking?: number | null
+          skill_payment_apps_aware?: number | null
+          skill_payment_apps_use?: number | null
+          skill_personal_account?: number | null
+          skill_requirements?: Json | null
+          skill_self_withdrawal?: number | null
+          skill_understand_interest?: number | null
+          skill_withdraw_cheque?: number | null
+          skill_write_cheque?: number | null
+          social_impact?: Json | null
+          support_person?: string | null
+          support_systems?: Json | null
+          supporting_bank?: string | null
+          supporting_ngo?: string | null
+          survey_date?: string | null
+          surveyor_name?: string | null
+          technology_adoption?: Json | null
+          total_loans_given?: number | null
+          total_trainings?: number | null
+          training_1?: boolean | null
+          training_2?: boolean | null
+          training_3?: boolean | null
+          training_4?: boolean | null
+          updated_at?: string | null
+          ward?: string | null
+          women_children_schemes1?: string | null
+          women_children_schemes2?: string | null
+          working_products?: string[] | null
+          working_women_count?: number | null
+          zone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "baseline_surveys_shg_id_fkey"
+            columns: ["shg_id"]
+            isOneToOne: false
+            referencedRelation: "shgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clf: {
         Row: {
           bank_account_number: string | null
@@ -168,6 +683,59 @@ export type Database = {
           updated_at?: string | null
         }
         Relationships: []
+      }
+      crp_locations: {
+        Row: {
+          created_at: string | null
+          current_location: unknown | null
+          daily_visits: number | null
+          id: string
+          last_updated: string | null
+          mobile_number: string | null
+          name: string
+          status: string | null
+          updated_at: string | null
+          user_id: string | null
+          ward: string | null
+          zone: string
+        }
+        Insert: {
+          created_at?: string | null
+          current_location?: unknown | null
+          daily_visits?: number | null
+          id?: string
+          last_updated?: string | null
+          mobile_number?: string | null
+          name: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          ward?: string | null
+          zone: string
+        }
+        Update: {
+          created_at?: string | null
+          current_location?: unknown | null
+          daily_visits?: number | null
+          id?: string
+          last_updated?: string | null
+          mobile_number?: string | null
+          name?: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          ward?: string | null
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crp_locations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       members: {
         Row: {
@@ -392,6 +960,9 @@ export type Database = {
           president_contact: string | null
           president_name: string | null
           products_listed: number | null
+          project_name: string | null
+          project_status: string | null
+          project_type: string | null
           registration_date: string | null
           registration_number: string | null
           regular_meetings_compliant: boolean | null
@@ -450,6 +1021,9 @@ export type Database = {
           president_contact?: string | null
           president_name?: string | null
           products_listed?: number | null
+          project_name?: string | null
+          project_status?: string | null
+          project_type?: string | null
           registration_date?: string | null
           registration_number?: string | null
           regular_meetings_compliant?: boolean | null
@@ -508,6 +1082,9 @@ export type Database = {
           president_contact?: string | null
           president_name?: string | null
           products_listed?: number | null
+          project_name?: string | null
+          project_status?: string | null
+          project_type?: string | null
           registration_date?: string | null
           registration_number?: string | null
           regular_meetings_compliant?: boolean | null
@@ -661,6 +1238,53 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      ward_head_locations: {
+        Row: {
+          contact_number: string | null
+          created_at: string | null
+          email: string | null
+          id: string
+          name: string
+          office_location: unknown
+          updated_at: string | null
+          user_id: string | null
+          ward_number: string
+          zone: string
+        }
+        Insert: {
+          contact_number?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name: string
+          office_location: unknown
+          updated_at?: string | null
+          user_id?: string | null
+          ward_number: string
+          zone: string
+        }
+        Update: {
+          contact_number?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name?: string
+          office_location?: unknown
+          updated_at?: string | null
+          user_id?: string | null
+          ward_number?: string
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ward_head_locations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

@@ -73,9 +73,7 @@ const SHGManagement = () => {
                     </DialogContent>
                   </Dialog>
                 </div>
-                <SHGList onEdit={handleEdit} onView={handleView} onAddNew={function (): void {
-                    throw new Error("Function not implemented.");
-                  } } />
+                <SHGList onEdit={handleEdit} onView={handleView} />
               </>
             )}
           </div>

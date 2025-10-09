@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, TrendingUp } from "lucide-react";
+import { Building2, TrendingUp, Plus } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { KPICard } from "@/components/kpi-card";
@@ -7,6 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { supabase } from "@/integrations/supabase/client";
+import { ALFForm } from "@/components/federations/ALFForm";
+import { CLFForm } from "@/components/federations/CLFForm";
 import {
   Table,
   TableBody,
@@ -38,19 +42,41 @@ type CLF = {
 };
 
 export default function FederationsPage() {
+  const [alfFormOpen, setAlfFormOpen] = useState(false);
+  const [clfFormOpen, setClfFormOpen] = useState(false);
+
 const { data: alfs, isLoading: alfsLoading } = useQuery<ALF[]>({
-  queryKey: ["/api/alfs"],
-  queryFn: async () => [
-    { id: 1, alfCode: "ALF-101", alfName: "Santacruz ALF", zone: "West", performanceScore: 85, currentBalance: "20000", active: true },
-    { id: 2, alfCode: "ALF-102", alfName: "Andheri ALF", zone: "North", performanceScore: 90, currentBalance: "35000", active: true },
-  ],
+  queryKey: ["alfs"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("alf").select("*");
+    if (error) throw error;
+    return data.map((alf: any) => ({
+      id: alf.id,
+      alfCode: alf.alf_code,
+      alfName: alf.alf_name,
+      zone: alf.zone,
+      performanceScore: alf.performance_score,
+      currentBalance: alf.current_balance?.toString() || "0",
+      active: true
+    }));
+  },
 });
 
 const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
-  queryKey: ["/api/clfs"],
-  queryFn: async () => [
-    { id: 1, clfName: "Mumbai CLF", registrationNumber: "CLF-MUM-001", formationDate: "2020-01-15", presidentName: "Anita Deshmukh", performanceScore: 92, federationFund: "500000" },
-  ],
+  queryKey: ["clfs"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("clf").select("*");
+    if (error) throw error;
+    return data.map((clf: any) => ({
+      id: clf.id,
+      clfName: clf.clf_name,
+      registrationNumber: clf.registration_number,
+      formationDate: clf.formation_date,
+      presidentName: clf.president_name,
+      performanceScore: clf.performance_score,
+      federationFund: clf.current_balance?.toString() || "0"
+    }));
+  },
 });
 
   const isLoading = alfsLoading || clfsLoading;
@@ -135,8 +161,16 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
         <TabsContent value="alfs" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>ALF Performance Overview</CardTitle>
-              <CardDescription>Track performance metrics across all Area Level Federations</CardDescription>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>ALF Performance Overview</CardTitle>
+                  <CardDescription>Track performance metrics across all Area Level Federations</CardDescription>
+                </div>
+                <Button onClick={() => setAlfFormOpen(true)} className="gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add ALF
+                </Button>
+              </div>
             </CardHeader>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -182,8 +216,16 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
         <TabsContent value="clf" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>City Level Federation Overview</CardTitle>
-              <CardDescription>Monitor CLF performance and activities</CardDescription>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>City Level Federation Overview</CardTitle>
+                  <CardDescription>Monitor CLF performance and activities</CardDescription>
+                </div>
+                <Button onClick={() => setClfFormOpen(true)} className="gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add CLF
+                </Button>
+              </div>
             </CardHeader>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -232,5 +274,7 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
     </div>
     </main>
     </div>
+    <ALFForm open={alfFormOpen} onOpenChange={setAlfFormOpen} />
+    <CLFForm open={clfFormOpen} onOpenChange={setClfFormOpen} />
     </div>  );
 }
