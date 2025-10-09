@@ -16,4 +16,5 @@ export default defineConfig(({ mode }) => ({
        "@shared": "/path/to/shared",
     },
   },
+  base:"/nmmcshgdashboard/"
 }));
