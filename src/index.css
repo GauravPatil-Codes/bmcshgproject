@@ -18,21 +18,27 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
-    /* Deep Blue - Trust & Authority */
-    --primary: 215 85% 35%;
+    /* NMMC Deep Blue - Trust & Authority */
+    --primary: 207 100% 35%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 215 75% 45%;
-    --primary-dark: 215 90% 25%;
+    --primary-light: 207 90% 45%;
+    --primary-dark: 207 100% 25%;
 
     /* Teal - Growth & Prosperity */
     --secondary: 175 60% 45%;
     --secondary-foreground: 0 0% 100%;
     --secondary-light: 175 55% 55%;
 
-    /* Amber - Action & Energy */
-    --accent: 38 95% 55%;
-    --accent-foreground: 215 25% 15%;
-    --accent-light: 38 90% 65%;
+    /* NMMC Orange - Action & Energy */
+    --accent: 20 85% 53%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 20 80% 63%;
+    
+    /* NMMC Gold - Excellence & Achievement */
+    --gold: 43 48% 55%;
+    --gold-foreground: 215 25% 15%;
+    --gold-light: 43 58% 65%;
+    --gold-dark: 43 48% 45%;
 
     /* Muted Colors */
     --muted: 210 15% 92%;
@@ -42,8 +48,8 @@ All colors MUST be HSL.
     --success: 145 65% 45%;
     --success-foreground: 0 0% 100%;
 
-    /* Warning - Orange */
-    --warning: 25 95% 55%;
+    /* Warning - Orange (matches NMMC accent) */
+    --warning: 20 85% 53%;
     --warning-foreground: 0 0% 100%;
 
     /* Destructive - Red */
@@ -57,18 +63,22 @@ All colors MUST be HSL.
 
     --radius: 0.5rem;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(215 85% 35%), hsl(175 60% 45%));
-    --gradient-hero: linear-gradient(135deg, hsl(215 85% 35%) 0%, hsl(215 75% 45%) 50%, hsl(175 60% 45%) 100%);
+    /* NMMC Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(207 100% 35%), hsl(20 85% 53%));
+    --gradient-hero: linear-gradient(135deg, hsl(207 100% 35%) 0%, hsl(20 85% 53%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 20% 98%));
     --gradient-subtle: linear-gradient(180deg, hsl(210 25% 97%), hsl(210 20% 98%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 58% 65%), hsl(43 48% 45%));
+    --gradient-accent: linear-gradient(135deg, hsl(207 100% 35%), hsl(43 48% 55%), hsl(20 85% 53%));
 
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.1);
     --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.15);
     --shadow-xl: 0 20px 25px -5px hsl(215 25% 15% / 0.2);
-    --shadow-primary: 0 10px 30px -10px hsl(215 85% 35% / 0.3);
+    --shadow-primary: 0 10px 30px -10px hsl(207 100% 35% / 0.3);
+    --shadow-gold: 0 8px 20px -8px hsl(43 48% 55% / 0.4);
+    --shadow-accent: 0 10px 25px -10px hsl(20 85% 53% / 0.35);
 
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -94,8 +104,11 @@ All colors MUST be HSL.
     --muted: 215 20% 18%;
     --muted-foreground: 210 15% 65%;
 
-    --accent: 38 85% 55%;
-    --accent-foreground: 215 25% 15%;
+    --accent: 20 85% 53%;
+    --accent-foreground: 0 0% 100%;
+    
+    --gold: 43 58% 65%;
+    --gold-foreground: 215 25% 15%;
 
     --border: 215 20% 20%;
     --input: 215 20% 20%;
@@ -130,6 +143,7 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  /* Gradients */
   .gradient-primary {
     background: var(--gradient-primary);
   }
@@ -141,16 +155,61 @@ All colors MUST be HSL.
   .gradient-card {
     background: var(--gradient-card);
   }
+  
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
 
+  /* Shadows */
   .shadow-primary {
     box-shadow: var(--shadow-primary);
   }
+  
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .shadow-accent {
+    box-shadow: var(--shadow-accent);
+  }
 
+  /* Transitions */
   .transition-smooth {
     transition: var(--transition-smooth);
   }
 
   .transition-bounce {
     transition: var(--transition-bounce);
+  }
+  
+  /* Gold Borders */
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+  
+  .border-gold-light {
+    border-color: hsl(var(--gold-light));
+  }
+  
+  /* Text Colors */
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  
+  .text-gold-light {
+    color: hsl(var(--gold-light));
+  }
+  
+  /* Background Colors */
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+  
+  .bg-gold-light {
+    background-color: hsl(var(--gold-light));
   }
 }
