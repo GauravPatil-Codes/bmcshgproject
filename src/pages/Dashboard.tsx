@@ -12,6 +12,11 @@ import { StatsCard } from "@/components/dashboard/StatsCard";
 import { ProgramProgress } from "@/components/dashboard/ProgramProgress";
 import { WardPerformance } from "@/components/dashboard/WardPerformance";
 import { QuickActions } from "@/components/dashboard/QuickActions";
+import { LiveLocationMap } from "@/components/dashboard/map/LiveLocationMap";
+import { LocationStats } from "@/components/dashboard/map/LocationStats";
+import { CRPActivityPanel } from "@/components/dashboard/map/CRPActivityPanel";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MapPin } from "lucide-react";
 
 const Dashboard = () => {
   return (
@@ -101,6 +106,34 @@ const Dashboard = () => {
           icon={Award}
           variant="warning"
         />
+      </div>
+
+      {/* Real-Time Location Tracking Map */}
+      <div className="mb-8">
+        <Card className="overflow-hidden">
+          <CardHeader className="bg-gradient-to-br from-primary to-primary-light">
+            <div className="flex items-center gap-2">
+              <MapPin className="h-6 w-6 text-white" />
+              <div>
+                <CardTitle className="text-white">Real-Time Field Operations Map</CardTitle>
+                <CardDescription className="text-white/80">
+                  Live tracking of 56 CRPs, 8 Ward Heads, and Active Livelihood Projects
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="grid lg:grid-cols-4 gap-0">
+              <div className="lg:col-span-3 h-[600px]">
+                <LiveLocationMap />
+              </div>
+              <div className="lg:col-span-1 bg-muted/30">
+                <LocationStats />
+                <CRPActivityPanel onCRPClick={(lat, lng) => console.log('CRP clicked:', lat, lng)} />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Dashboard Content */}

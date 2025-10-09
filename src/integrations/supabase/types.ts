@@ -684,6 +684,59 @@ export type Database = {
         }
         Relationships: []
       }
+      crp_locations: {
+        Row: {
+          created_at: string | null
+          current_location: unknown | null
+          daily_visits: number | null
+          id: string
+          last_updated: string | null
+          mobile_number: string | null
+          name: string
+          status: string | null
+          updated_at: string | null
+          user_id: string | null
+          ward: string | null
+          zone: string
+        }
+        Insert: {
+          created_at?: string | null
+          current_location?: unknown | null
+          daily_visits?: number | null
+          id?: string
+          last_updated?: string | null
+          mobile_number?: string | null
+          name: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          ward?: string | null
+          zone: string
+        }
+        Update: {
+          created_at?: string | null
+          current_location?: unknown | null
+          daily_visits?: number | null
+          id?: string
+          last_updated?: string | null
+          mobile_number?: string | null
+          name?: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          ward?: string | null
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crp_locations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       members: {
         Row: {
           aadhaar_number: string | null
@@ -907,6 +960,9 @@ export type Database = {
           president_contact: string | null
           president_name: string | null
           products_listed: number | null
+          project_name: string | null
+          project_status: string | null
+          project_type: string | null
           registration_date: string | null
           registration_number: string | null
           regular_meetings_compliant: boolean | null
@@ -965,6 +1021,9 @@ export type Database = {
           president_contact?: string | null
           president_name?: string | null
           products_listed?: number | null
+          project_name?: string | null
+          project_status?: string | null
+          project_type?: string | null
           registration_date?: string | null
           registration_number?: string | null
           regular_meetings_compliant?: boolean | null
@@ -1023,6 +1082,9 @@ export type Database = {
           president_contact?: string | null
           president_name?: string | null
           products_listed?: number | null
+          project_name?: string | null
+          project_status?: string | null
+          project_type?: string | null
           registration_date?: string | null
           registration_number?: string | null
           regular_meetings_compliant?: boolean | null
@@ -1176,6 +1238,53 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      ward_head_locations: {
+        Row: {
+          contact_number: string | null
+          created_at: string | null
+          email: string | null
+          id: string
+          name: string
+          office_location: unknown
+          updated_at: string | null
+          user_id: string | null
+          ward_number: string
+          zone: string
+        }
+        Insert: {
+          contact_number?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name: string
+          office_location: unknown
+          updated_at?: string | null
+          user_id?: string | null
+          ward_number: string
+          zone: string
+        }
+        Update: {
+          contact_number?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name?: string
+          office_location?: unknown
+          updated_at?: string | null
+          user_id?: string | null
+          ward_number?: string
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ward_head_locations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
