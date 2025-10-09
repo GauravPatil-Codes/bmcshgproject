@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { MemberDashboard } from "@/components/members/MemberDashboard";
 import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
           <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
+          <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
 
            <Route path="/federations" element={<Federation />} />
            <Route path="/market" element={<Marketplace />} />
