@@ -16,6 +16,9 @@ import Training from "./pages/training";
 import Reports from "./pages/reports";
 import Settings from "./pages/settings";
 import Members from "./pages/Member";
+import Compliance from "./pages/Compliance";
+import Library from "./pages/Library";
+import Analytics from "./pages/Analytics";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,9 @@ const App = () => (
            <Route path="/training" element={<Training />} />
            <Route path="/reports" element={<Reports />} />
            <Route path="/settings" element={<Settings />} />
+           <Route path="/compliance" element={<Compliance />} />
+           <Route path="/library" element={<Library />} />
+           <Route path="/analytics" element={<Analytics />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
 
