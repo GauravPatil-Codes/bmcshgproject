@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { MemberList } from "@/components/members/MemberList";
 import { MemberForm } from "@/components/members/MemberForm";
+import { BaselineSurveyForm } from "@/components/shg/BaselineSurveyForm";
 import { ArrowLeft, Edit, Users, Building2, TrendingUp, Award } from "lucide-react";
 import { useState } from "react";
 
@@ -157,12 +158,13 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
       </div>
 
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="members">Members</TabsTrigger>
-          <TabsTrigger value="financial">Financial</TabsTrigger>
-          <TabsTrigger value="performance">Performance</TabsTrigger>
-        </TabsList>
+            <TabsList>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="members">Members</TabsTrigger>
+              <TabsTrigger value="financial">Financial</TabsTrigger>
+              <TabsTrigger value="performance">Performance</TabsTrigger>
+              <TabsTrigger value="baseline">Baseline Survey</TabsTrigger>
+            </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
           <Card>
@@ -339,6 +341,17 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
                   {shg.ecommerce_onboarded ? "Yes" : "No"}
                 </Badge>
               </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="baseline" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Baseline Survey</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <BaselineSurveyForm shgId={shgId} />
             </CardContent>
           </Card>
         </TabsContent>

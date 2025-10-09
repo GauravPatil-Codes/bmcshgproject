@@ -13,7 +13,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 interface SHGListProps {
   onEdit: (shgId: string) => void;
   onView: (shgId: string) => void;
-  onAddNew?: () => void;
 }
 
 // Predefined Mumbai zones
@@ -79,7 +78,7 @@ const DUMMY_SHG_DATA = [
   }
 ];
 
-export const SHGList = ({ onEdit, onView, onAddNew }: SHGListProps) => {
+export const SHGList = ({ onEdit, onView }: SHGListProps) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [zoneFilter, setZoneFilter] = useState<string>("all");
@@ -162,20 +161,7 @@ export const SHGList = ({ onEdit, onView, onAddNew }: SHGListProps) => {
 
   return (
     <div className="space-y-6">
-      {/* Header Section */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">SHG Management</h1>
-          <p className="text-muted-foreground mt-1">
-            Manage and monitor all {filteredSHGs?.length || 0} Self Help Groups
-          </p>
-        </div>
-        {onAddNew && (
-          <Button onClick={onAddNew} className="gap-2">
-            Add New SHG
-          </Button>
-        )}
-      </div>
+      {/* Search & Filters - Header removed since it's in the parent page */}
 
       {/* Search & Filters Section */}
       <Card>
