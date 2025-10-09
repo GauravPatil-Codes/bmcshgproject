@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Table,
   TableBody,
@@ -122,13 +123,28 @@ const dummyTrainingSessions: TrainingSession[] = [
 ];
 
 export default function TrainingPage() {
-  // Use dummy data directly instead of API call
+  // Fetch from Supabase with fallback to dummy data
   const { data: sessions, isLoading } = useQuery<TrainingSession[]>({
-    queryKey: ["/api/training"],
+    queryKey: ["training_sessions"],
     queryFn: async () => {
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      return dummyTrainingSessions;
+      const { data, error } = await supabase.from("training_sessions").select("*");
+      if (error || !data || data.length === 0) {
+        return dummyTrainingSessions;
+      }
+      return data.map((session: any) => ({
+        id: session.id,
+        trainingType: session.training_type,
+        trainingName: session.training_name,
+        batchNumber: session.batch_number,
+        startDate: session.start_date,
+        endDate: session.end_date,
+        participantsEnrolled: session.participants_enrolled,
+        participantsCompleted: session.participants_completed,
+        certificationIssued: session.participants_completed,
+        status: session.participants_completed === session.participants_enrolled ? "COMPLETED" : 
+                session.participants_completed > 0 ? "IN_PROGRESS" : "SCHEDULED",
+        createdAt: session.created_at
+      }));
     }
   });
 

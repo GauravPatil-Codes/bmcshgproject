@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { Loader2, Save, ArrowLeft, ArrowRight } from "lucide-react";
 
 const baselineSurveySchema = z.object({
-  // Header Section
+  // All baseline survey fields made optional for partial saves
   zone: z.string().optional(),
   ward: z.string().optional(),
   shg_name: z.string().optional(),
@@ -27,29 +27,45 @@ const baselineSurveySchema = z.object({
   survey_date: z.string().optional(),
   consent: z.boolean().optional(),
   surveyor_name: z.string().optional(),
-  
-  // SHG Status
   shg_status: z.string().optional(),
   ngo_help_revival: z.boolean().optional(),
   members_interested: z.boolean().optional(),
-  
-  // Registration
   is_registered: z.boolean().optional(),
   registered_with: z.string().optional(),
   formation_year: z.number().optional(),
   registration_year: z.number().optional(),
   registration_number: z.string().optional(),
   number_of_members: z.number().optional(),
-  
-  // Banking
   has_bank_account: z.boolean().optional(),
   bank_name: z.string().optional(),
   bank_account_number: z.string().optional(),
   current_savings_amount: z.number().optional(),
-  
-  // Additional fields
   meeting_frequency: z.string().optional(),
   has_business_activities: z.boolean().optional(),
+  
+  // Skill literacy counts (financial and digital literacy)
+  skill_bank_account: z.number().optional(),
+  skill_write_cheque: z.number().optional(),
+  skill_atm_withdrawal: z.number().optional(),
+  skill_net_banking: z.number().optional(),
+  skill_personal_account: z.number().optional(),
+  
+  // Additional JSON fields for extended surveys
+  member_details: z.any().optional(),
+  loan_details: z.any().optional(),
+  business_details: z.any().optional(),
+  skill_requirements: z.any().optional(),
+  support_systems: z.any().optional(),
+  capacity_building: z.any().optional(),
+  technology_adoption: z.any().optional(),
+  social_impact: z.any().optional(),
+  crop_baseline: z.any().optional(),
+  community_survey: z.any().optional(),
+  educational_survey: z.any().optional(),
+  market_research: z.any().optional(),
+  financial_survey: z.any().optional(),
+  scheme_survey: z.any().optional(),
+  livelihood_impact: z.any().optional(),
 });
 
 type BaselineSurveyData = z.infer<typeof baselineSurveySchema>;
@@ -140,13 +156,14 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
       <Tabs value={currentTab} onValueChange={setCurrentTab}>
-        <TabsList className="grid grid-cols-6 w-full">
+        <TabsList className="grid grid-cols-7 w-full">
           <TabsTrigger value="header">Header</TabsTrigger>
           <TabsTrigger value="status">Status</TabsTrigger>
           <TabsTrigger value="registration">Registration</TabsTrigger>
           <TabsTrigger value="banking">Banking</TabsTrigger>
           <TabsTrigger value="activities">Activities</TabsTrigger>
-          <TabsTrigger value="training">Training</TabsTrigger>
+          <TabsTrigger value="literacy">Literacy</TabsTrigger>
+          <TabsTrigger value="extended">Extended</TabsTrigger>
         </TabsList>
 
         <TabsContent value="header" className="space-y-4">
@@ -437,16 +454,95 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
           </Card>
         </TabsContent>
 
-        <TabsContent value="training" className="space-y-4">
+        <TabsContent value="literacy" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Training & Assessment</CardTitle>
-              <CardDescription>Training history and assessment information</CardDescription>
+              <CardTitle>Financial & Digital Literacy</CardTitle>
+              <CardDescription>Number of members with each skill/knowledge</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">
-                Additional training fields will be added in the complete implementation.
-              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="skill_bank_account">Can fill bank account form</Label>
+                  <Input
+                    id="skill_bank_account"
+                    type="number"
+                    {...form.register("skill_bank_account", { valueAsNumber: true })}
+                    placeholder="Number of members"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="skill_write_cheque">Can write a cheque</Label>
+                  <Input
+                    id="skill_write_cheque"
+                    type="number"
+                    {...form.register("skill_write_cheque", { valueAsNumber: true })}
+                    placeholder="Number of members"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="skill_atm_withdrawal">Can withdraw from ATM</Label>
+                  <Input
+                    id="skill_atm_withdrawal"
+                    type="number"
+                    {...form.register("skill_atm_withdrawal", { valueAsNumber: true })}
+                    placeholder="Number of members"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="skill_net_banking">Know about net banking</Label>
+                  <Input
+                    id="skill_net_banking"
+                    type="number"
+                    {...form.register("skill_net_banking", { valueAsNumber: true })}
+                    placeholder="Number of members"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="skill_personal_account">Have personal bank account</Label>
+                  <Input
+                    id="skill_personal_account"
+                    type="number"
+                    {...form.register("skill_personal_account", { valueAsNumber: true })}
+                    placeholder="Number of members"
+                  />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="extended" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Extended Survey Sections</CardTitle>
+              <CardDescription>Additional data collection modules (stored as JSON)</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-3">
+                <p className="text-sm font-medium">The following survey modules are available:</p>
+                <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                  <li>Member Details & Skill Analysis</li>
+                  <li>Loan Details & Financial History</li>
+                  <li>Business Activities & Products</li>
+                  <li>Skill Requirements & Training Needs</li>
+                  <li>Support Systems & Partnerships</li>
+                  <li>Capacity Building Assessment</li>
+                  <li>Technology Adoption & Digital Skills</li>
+                  <li>Social Impact & Community Engagement</li>
+                  <li>Crop-Based Agriculture Baseline</li>
+                  <li>Community Survey & Geographic Specialties</li>
+                  <li>Educational Survey & Learning Needs</li>
+                  <li>Market Research & Customer Analysis</li>
+                  <li>Financial Survey & Inclusion</li>
+                  <li>Government Scheme Awareness & Utilization</li>
+                  <li>Livelihood Impact & Income Generation</li>
+                </ul>
+                <p className="text-sm text-muted-foreground mt-4">
+                  These extended modules store data in flexible JSON format and can be accessed through the database.
+                  Future enhancements will provide dedicated UI for each module.
+                </p>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -457,7 +553,7 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
           type="button"
           variant="outline"
           onClick={() => {
-            const tabs = ["header", "status", "registration", "banking", "activities", "training"];
+            const tabs = ["header", "status", "registration", "banking", "activities", "literacy", "extended"];
             const currentIndex = tabs.indexOf(currentTab);
             if (currentIndex > 0) setCurrentTab(tabs[currentIndex - 1]);
           }}
@@ -486,11 +582,11 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
             type="button"
             variant="outline"
             onClick={() => {
-              const tabs = ["header", "status", "registration", "banking", "activities", "training"];
+              const tabs = ["header", "status", "registration", "banking", "activities", "literacy", "extended"];
               const currentIndex = tabs.indexOf(currentTab);
               if (currentIndex < tabs.length - 1) setCurrentTab(tabs[currentIndex + 1]);
             }}
-            disabled={currentTab === "training"}
+            disabled={currentTab === "extended"}
           >
             Next
             <ArrowRight className="h-4 w-4 ml-2" />

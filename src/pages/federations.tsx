@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Table,
   TableBody,
@@ -39,18 +40,37 @@ type CLF = {
 
 export default function FederationsPage() {
 const { data: alfs, isLoading: alfsLoading } = useQuery<ALF[]>({
-  queryKey: ["/api/alfs"],
-  queryFn: async () => [
-    { id: 1, alfCode: "ALF-101", alfName: "Santacruz ALF", zone: "West", performanceScore: 85, currentBalance: "20000", active: true },
-    { id: 2, alfCode: "ALF-102", alfName: "Andheri ALF", zone: "North", performanceScore: 90, currentBalance: "35000", active: true },
-  ],
+  queryKey: ["alfs"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("alf").select("*");
+    if (error) throw error;
+    return data.map((alf: any) => ({
+      id: alf.id,
+      alfCode: alf.alf_code,
+      alfName: alf.alf_name,
+      zone: alf.zone,
+      performanceScore: alf.performance_score,
+      currentBalance: alf.current_balance?.toString() || "0",
+      active: true
+    }));
+  },
 });
 
 const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
-  queryKey: ["/api/clfs"],
-  queryFn: async () => [
-    { id: 1, clfName: "Mumbai CLF", registrationNumber: "CLF-MUM-001", formationDate: "2020-01-15", presidentName: "Anita Deshmukh", performanceScore: 92, federationFund: "500000" },
-  ],
+  queryKey: ["clfs"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("clf").select("*");
+    if (error) throw error;
+    return data.map((clf: any) => ({
+      id: clf.id,
+      clfName: clf.clf_name,
+      registrationNumber: clf.registration_number,
+      formationDate: clf.formation_date,
+      presidentName: clf.president_name,
+      performanceScore: clf.performance_score,
+      federationFund: clf.current_balance?.toString() || "0"
+    }));
+  },
 });
 
   const isLoading = alfsLoading || clfsLoading;
