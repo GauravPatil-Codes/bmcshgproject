@@ -24,6 +24,7 @@ export const LiveLocationMap = () => {
   const [showCRPs, setShowCRPs] = useState(true);
   const [showWardHeads, setShowWardHeads] = useState(true);
   const [showProjects, setShowProjects] = useState(true);
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   useEffect(() => {
     if (!mapContainer.current || map.current) return;
@@ -41,6 +42,11 @@ export const LiveLocationMap = () => {
       map.current.addControl(new mapboxgl.NavigationControl(), 'top-left');
       map.current.addControl(new mapboxgl.FullscreenControl(), 'top-left');
 
+      map.current.on('load', () => {
+        setMapLoaded(true);
+        console.log('Map loaded successfully');
+      });
+
     } catch (error) {
       console.error('Error initializing map:', error);
       toast({
@@ -56,7 +62,7 @@ export const LiveLocationMap = () => {
   }, []);
 
   useEffect(() => {
-    if (!map.current) return;
+    if (!map.current || !mapLoaded) return;
 
     const loadMarkers = async () => {
       // Fetch CRPs
@@ -173,7 +179,7 @@ export const LiveLocationMap = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [showCRPs, showWardHeads, showProjects]);
+  }, [showCRPs, showWardHeads, showProjects, mapLoaded]);
 
   const parsePoint = (pointStr: string): { lat: number; lng: number } | null => {
     try {
