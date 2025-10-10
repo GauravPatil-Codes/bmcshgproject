@@ -28,9 +28,9 @@ const Dashboard = () => {
             <h1 className="text-3xl font-bold md:text-4xl">
               NMMC SHG Management System
             </h1>
-            <p className="mt-2 text-lg text-white/90">
+            {/* <p className="mt-2 text-lg text-white/90">
               ₹35.6 Cr Programme • 6,700 SHGs • 100,000+ Members
-            </p>
+            </p> */}
           </div>
           <div className="flex flex-col gap-2 text-right">
             <div className="text-sm text-white/80">Program Progress</div>
