@@ -52,16 +52,22 @@ const Compliance = () => {
       <Header />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 md:ml-64 p-6">
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
-              <Award className="h-8 w-8 text-primary" />
-              Compliance Management
-            </h1>
-            <p className="text-muted-foreground mt-2">
-              Monitor Panchasutra compliance and SHG grading
-            </p>
-          </div>
+        <main className="flex-1 md:ml-64">
+          <div className="container py-8">
+            {/* Hero Section */}
+            <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+              <div className="flex items-center gap-3">
+                <Award className="h-10 w-10" />
+                <div>
+                  <h1 className="text-3xl font-bold md:text-4xl">
+                    Compliance Management
+                  </h1>
+                  <p className="text-white/90 text-lg mt-1">
+                    Monitor Panchasutra compliance and SHG grading
+                  </p>
+                </div>
+              </div>
+            </div>
 
           <Tabs defaultValue="overview" className="space-y-6">
             <TabsList className="grid w-full grid-cols-3">
@@ -72,7 +78,7 @@ const Compliance = () => {
 
             <TabsContent value="overview" className="space-y-4">
               <div className="grid gap-4 md:grid-cols-4">
-                <Card>
+                <Card className="border-l-4 border-l-success hover:shadow-md transition-smooth">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium">Total SHGs</CardTitle>
                   </CardHeader>
@@ -80,7 +86,7 @@ const Compliance = () => {
                     <div className="text-2xl font-bold">{shgs?.length || 0}</div>
                   </CardContent>
                 </Card>
-                <Card>
+                <Card className="border-l-4 border-l-success hover:shadow-md transition-smooth">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium">Grade A</CardTitle>
                   </CardHeader>
@@ -90,7 +96,7 @@ const Compliance = () => {
                     </div>
                   </CardContent>
                 </Card>
-                <Card>
+                <Card className="border-l-4 border-l-primary hover:shadow-md transition-smooth">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium">Fully Compliant</CardTitle>
                   </CardHeader>
@@ -100,7 +106,7 @@ const Compliance = () => {
                     </div>
                   </CardContent>
                 </Card>
-                <Card>
+                <Card className="border-l-4 border-l-warning hover:shadow-md transition-smooth">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium">Needs Attention</CardTitle>
                   </CardHeader>
@@ -112,9 +118,9 @@ const Compliance = () => {
                 </Card>
               </div>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Panchasutra Compliance Status</CardTitle>
+              <Card className="border-secondary/20 shadow-md">
+                <CardHeader className="bg-gradient-to-br from-secondary/5 to-primary/5">
+                  <CardTitle className="text-secondary">Panchasutra Compliance Status</CardTitle>
                   <CardDescription>Track compliance across all criteria</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -229,6 +235,7 @@ const Compliance = () => {
               </Card>
             </TabsContent>
           </Tabs>
+          </div>
         </main>
       </div>
     </div>

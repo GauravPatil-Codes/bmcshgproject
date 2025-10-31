@@ -102,18 +102,25 @@ export const MemberDashboard = () => {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64">
-          <div className="container py-8">
-            <div className="space-y-6">
-              <div>
-                <h1 className="text-3xl font-bold">Member Dashboard</h1>
-                <p className="text-muted-foreground mt-1">
-                  Comprehensive member data and baseline survey information
-                </p>
+            <div className="container py-8">
+              {/* Hero Section */}
+              <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+                <div className="flex items-center gap-3">
+                  <Users className="h-10 w-10" />
+                  <div>
+                    <h1 className="text-3xl font-bold md:text-4xl">Member Dashboard</h1>
+                    <p className="text-white/90 text-lg mt-1">
+                      Comprehensive member data and baseline survey information
+                    </p>
+                  </div>
+                </div>
               </div>
+
+            <div className="space-y-6">
 
               {/* Statistics Cards */}
               <div className="grid gap-4 md:grid-cols-4">
-                <Card>
+                <Card className="border-l-4 border-l-primary hover:shadow-md transition-smooth">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Total Members</CardTitle>
                     <Users className="h-4 w-4 text-muted-foreground" />
@@ -123,7 +130,7 @@ export const MemberDashboard = () => {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-l-4 border-l-warning hover:shadow-md transition-smooth">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">BPL Members</CardTitle>
                     <FileText className="h-4 w-4 text-muted-foreground" />
@@ -136,7 +143,7 @@ export const MemberDashboard = () => {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-l-4 border-l-success hover:shadow-md transition-smooth">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">APL Members</CardTitle>
                     <FileText className="h-4 w-4 text-muted-foreground" />
@@ -149,7 +156,7 @@ export const MemberDashboard = () => {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-l-4 border-l-accent hover:shadow-md transition-smooth">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Total Savings</CardTitle>
                     <Users className="h-4 w-4 text-muted-foreground" />

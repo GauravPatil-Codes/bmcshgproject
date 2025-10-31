@@ -133,24 +133,29 @@ const MobileTracker = () => {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64">
-          <div className="container max-w-2xl py-8 px-4">
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold flex items-center gap-2">
-                  <Navigation className="h-6 w-6" />
-                  Field Tracker
-                </h1>
-                <p className="text-muted-foreground mt-1">
-                  Track your field operations and location
-                </p>
+          <div className="container py-8">
+            {/* Hero Section */}
+            <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Navigation className="h-10 w-10" />
+                  <div>
+                    <h1 className="text-3xl font-bold md:text-4xl">
+                      Field Tracker
+                    </h1>
+                    <p className="text-white/90 text-lg mt-1">
+                      Track your field operations and location
+                    </p>
+                  </div>
+                </div>
+                <Button variant="destructive" onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Logout
+                </Button>
               </div>
-              <Button variant="destructive" onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                Logout
-              </Button>
             </div>
 
-            <div className="space-y-4">
+            <div className="max-w-2xl space-y-4">
               {/* Status Card */}
               <Card>
                 <CardHeader>
@@ -192,9 +197,9 @@ const MobileTracker = () => {
               </Card>
 
               {/* Location Card */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Location Tracking</CardTitle>
+              <Card className="border-secondary/20 shadow-md">
+                <CardHeader className="bg-gradient-to-br from-secondary/5 to-primary/5">
+                  <CardTitle className="text-lg text-secondary">Location Tracking</CardTitle>
                   <CardDescription>
                     {isTracking ? "Your location is being tracked automatically" : "Location tracking is inactive"}
                   </CardDescription>
@@ -240,9 +245,9 @@ const MobileTracker = () => {
               </Card>
 
               {/* Visit Counter */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg">Daily Visits</CardTitle>
+              <Card className="border-accent/20 shadow-accent">
+                <CardHeader className="bg-gradient-to-br from-accent/5 to-primary/5">
+                  <CardTitle className="text-lg text-accent">Daily Visits</CardTitle>
                   <CardDescription>Log your SHG visits</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">

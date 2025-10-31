@@ -109,15 +109,22 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
         <Sidebar />
         <main className="flex-1 md:ml-64">
           <div className="container py-8">
+            {/* Hero Section */}
+            <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+              <div className="flex items-center gap-3">
+                <Building2 className="h-10 w-10" />
+                <div>
+                  <h1 className="text-3xl font-bold md:text-4xl">
+                    Federation Management
+                  </h1>
+                  <p className="text-white/90 text-lg mt-1">
+                    Monitor and manage Area Level Federations (ALFs) and City Level Federation (CLF)
+                  </p>
+                </div>
+              </div>
+            </div>
+
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Federation Management
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Monitor and manage Area Level Federations (ALFs) and City Level Federation (CLF)
-        </p>
-      </div>
 
       {/* Federation KPIs */}
       <div className="grid gap-4 md:grid-cols-3">
@@ -159,14 +166,14 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
         </TabsList>
 
         <TabsContent value="alfs" className="space-y-4">
-          <Card>
-            <CardHeader>
+          <Card className="border-primary/20 shadow-primary">
+            <CardHeader className="bg-gradient-to-br from-primary/5 to-accent/5">
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle>ALF Performance Overview</CardTitle>
                   <CardDescription>Track performance metrics across all Area Level Federations</CardDescription>
                 </div>
-                <Button onClick={() => setAlfFormOpen(true)} className="gap-2">
+                <Button onClick={() => setAlfFormOpen(true)} className="gap-2 bg-accent hover:bg-accent/90">
                   <Plus className="h-4 w-4" />
                   Add ALF
                 </Button>
@@ -214,14 +221,14 @@ const { data: clfs, isLoading: clfsLoading } = useQuery<CLF[]>({
         </TabsContent>
 
         <TabsContent value="clf" className="space-y-4">
-          <Card>
-            <CardHeader>
+          <Card className="border-secondary/20 shadow-md">
+            <CardHeader className="bg-gradient-to-br from-secondary/5 to-primary/5">
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle>City Level Federation Overview</CardTitle>
                   <CardDescription>Monitor CLF performance and activities</CardDescription>
                 </div>
-                <Button onClick={() => setClfFormOpen(true)} className="gap-2">
+                <Button onClick={() => setClfFormOpen(true)} className="gap-2 bg-accent hover:bg-accent/90">
                   <Plus className="h-4 w-4" />
                   Add CLF
                 </Button>

@@ -137,7 +137,7 @@ const Library = () => {
     return (
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((item) => (
-          <Card key={item.id} className="hover:shadow-lg transition-shadow">
+          <Card key={item.id} className="hover:shadow-accent transition-smooth border-l-4 border-l-accent/50">
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3 flex-1">
