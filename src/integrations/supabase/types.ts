@@ -687,7 +687,7 @@ export type Database = {
       crp_locations: {
         Row: {
           created_at: string | null
-          current_location: unknown | null
+          current_location: unknown
           daily_visits: number | null
           id: string
           last_updated: string | null
@@ -701,7 +701,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string | null
-          current_location?: unknown | null
+          current_location?: unknown
           daily_visits?: number | null
           id?: string
           last_updated?: string | null
@@ -715,7 +715,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
-          current_location?: unknown | null
+          current_location?: unknown
           daily_visits?: number | null
           id?: string
           last_updated?: string | null
@@ -938,7 +938,7 @@ export type Database = {
           ecommerce_onboarded: boolean | null
           employment_created: number | null
           formation_date: string
-          geo_coordinates: unknown | null
+          geo_coordinates: unknown
           grading: string | null
           grading_score: number | null
           id: string
@@ -999,7 +999,7 @@ export type Database = {
           ecommerce_onboarded?: boolean | null
           employment_created?: number | null
           formation_date: string
-          geo_coordinates?: unknown | null
+          geo_coordinates?: unknown
           grading?: string | null
           grading_score?: number | null
           id?: string
@@ -1060,7 +1060,7 @@ export type Database = {
           ecommerce_onboarded?: boolean | null
           employment_created?: number | null
           formation_date?: string
-          geo_coordinates?: unknown | null
+          geo_coordinates?: unknown
           grading?: string | null
           grading_score?: number | null
           id?: string

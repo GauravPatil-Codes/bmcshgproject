@@ -19,6 +19,8 @@ import Members from "./pages/Member";
 import Compliance from "./pages/Compliance";
 import Library from "./pages/Library";
 import Analytics from "./pages/Analytics";
+import FieldStaff from "./pages/FieldStaff";
+import MobileTracker from "./pages/MobileTracker";
 
 const queryClient = new QueryClient();
 
@@ -29,9 +31,11 @@ const App = () => (
       <Sonner />
       <BrowserRouter basename="/nmmcshgdashboard">
         <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+        <Route path="/fieldstaff" element={<ProtectedRoute><FieldStaff /></ProtectedRoute>} />
+        <Route path="/tracker" element={<ProtectedRoute><MobileTracker /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
           <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
           <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />

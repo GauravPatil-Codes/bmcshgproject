@@ -10,9 +10,8 @@ import {
   Award,
   ShoppingBag,
   BookOpen,
-  User2,
-  Group,
-  UserCogIcon,
+  MapPin,
+  Navigation,
   UserPlus2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,6 +26,8 @@ const navigation = [
   { name: "Compliance", href: "/compliance", icon: Award },
   { name: "Library", href: "/library", icon: BookOpen },
   { name: "Analytics", href: "/analytics", icon: TrendingUp },
+  { name: "Field Staff", href: "/fieldstaff", icon: MapPin },
+  { name: "Mobile Tracker", href: "/tracker", icon: Navigation },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
