@@ -36,14 +36,14 @@ const App = () => (
           <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
           <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
 
-           <Route path="/federations" element={<Federation />} />
-           <Route path="/market" element={<Marketplace />} />
-           <Route path="/training" element={<Training />} />
-           <Route path="/reports" element={<Reports />} />
-           <Route path="/settings" element={<Settings />} />
-           <Route path="/compliance" element={<Compliance />} />
-           <Route path="/library" element={<Library />} />
-           <Route path="/analytics" element={<Analytics />} />
+           <Route path="/federations" element={<ProtectedRoute><Federation /></ProtectedRoute>} />
+           <Route path="/market" element={<ProtectedRoute><Marketplace /></ProtectedRoute>} />
+           <Route path="/training" element={<ProtectedRoute><Training /></ProtectedRoute>} />
+           <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
+           <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+           <Route path="/compliance" element={<ProtectedRoute><Compliance /></ProtectedRoute>} />
+           <Route path="/library" element={<ProtectedRoute><Library /></ProtectedRoute>} />
+           <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
 
