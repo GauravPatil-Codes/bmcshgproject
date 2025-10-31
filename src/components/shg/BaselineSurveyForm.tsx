@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Loader2, Save, ArrowLeft, ArrowRight } from "lucide-react";
+import { ExtendedSurveySection } from "./ExtendedSurveySection";
 
 const baselineSurveySchema = z.object({
   // All baseline survey fields made optional for partial saves
@@ -513,38 +514,7 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
         </TabsContent>
 
         <TabsContent value="extended" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Extended Survey Sections</CardTitle>
-              <CardDescription>Additional data collection modules (stored as JSON)</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-3">
-                <p className="text-sm font-medium">The following survey modules are available:</p>
-                <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-                  <li>Member Details & Skill Analysis</li>
-                  <li>Loan Details & Financial History</li>
-                  <li>Business Activities & Products</li>
-                  <li>Skill Requirements & Training Needs</li>
-                  <li>Support Systems & Partnerships</li>
-                  <li>Capacity Building Assessment</li>
-                  <li>Technology Adoption & Digital Skills</li>
-                  <li>Social Impact & Community Engagement</li>
-                  <li>Crop-Based Agriculture Baseline</li>
-                  <li>Community Survey & Geographic Specialties</li>
-                  <li>Educational Survey & Learning Needs</li>
-                  <li>Market Research & Customer Analysis</li>
-                  <li>Financial Survey & Inclusion</li>
-                  <li>Government Scheme Awareness & Utilization</li>
-                  <li>Livelihood Impact & Income Generation</li>
-                </ul>
-                <p className="text-sm text-muted-foreground mt-4">
-                  These extended modules store data in flexible JSON format and can be accessed through the database.
-                  Future enhancements will provide dedicated UI for each module.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          <ExtendedSurveySection form={form} />
         </TabsContent>
       </Tabs>
 
