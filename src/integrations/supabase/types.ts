@@ -737,6 +737,48 @@ export type Database = {
           },
         ]
       }
+      generated_reports: {
+        Row: {
+          created_at: string | null
+          file_url: string | null
+          generated_by: string | null
+          id: string
+          period_end: string
+          period_start: string
+          report_data: Json
+          report_name: string
+          report_period: string
+          report_type: Database["public"]["Enums"]["report_type"]
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          file_url?: string | null
+          generated_by?: string | null
+          id?: string
+          period_end: string
+          period_start: string
+          report_data: Json
+          report_name: string
+          report_period: string
+          report_type: Database["public"]["Enums"]["report_type"]
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          file_url?: string | null
+          generated_by?: string | null
+          id?: string
+          period_end?: string
+          period_start?: string
+          report_data?: Json
+          report_name?: string
+          report_period?: string
+          report_type?: Database["public"]["Enums"]["report_type"]
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       library_resources: {
         Row: {
           category: string
@@ -1515,6 +1557,19 @@ export type Database = {
         | "ALF_PRESIDENT"
         | "SHG_PRESIDENT"
       member_role: "PRESIDENT" | "SECRETARY" | "TREASURER" | "MEMBER"
+      report_type:
+        | "CRP_PERFORMANCE"
+        | "WARD_HEAD_PERFORMANCE"
+        | "SHG_PERFORMANCE"
+        | "FINANCIAL_SUMMARY"
+        | "BASELINE_SURVEY"
+        | "SHGS_SURVEYED"
+        | "SHGS_CREATED"
+        | "MEMBERS_ADDED"
+        | "TRAINING_COMPLETION"
+        | "FEDERATION_PERFORMANCE"
+        | "GEOGRAPHIC_ANALYSIS"
+        | "PROGRAM_PROGRESS"
       shg_status: "ACTIVE" | "INACTIVE" | "DORMANT" | "REVIVED"
       training_type:
         | "FINANCIAL_LITERACY"
@@ -1660,6 +1715,20 @@ export const Constants = {
         "SHG_PRESIDENT",
       ],
       member_role: ["PRESIDENT", "SECRETARY", "TREASURER", "MEMBER"],
+      report_type: [
+        "CRP_PERFORMANCE",
+        "WARD_HEAD_PERFORMANCE",
+        "SHG_PERFORMANCE",
+        "FINANCIAL_SUMMARY",
+        "BASELINE_SURVEY",
+        "SHGS_SURVEYED",
+        "SHGS_CREATED",
+        "MEMBERS_ADDED",
+        "TRAINING_COMPLETION",
+        "FEDERATION_PERFORMANCE",
+        "GEOGRAPHIC_ANALYSIS",
+        "PROGRAM_PROGRESS",
+      ],
       shg_status: ["ACTIVE", "INACTIVE", "DORMANT", "REVIVED"],
       training_type: [
         "FINANCIAL_LITERACY",

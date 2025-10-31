@@ -1,10 +1,11 @@
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { TrendingUp, Users, DollarSign, GraduationCap } from "lucide-react";
+import { KPICard } from "@/components/kpi-card";
+import { Users, Building2, GraduationCap, TrendingUp, FileText, CheckCircle, DollarSign } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   LineChart,
   Line,
@@ -49,6 +50,83 @@ const Analytics = () => {
       if (error) throw error;
       return data;
     },
+  });
+
+  // Additional analytics for reports
+  const { data: shgStats } = useQuery({
+    queryKey: ['analytics-shgs-extended'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('shgs')
+        .select('status, current_savings_amount, revolving_fund_received, ecommerce_onboarded');
+      if (error) throw error;
+      return {
+        total: data?.length || 0,
+        active: data?.filter(s => s.status === 'ACTIVE').length || 0,
+        totalSavings: data?.reduce((sum, s) => sum + Number(s.current_savings_amount || 0), 0) || 0,
+        rfReceived: data?.filter(s => s.revolving_fund_received).length || 0,
+        ecommerceOnboarded: data?.filter(s => s.ecommerce_onboarded).length || 0
+      };
+    }
+  });
+
+  const { data: memberStats } = useQuery({
+    queryKey: ['analytics-members-extended'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('members')
+        .select('active_status, training_participation');
+      if (error) throw error;
+      return {
+        total: data?.length || 0,
+        active: data?.filter(m => m.active_status).length || 0,
+        trained: data?.filter(m => m.training_participation && m.training_participation.length > 0).length || 0
+      };
+    }
+  });
+
+  const { data: trainingStats } = useQuery({
+    queryKey: ['analytics-trainings-extended'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('training_sessions')
+        .select('participants_completed, certification_issued');
+      if (error) throw error;
+      return {
+        total: data?.length || 0,
+        completed: data?.reduce((sum, t) => sum + (t.participants_completed || 0), 0) || 0,
+        certified: data?.filter(t => t.certification_issued).length || 0
+      };
+    }
+  });
+
+  const { data: surveyStats } = useQuery({
+    queryKey: ['analytics-surveys'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('baseline_surveys')
+        .select('consent');
+      if (error) throw error;
+      return {
+        total: data?.length || 0,
+        completed: data?.filter(s => s.consent).length || 0
+      };
+    }
+  });
+
+  const { data: crpStats } = useQuery({
+    queryKey: ['analytics-crps'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('crp_locations')
+        .select('status, daily_visits');
+      if (error) throw error;
+      return {
+        total: data?.length || 0,
+        active: data?.filter(c => c.status === 'ACTIVE').length || 0,
+        totalVisits: data?.reduce((sum, c) => sum + (c.daily_visits || 0), 0) || 0
+      };
+    }
   });
 
   // Zone-wise distribution
@@ -104,6 +182,61 @@ const Analytics = () => {
             <p className="text-muted-foreground mt-2">
               Comprehensive insights and performance metrics
             </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-4 mb-6">
+            <KPICard
+              title="Total SHGs"
+              value={shgStats?.total || 0}
+              subtitle={`${shgStats?.active || 0} Active`}
+              icon={Building2}
+              testId="kpi-total-shgs"
+            />
+            <KPICard
+              title="Total Members"
+              value={memberStats?.total || 0}
+              subtitle={`${memberStats?.active || 0} Active`}
+              icon={Users}
+              testId="kpi-total-members"
+            />
+            <KPICard
+              title="Trainings Completed"
+              value={trainingStats?.completed || 0}
+              subtitle={`${trainingStats?.certified || 0} Certified`}
+              icon={GraduationCap}
+              testId="kpi-trainings"
+            />
+            <KPICard
+              title="Baseline Surveys"
+              value={surveyStats?.total || 0}
+              subtitle={`${surveyStats?.completed || 0} Completed`}
+              icon={FileText}
+              testId="kpi-surveys"
+            />
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3 mb-6">
+            <KPICard
+              title="RF Disbursed"
+              value={shgStats?.rfReceived || 0}
+              subtitle="SHGs Received"
+              icon={TrendingUp}
+              testId="kpi-rf"
+            />
+            <KPICard
+              title="E-commerce Onboarded"
+              value={shgStats?.ecommerceOnboarded || 0}
+              subtitle="SHGs Online"
+              icon={CheckCircle}
+              testId="kpi-ecommerce"
+            />
+            <KPICard
+              title="Active CRPs"
+              value={crpStats?.active || 0}
+              subtitle={`${crpStats?.totalVisits || 0} Total Visits`}
+              icon={Users}
+              testId="kpi-crps"
+            />
           </div>
 
           <div className="grid gap-4 md:grid-cols-4 mb-6">
