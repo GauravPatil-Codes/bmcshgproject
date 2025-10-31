@@ -137,7 +137,7 @@ const Library = () => {
     return (
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((item) => (
-          <Card key={item.id} className="hover-elevate border-accent/20 shadow-md border-l-4 border-l-accent/50 bg-gradient-to-br from-card to-card/50">
+          <Card key={item.id} className="hover-elevate border-l-4 border-l-accent/50">
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3 flex-1">
@@ -211,34 +211,30 @@ const Library = () => {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64">
-          {/* Hero Section */}
-          <div className="relative bg-gradient-to-br from-primary via-primary/90 to-secondary text-white py-12 px-6 mb-8 overflow-hidden">
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtMy4zMTQgMC02IDIuNjg2LTYgNnMyLjY4NiA2IDYgNiA2LTIuNjg2IDYtNi0yLjY4Ni02LTYtNnptMC0xOGMtMy4zMTQgMC02IDIuNjg2LTYgNnMyLjY4NiA2IDYgNiA2LTIuNjg2IDYtNi0yLjY4Ni02LTYtNnoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PC9zdmc+')] opacity-10"></div>
-            <div className="relative max-w-7xl mx-auto">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h1 className="text-4xl font-bold tracking-tight mb-2 flex items-center gap-3">
-                    <BookOpen className="h-10 w-10" />
-                    Resource Library
-                  </h1>
-                  <p className="text-white/90 text-lg max-w-2xl">
-                    Access training materials, templates, and best practices
-                  </p>
-                </div>
-                <Button 
-                  onClick={() => setIsAddResourceOpen(true)}
-                  size="lg"
-                  className="bg-white text-primary hover:bg-white/90 shadow-lg"
-                >
-                  <Plus className="mr-2 h-5 w-5" />
-                  Add Resource
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <div className="px-6 pb-6">
+          <div className="container py-8">
             <div className="space-y-6">
+              {/* Hero Section */}
+              <div className="mb-8 rounded-xl gradient-hero p-8 text-white shadow-primary">
+                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                  <div>
+                    <h1 className="text-3xl font-bold md:text-4xl flex items-center gap-3">
+                      <BookOpen className="h-10 w-10" />
+                      Resource Library
+                    </h1>
+                    <p className="mt-2 text-lg text-white/90">
+                      Access training materials, templates, and best practices
+                    </p>
+                  </div>
+                  <Button 
+                    onClick={() => setIsAddResourceOpen(true)}
+                    size="lg"
+                    className="bg-white text-primary hover:bg-white/90 shadow-lg"
+                  >
+                    <Plus className="mr-2 h-5 w-5" />
+                    Add Resource
+                  </Button>
+                </div>
+              </div>
 
               <div className="mb-6 flex gap-4">
                 <div className="relative flex-1">
@@ -256,49 +252,49 @@ const Library = () => {
                 </Button>
               </div>
 
-              <div className="grid gap-4 md:grid-cols-4 mb-6">
-                <Card className="border-primary/20 shadow-md hover-elevate">
-                  <CardHeader className="pb-2 bg-gradient-to-br from-primary/10 to-transparent">
+              <div className="mb-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <Card className="hover-elevate">
+                  <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium flex items-center gap-2">
-                      <GraduationCap className="h-4 w-4 text-primary" />
+                      <GraduationCap className="h-4 w-4" />
                       Training
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold text-primary">{resources.training.length}</div>
+                    <div className="text-2xl font-bold">{resources.training.length}</div>
                   </CardContent>
                 </Card>
-                <Card className="border-accent/20 shadow-md hover-elevate">
-                  <CardHeader className="pb-2 bg-gradient-to-br from-accent/10 to-transparent">
+                <Card className="hover-elevate">
+                  <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium flex items-center gap-2">
-                      <Scale className="h-4 w-4 text-accent" />
+                      <Scale className="h-4 w-4" />
                       Legal
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold text-accent">{resources.legal.length}</div>
+                    <div className="text-2xl font-bold">{resources.legal.length}</div>
                   </CardContent>
                 </Card>
-                <Card className="border-secondary/20 shadow-md hover-elevate">
-                  <CardHeader className="pb-2 bg-gradient-to-br from-secondary/10 to-transparent">
+                <Card className="hover-elevate">
+                  <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium flex items-center gap-2">
-                      <FileSpreadsheet className="h-4 w-4 text-secondary" />
+                      <FileSpreadsheet className="h-4 w-4" />
                       Templates
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold text-secondary">{resources.templates.length}</div>
+                    <div className="text-2xl font-bold">{resources.templates.length}</div>
                   </CardContent>
                 </Card>
-                <Card className="border-warning/20 shadow-md hover-elevate">
-                  <CardHeader className="pb-2 bg-gradient-to-br from-warning/10 to-transparent">
+                <Card className="hover-elevate">
+                  <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium flex items-center gap-2">
-                      <TrendingUp className="h-4 w-4 text-warning" />
+                      <TrendingUp className="h-4 w-4" />
                       Best Practices
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold text-warning">{resources.bestPractices.length}</div>
+                    <div className="text-2xl font-bold">{resources.bestPractices.length}</div>
                   </CardContent>
                 </Card>
               </div>
@@ -328,20 +324,20 @@ const Library = () => {
               {renderResourceList(resources.bestPractices)}
             </TabsContent>
               </Tabs>
-
-              {/* Add Resource Dialog */}
-              <Dialog open={isAddResourceOpen} onOpenChange={setIsAddResourceOpen}>
-            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>Add New Resource</DialogTitle>
-              </DialogHeader>
-              <ResourceForm onSuccess={handleResourceAdded} />
-            </DialogContent>
-              </Dialog>
             </div>
           </div>
         </main>
       </div>
+
+      {/* Add Resource Dialog */}
+      <Dialog open={isAddResourceOpen} onOpenChange={setIsAddResourceOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Add New Resource</DialogTitle>
+          </DialogHeader>
+          <ResourceForm onSuccess={handleResourceAdded} />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

@@ -241,34 +241,30 @@ export default function TrainingPage() {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64">
-          {/* Hero Section */}
-          <div className="relative bg-gradient-to-br from-primary via-primary/90 to-secondary text-white py-12 px-6 mb-8 overflow-hidden">
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtMy4zMTQgMC02IDIuNjg2LTYgNnMyLjY4NiA2IDYgNiA2LTIuNjg2IDYtNi0yLjY4Ni02LTYtNnptMC0xOGMtMy4zMTQgMC02IDIuNjg2LTYgNnMyLjY4NiA2IDYgNiA2LTIuNjg2IDYtNi0yLjY4Ni02LTYtNnoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PC9zdmc+')] opacity-10"></div>
-            <div className="relative max-w-7xl mx-auto">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h1 className="text-4xl font-bold tracking-tight mb-2 flex items-center gap-3" data-testid="text-training-title">
-                    <GraduationCap className="h-10 w-10" />
-                    Training & Capacity Building
-                  </h1>
-                  <p className="text-white/90 text-lg max-w-2xl">
-                    Track training sessions, participant progress, and skill development programs
-                  </p>
-                </div>
-                <Button 
-                  onClick={() => setIsCreateDialogOpen(true)}
-                  size="lg"
-                  className="bg-white text-primary hover:bg-white/90 shadow-lg"
-                >
-                  <Plus className="mr-2 h-5 w-5" />
-                  Create Training
-                </Button>
-              </div>
-            </div>
-          </div>
-
           <div className="container py-8">
             <div className="space-y-6">
+              {/* Hero Section */}
+              <div className="mb-8 rounded-xl gradient-hero p-8 text-white shadow-primary">
+                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                  <div>
+                    <h1 className="text-3xl font-bold md:text-4xl flex items-center gap-3" data-testid="text-training-title">
+                      <GraduationCap className="h-10 w-10" />
+                      Training & Capacity Building
+                    </h1>
+                    <p className="mt-2 text-lg text-white/90">
+                      Track training sessions, participant progress, and skill development programs
+                    </p>
+                  </div>
+                  <Button 
+                    onClick={() => setIsCreateDialogOpen(true)}
+                    size="lg"
+                    className="bg-white text-primary hover:bg-white/90 shadow-lg"
+                  >
+                    <Plus className="mr-2 h-5 w-5" />
+                    Create Training
+                  </Button>
+                </div>
+              </div>
 
               {/* Training KPIs */}
 
@@ -311,13 +307,15 @@ export default function TrainingPage() {
   />
 </div>
               {/* Training Sessions Table */}
-              <Card className="border-accent/20 shadow-lg hover-elevate">
-                <CardHeader className="border-b bg-gradient-to-r from-primary/5 to-secondary/5">
-                  <CardTitle className="flex items-center gap-2">
-                    <GraduationCap className="h-5 w-5 text-primary" />
+              <Card className="overflow-hidden">
+                <CardHeader className="bg-gradient-to-br from-primary to-primary-light">
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <GraduationCap className="h-5 w-5" />
                     Training Sessions
                   </CardTitle>
-                  <CardDescription>Overview of all training programs and their status</CardDescription>
+                  <CardDescription className="text-white/80">
+                    Overview of all training programs and their status
+                  </CardDescription>
                 </CardHeader>
                 <CardContent className="p-0">
                   <div className="overflow-x-auto">
