@@ -16,12 +16,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { MemberDetailView } from "./MemberDetailView";
 
 export const MemberDashboard = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [wardFilter, setWardFilter] = useState<string>("all");
   const [casteFilter, setCasteFilter] = useState<string>("all");
   const [povertyFilter, setPovertyFilter] = useState<string>("all");
+  const [schemeFilter, setSchemeFilter] = useState<string>("all");
+  const [registrationFilter, setRegistrationFilter] = useState<string>("all");
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
+  const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
+  const [isMemberFormOpen, setIsMemberFormOpen] = useState(false);
 
   const { data: members, isLoading } = useQuery({
     queryKey: ["all-members"],
@@ -30,7 +36,7 @@ export const MemberDashboard = () => {
         .from("members")
         .select(`
           *,
-          shgs!inner(shg_name, ward, zone)
+          shgs!inner(shg_name, ward, zone, registered_with)
         `)
         .order("created_at", { ascending: false });
 
@@ -48,8 +54,16 @@ export const MemberDashboard = () => {
     const matchesCaste = casteFilter === "all" || member.caste === casteFilter;
     const matchesPoverty =
       povertyFilter === "all" || member.poverty_line_status === povertyFilter;
+    
+    // Government scheme filter - check if member has training participation
+    const matchesScheme = schemeFilter === "all" || 
+      (member.training_participation && member.training_participation.includes(schemeFilter));
+    
+    // Registration type filter - check SHG registration
+    const matchesRegistration = registrationFilter === "all" || 
+      member.shgs?.registered_with === registrationFilter;
 
-    return matchesSearch && matchesWard && matchesCaste && matchesPoverty;
+    return matchesSearch && matchesWard && matchesCaste && matchesPoverty && matchesScheme && matchesRegistration;
   });
 
   // Calculate statistics
@@ -57,6 +71,30 @@ export const MemberDashboard = () => {
   const bplCount = filteredMembers?.filter((m: any) => m.poverty_line_status === "BPL").length || 0;
   const aplCount = filteredMembers?.filter((m: any) => m.poverty_line_status === "APL").length || 0;
   const totalSavings = filteredMembers?.reduce((sum: number, m: any) => sum + (m.savings_amount || 0), 0) || 0;
+
+  // Handle member detail view
+  if (selectedMemberId) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="flex">
+          <Sidebar />
+          <main className="flex-1 md:ml-64">
+            <div className="container py-8">
+              <MemberDetailView
+                memberId={selectedMemberId}
+                onBack={() => setSelectedMemberId(null)}
+                onEdit={(id) => {
+                  setEditingMemberId(id);
+                  setIsMemberFormOpen(true);
+                }}
+              />
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -128,8 +166,8 @@ export const MemberDashboard = () => {
                   <CardTitle className="text-lg">Search & Filters</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid gap-4 md:grid-cols-5">
-                    <div className="relative md:col-span-2">
+                  <div className="space-y-4">
+                    <div className="relative">
                       <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                       <Input
                         placeholder="Search by name or mobile..."
@@ -139,43 +177,71 @@ export const MemberDashboard = () => {
                       />
                     </div>
 
-                    <Select value={wardFilter} onValueChange={setWardFilter}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Ward" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Wards</SelectItem>
-                        {[...Array(20)].map((_, i) => (
-                          <SelectItem key={i} value={`Ward ${i + 1}`}>
-                            Ward {i + 1}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <div className="grid gap-3 md:grid-cols-5">
+                      <Select value={wardFilter} onValueChange={setWardFilter}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Ward" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Wards</SelectItem>
+                          {[...Array(20)].map((_, i) => (
+                            <SelectItem key={i} value={`Ward ${i + 1}`}>
+                              Ward {i + 1}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
 
-                    <Select value={casteFilter} onValueChange={setCasteFilter}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Caste" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All Castes</SelectItem>
-                        <SelectItem value="General">General</SelectItem>
-                        <SelectItem value="OBC">OBC</SelectItem>
-                        <SelectItem value="SC">SC</SelectItem>
-                        <SelectItem value="ST">ST</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <Select value={casteFilter} onValueChange={setCasteFilter}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Caste" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Castes</SelectItem>
+                          <SelectItem value="General">General</SelectItem>
+                          <SelectItem value="OBC">OBC</SelectItem>
+                          <SelectItem value="SC">SC</SelectItem>
+                          <SelectItem value="ST">ST</SelectItem>
+                        </SelectContent>
+                      </Select>
 
-                    <Select value={povertyFilter} onValueChange={setPovertyFilter}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="APL/BPL" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="all">All</SelectItem>
-                        <SelectItem value="APL">APL</SelectItem>
-                        <SelectItem value="BPL">BPL</SelectItem>
-                      </SelectContent>
-                    </Select>
+                      <Select value={povertyFilter} onValueChange={setPovertyFilter}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="APL/BPL" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All</SelectItem>
+                          <SelectItem value="APL">APL</SelectItem>
+                          <SelectItem value="BPL">BPL</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={registrationFilter} onValueChange={setRegistrationFilter}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="SHG Registration" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Registration</SelectItem>
+                          <SelectItem value="NULM">NULM</SelectItem>
+                          <SelectItem value="Corporation">Corporation</SelectItem>
+                          <SelectItem value="NRLM">NRLM</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={schemeFilter} onValueChange={setSchemeFilter}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Govt. Scheme" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Schemes</SelectItem>
+                          <SelectItem value="PMAY">PMAY</SelectItem>
+                          <SelectItem value="MUDRA">MUDRA Loan</SelectItem>
+                          <SelectItem value="Skills Training">Skills Training</SelectItem>
+                          <SelectItem value="Financial Literacy">Financial Literacy</SelectItem>
+                          <SelectItem value="Digital Literacy">Digital Literacy</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -221,9 +287,13 @@ export const MemberDashboard = () => {
                                   Occupation: {member.occupation || "N/A"}
                                 </div>
                               </div>
-                              <Button variant="outline" size="sm">
-                                View Details
-                              </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setSelectedMemberId(member.id)}
+                        >
+                          View Details
+                        </Button>
                             </div>
                           ))}
                         </div>
