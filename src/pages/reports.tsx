@@ -37,7 +37,7 @@ export default function ReportsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedType, setSelectedType] = useState<string>("all");
-  const [selectedMonth, setSelectedMonth] = useState<string>("");
+  const [selectedMonth, setSelectedMonth] = useState<string>("all");
   const [selectedYear, setSelectedYear] = useState<string>(new Date().getFullYear().toString());
 
   // Fetch all generated reports
@@ -64,10 +64,10 @@ export default function ReportsPage() {
     const matchesType = selectedType === "all" || report.report_type === selectedType;
     
     const reportDate = new Date(report.period_start);
-    const matchesMonth = !selectedMonth || 
+    const matchesMonth = selectedMonth === "all" || 
       (reportDate.getMonth() + 1).toString() === selectedMonth;
     
-    const matchesYear = !selectedYear || 
+    const matchesYear = selectedYear === "all" || 
       reportDate.getFullYear().toString() === selectedYear;
     
     return matchesSearch && matchesCategory && matchesType && matchesMonth && matchesYear;
@@ -253,7 +253,7 @@ export default function ReportsPage() {
                 <SelectValue placeholder="All Months" />
               </SelectTrigger>
               <SelectContent className="bg-background z-50">
-                <SelectItem value="">All Months</SelectItem>
+                <SelectItem value="all">All Months</SelectItem>
                 {months.map((month) => (
                   <SelectItem key={month.value} value={month.value}>
                     {month.label}
@@ -268,7 +268,7 @@ export default function ReportsPage() {
                 <SelectValue placeholder="Select Year" />
               </SelectTrigger>
               <SelectContent className="bg-background z-50">
-                <SelectItem value="">All Years</SelectItem>
+                <SelectItem value="all">All Years</SelectItem>
                 {years.map((year) => (
                   <SelectItem key={year} value={year.toString()}>
                     {year}
@@ -279,7 +279,7 @@ export default function ReportsPage() {
           </div>
 
           {/* Clear Filters */}
-          {(searchQuery || selectedCategory !== "all" || selectedType !== "all" || selectedMonth || selectedYear !== new Date().getFullYear().toString()) && (
+          {(searchQuery || selectedCategory !== "all" || selectedType !== "all" || selectedMonth !== "all" || selectedYear !== new Date().getFullYear().toString()) && (
             <div className="mt-4">
               <Button
                 variant="ghost"
@@ -288,7 +288,7 @@ export default function ReportsPage() {
                   setSearchQuery("");
                   setSelectedCategory("all");
                   setSelectedType("all");
-                  setSelectedMonth("");
+                  setSelectedMonth("all");
                   setSelectedYear(new Date().getFullYear().toString());
                 }}
               >
