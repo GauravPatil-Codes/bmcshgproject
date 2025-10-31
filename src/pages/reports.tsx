@@ -1,4 +1,4 @@
-import { FileText, Download, Calendar, RefreshCw } from "lucide-react";
+import { FileText, Download, Calendar, RefreshCw, Search, Filter } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +8,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 const reportTypes = [
   { type: 'CRP_PERFORMANCE', name: 'CRP Performance Report', category: 'Performance' },
@@ -27,6 +32,13 @@ const reportTypes = [
 export default function ReportsPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  
+  // Filter states
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedType, setSelectedType] = useState<string>("all");
+  const [selectedMonth, setSelectedMonth] = useState<string>("");
+  const [selectedYear, setSelectedYear] = useState<string>(new Date().getFullYear().toString());
 
   // Fetch all generated reports
   const { data: generatedReports, isLoading } = useQuery({
@@ -41,6 +53,48 @@ export default function ReportsPage() {
       return data;
     }
   });
+
+  // Filter reports based on search and filters
+  const filteredReports = generatedReports?.filter((report) => {
+    const matchesSearch = report.report_name.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesCategory = selectedCategory === "all" || 
+      reportTypes.find(rt => rt.type === report.report_type)?.category === selectedCategory;
+    
+    const matchesType = selectedType === "all" || report.report_type === selectedType;
+    
+    const reportDate = new Date(report.period_start);
+    const matchesMonth = !selectedMonth || 
+      (reportDate.getMonth() + 1).toString() === selectedMonth;
+    
+    const matchesYear = !selectedYear || 
+      reportDate.getFullYear().toString() === selectedYear;
+    
+    return matchesSearch && matchesCategory && matchesType && matchesMonth && matchesYear;
+  });
+
+  // Get unique categories
+  const categories = Array.from(new Set(reportTypes.map(rt => rt.category)));
+
+  // Generate month options
+  const months = [
+    { value: "1", label: "January" },
+    { value: "2", label: "February" },
+    { value: "3", label: "March" },
+    { value: "4", label: "April" },
+    { value: "5", label: "May" },
+    { value: "6", label: "June" },
+    { value: "7", label: "July" },
+    { value: "8", label: "August" },
+    { value: "9", label: "September" },
+    { value: "10", label: "October" },
+    { value: "11", label: "November" },
+    { value: "12", label: "December" },
+  ];
+
+  // Generate year options (last 5 years)
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 5 }, (_, i) => currentYear - i);
 
   // Generate report mutation
   const generateReport = useMutation({
@@ -142,14 +196,125 @@ export default function ReportsPage() {
         </CardContent>
       </Card>
 
+      {/* Filters and Search */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Filter className="h-4 w-4" />
+            Filter Reports
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search reports..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+
+            {/* Category Filter */}
+            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+              <SelectTrigger>
+                <SelectValue placeholder="All Categories" />
+              </SelectTrigger>
+              <SelectContent className="bg-background z-50">
+                <SelectItem value="all">All Categories</SelectItem>
+                {categories.map((category) => (
+                  <SelectItem key={category} value={category}>
+                    {category}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* Report Type Filter */}
+            <Select value={selectedType} onValueChange={setSelectedType}>
+              <SelectTrigger>
+                <SelectValue placeholder="All Types" />
+              </SelectTrigger>
+              <SelectContent className="bg-background z-50">
+                <SelectItem value="all">All Types</SelectItem>
+                {reportTypes.map((type) => (
+                  <SelectItem key={type.type} value={type.type}>
+                    {type.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* Month Filter */}
+            <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+              <SelectTrigger>
+                <SelectValue placeholder="All Months" />
+              </SelectTrigger>
+              <SelectContent className="bg-background z-50">
+                <SelectItem value="">All Months</SelectItem>
+                {months.map((month) => (
+                  <SelectItem key={month.value} value={month.value}>
+                    {month.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* Year Filter */}
+            <Select value={selectedYear} onValueChange={setSelectedYear}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select Year" />
+              </SelectTrigger>
+              <SelectContent className="bg-background z-50">
+                <SelectItem value="">All Years</SelectItem>
+                {years.map((year) => (
+                  <SelectItem key={year} value={year.toString()}>
+                    {year}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Clear Filters */}
+          {(searchQuery || selectedCategory !== "all" || selectedType !== "all" || selectedMonth || selectedYear !== new Date().getFullYear().toString()) && (
+            <div className="mt-4">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("all");
+                  setSelectedType("all");
+                  setSelectedMonth("");
+                  setSelectedYear(new Date().getFullYear().toString());
+                }}
+              >
+                Clear All Filters
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Generated Reports */}
       <div>
-        <h2 className="text-xl font-semibold mb-4">Generated Reports</h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-semibold">Generated Reports</h2>
+          {filteredReports && (
+            <Badge variant="secondary">
+              {filteredReports.length} {filteredReports.length === 1 ? 'Report' : 'Reports'}
+            </Badge>
+          )}
+        </div>
+        
         {isLoading ? (
           <div className="text-center py-8 text-muted-foreground">Loading reports...</div>
-        ) : generatedReports && generatedReports.length > 0 ? (
+        ) : filteredReports && filteredReports.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
-            {generatedReports.map((report) => (
+            {filteredReports.map((report) => (
               <Card key={report.id} className="hover-elevate">
                 <CardHeader>
                   <div className="flex items-start justify-between gap-4">
@@ -186,7 +351,9 @@ export default function ReportsPage() {
         ) : (
           <Card>
             <CardContent className="py-8 text-center text-muted-foreground">
-              No reports generated yet. Click on any report type above to generate your first report.
+              {generatedReports && generatedReports.length > 0 
+                ? "No reports match your filters. Try adjusting your search criteria."
+                : "No reports generated yet. Click on any report type above to generate your first report."}
             </CardContent>
           </Card>
         )}
