@@ -6,6 +6,8 @@ import { UserPlus, MapPin } from "lucide-react";
 import { CRPForm } from "@/components/fieldstaff/CRPForm";
 import { WardHeadForm } from "@/components/fieldstaff/WardHeadForm";
 import { FieldStaffList } from "@/components/fieldstaff/FieldStaffList";
+import { Header } from "@/components/layout/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
 
 const FieldStaff = () => {
   const [showCRPForm, setShowCRPForm] = useState(false);
@@ -19,75 +21,83 @@ const FieldStaff = () => {
   };
 
   return (
-    <div className="container py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <MapPin className="h-8 w-8" />
-          Field Staff Management
-        </h1>
-        <p className="text-muted-foreground mt-2">
-          Manage CRPs and Ward Heads for real-time field operations tracking
-        </p>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 md:ml-64">
+          <div className="container py-8">
+            <div className="mb-8">
+              <h1 className="text-3xl font-bold flex items-center gap-2">
+                <MapPin className="h-8 w-8" />
+                Field Staff Management
+              </h1>
+              <p className="text-muted-foreground mt-2">
+                Manage CRPs and Ward Heads for real-time field operations tracking
+              </p>
+            </div>
+
+            <Tabs defaultValue="crps" className="space-y-6">
+              <TabsList>
+                <TabsTrigger value="crps">CRPs</TabsTrigger>
+                <TabsTrigger value="wardheads">Ward Heads</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="crps" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle>Community Resource Persons</CardTitle>
+                        <CardDescription>
+                          Create and manage CRP accounts for field operations
+                        </CardDescription>
+                      </div>
+                      <Button onClick={() => setShowCRPForm(!showCRPForm)}>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Add CRP
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {showCRPForm ? (
+                      <CRPForm onSuccess={handleSuccess} onCancel={() => setShowCRPForm(false)} />
+                    ) : (
+                      <FieldStaffList type="CRP" refreshKey={refreshKey} />
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="wardheads" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle>Ward Heads</CardTitle>
+                        <CardDescription>
+                          Create and manage Ward Head accounts
+                        </CardDescription>
+                      </div>
+                      <Button onClick={() => setShowWardHeadForm(!showWardHeadForm)}>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Add Ward Head
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {showWardHeadForm ? (
+                      <WardHeadForm onSuccess={handleSuccess} onCancel={() => setShowWardHeadForm(false)} />
+                    ) : (
+                      <FieldStaffList type="WARD_HEAD" refreshKey={refreshKey} />
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </main>
       </div>
-
-      <Tabs defaultValue="crps" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="crps">CRPs</TabsTrigger>
-          <TabsTrigger value="wardheads">Ward Heads</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="crps" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle>Community Resource Persons</CardTitle>
-                  <CardDescription>
-                    Create and manage CRP accounts for field operations
-                  </CardDescription>
-                </div>
-                <Button onClick={() => setShowCRPForm(!showCRPForm)}>
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  Add CRP
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent>
-              {showCRPForm ? (
-                <CRPForm onSuccess={handleSuccess} onCancel={() => setShowCRPForm(false)} />
-              ) : (
-                <FieldStaffList type="CRP" refreshKey={refreshKey} />
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="wardheads" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle>Ward Heads</CardTitle>
-                  <CardDescription>
-                    Create and manage Ward Head accounts
-                  </CardDescription>
-                </div>
-                <Button onClick={() => setShowWardHeadForm(!showWardHeadForm)}>
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  Add Ward Head
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent>
-              {showWardHeadForm ? (
-                <WardHeadForm onSuccess={handleSuccess} onCancel={() => setShowWardHeadForm(false)} />
-              ) : (
-                <FieldStaffList type="WARD_HEAD" refreshKey={refreshKey} />
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
     </div>
   );
 };

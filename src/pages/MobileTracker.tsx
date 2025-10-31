@@ -8,6 +8,8 @@ import { MapPin, Navigation, Activity, RefreshCw, LogOut } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocationTracking } from "@/hooks/useLocationTracking";
 import { useNavigate } from "react-router-dom";
+import { Header } from "@/components/layout/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
 
 const MobileTracker = () => {
   const { user, signOut } = useAuth();
@@ -126,129 +128,137 @@ const MobileTracker = () => {
 
 
   return (
-    <div className="container max-w-2xl py-8 px-4">
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Navigation className="h-6 w-6" />
-            Field Tracker
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Track your field operations and location
-          </p>
-        </div>
-        <Button variant="destructive" onClick={handleLogout}>
-          <LogOut className="mr-2 h-4 w-4" />
-          Logout
-        </Button>
-      </div>
-
-      <div className="space-y-4">
-        {/* Status Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Current Status</CardTitle>
-            <CardDescription>Update your work status</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Activity className="h-5 w-5" />
-              <Badge variant={status === "ON_FIELD" ? "default" : "secondary"} className="text-lg py-1 px-3">
-                {status}
-              </Badge>
-            </div>
-            
-            <div className="flex gap-2 flex-wrap">
-              <Button
-                variant={status === "OFFLINE" ? "default" : "outline"}
-                size="sm"
-                onClick={() => toggleStatus("OFFLINE")}
-              >
-                Offline
-              </Button>
-              <Button
-                variant={status === "ACTIVE" ? "default" : "outline"}
-                size="sm"
-                onClick={() => toggleStatus("ACTIVE")}
-              >
-                Active
-              </Button>
-              <Button
-                variant={status === "ON_FIELD" ? "default" : "outline"}
-                size="sm"
-                onClick={() => toggleStatus("ON_FIELD")}
-              >
-                On Field
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Location Card */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Location Tracking</CardTitle>
-            <CardDescription>
-              {isTracking ? "Your location is being tracked automatically" : "Location tracking is inactive"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between p-3 rounded-lg bg-muted">
+    <div className="min-h-screen bg-background">
+      <Header />
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 md:ml-64">
+          <div className="container max-w-2xl py-8 px-4">
+            <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium mb-1">Tracking Status</p>
-                <Badge variant={isTracking ? "default" : "secondary"} className="text-xs">
-                  {isTracking ? "Active - Auto-updating every 5 min" : "Inactive"}
-                </Badge>
+                <h1 className="text-2xl font-bold flex items-center gap-2">
+                  <Navigation className="h-6 w-6" />
+                  Field Tracker
+                </h1>
+                <p className="text-muted-foreground mt-1">
+                  Track your field operations and location
+                </p>
               </div>
-              <Activity className={`h-8 w-8 ${isTracking ? 'text-primary animate-pulse' : 'text-muted-foreground'}`} />
+              <Button variant="destructive" onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+              </Button>
             </div>
 
-            {lastLocation && (
-              <div className="bg-muted p-3 rounded-lg">
-                <p className="text-sm font-medium mb-1">Last Known Location:</p>
-                <p className="text-xs text-muted-foreground">
-                  Lat: {lastLocation.lat.toFixed(6)}, Lng: {lastLocation.lng.toFixed(6)}
-                </p>
-              </div>
-            )}
+            <div className="space-y-4">
+              {/* Status Card */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Current Status</CardTitle>
+                  <CardDescription>Update your work status</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Activity className="h-5 w-5" />
+                    <Badge variant={status === "ON_FIELD" ? "default" : "secondary"} className="text-lg py-1 px-3">
+                      {status}
+                    </Badge>
+                  </div>
+                  
+                  <div className="flex gap-2 flex-wrap">
+                    <Button
+                      variant={status === "OFFLINE" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => toggleStatus("OFFLINE")}
+                    >
+                      Offline
+                    </Button>
+                    <Button
+                      variant={status === "ACTIVE" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => toggleStatus("ACTIVE")}
+                    >
+                      Active
+                    </Button>
+                    <Button
+                      variant={status === "ON_FIELD" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => toggleStatus("ON_FIELD")}
+                    >
+                      On Field
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
 
-            {!isTracking && status !== "OFFLINE" && (
-              <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-lg">
-                <p className="text-xs text-yellow-800">
-                  ⚠️ Your status is {status} but location tracking is not active. 
-                  Change your status to start tracking.
-                </p>
-              </div>
-            )}
+              {/* Location Card */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Location Tracking</CardTitle>
+                  <CardDescription>
+                    {isTracking ? "Your location is being tracked automatically" : "Location tracking is inactive"}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-muted">
+                    <div>
+                      <p className="text-sm font-medium mb-1">Tracking Status</p>
+                      <Badge variant={isTracking ? "default" : "secondary"} className="text-xs">
+                        {isTracking ? "Active - Auto-updating every 5 min" : "Inactive"}
+                      </Badge>
+                    </div>
+                    <Activity className={`h-8 w-8 ${isTracking ? 'text-primary animate-pulse' : 'text-muted-foreground'}`} />
+                  </div>
 
-            {isTracking && (
-              <div className="bg-green-50 border border-green-200 p-3 rounded-lg">
-                <p className="text-xs text-green-800">
-                  ✓ Background tracking active. Your location will update even when this app is minimized or closed.
-                  Tracking will stop when you set status to OFFLINE or logout.
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                  {lastLocation && (
+                    <div className="bg-muted p-3 rounded-lg">
+                      <p className="text-sm font-medium mb-1">Last Known Location:</p>
+                      <p className="text-xs text-muted-foreground">
+                        Lat: {lastLocation.lat.toFixed(6)}, Lng: {lastLocation.lng.toFixed(6)}
+                      </p>
+                    </div>
+                  )}
 
-        {/* Visit Counter */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Daily Visits</CardTitle>
-            <CardDescription>Log your SHG visits</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="text-center">
-              <p className="text-4xl font-bold text-primary">{visitCount}</p>
-              <p className="text-sm text-muted-foreground mt-1">Visits Today</p>
+                  {!isTracking && status !== "OFFLINE" && (
+                    <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-lg">
+                      <p className="text-xs text-yellow-800">
+                        ⚠️ Your status is {status} but location tracking is not active. 
+                        Change your status to start tracking.
+                      </p>
+                    </div>
+                  )}
+
+                  {isTracking && (
+                    <div className="bg-green-50 border border-green-200 p-3 rounded-lg">
+                      <p className="text-xs text-green-800">
+                        ✓ Background tracking active. Your location will update even when this app is minimized or closed.
+                        Tracking will stop when you set status to OFFLINE or logout.
+                      </p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Visit Counter */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Daily Visits</CardTitle>
+                  <CardDescription>Log your SHG visits</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-primary">{visitCount}</p>
+                    <p className="text-sm text-muted-foreground mt-1">Visits Today</p>
+                  </div>
+                  
+                  <Button onClick={incrementVisit} className="w-full" size="lg">
+                    Log Visit
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
-            
-            <Button onClick={incrementVisit} className="w-full" size="lg">
-              Log Visit
-            </Button>
-          </CardContent>
-        </Card>
+          </div>
+        </main>
       </div>
     </div>
   );
