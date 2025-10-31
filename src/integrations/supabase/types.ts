@@ -737,6 +737,72 @@ export type Database = {
           },
         ]
       }
+      library_resources: {
+        Row: {
+          category: string
+          created_at: string | null
+          description: string | null
+          downloads_count: number | null
+          duration: string | null
+          external_link: string | null
+          file_size: string | null
+          file_url: string | null
+          id: string
+          is_active: boolean | null
+          is_featured: boolean | null
+          resource_type: string
+          tags: string[] | null
+          thumbnail_url: string | null
+          title: string
+          updated_at: string | null
+          uploaded_by: string | null
+          video_url: string | null
+          views_count: number | null
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          description?: string | null
+          downloads_count?: number | null
+          duration?: string | null
+          external_link?: string | null
+          file_size?: string | null
+          file_url?: string | null
+          id?: string
+          is_active?: boolean | null
+          is_featured?: boolean | null
+          resource_type: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string | null
+          uploaded_by?: string | null
+          video_url?: string | null
+          views_count?: number | null
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          description?: string | null
+          downloads_count?: number | null
+          duration?: string | null
+          external_link?: string | null
+          file_size?: string | null
+          file_url?: string | null
+          id?: string
+          is_active?: boolean | null
+          is_featured?: boolean | null
+          resource_type?: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string | null
+          uploaded_by?: string | null
+          video_url?: string | null
+          views_count?: number | null
+        }
+        Relationships: []
+      }
       members: {
         Row: {
           aadhaar_number: string | null

@@ -5,7 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useState } from "react";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { ResourceForm } from "@/components/library/ResourceForm";
 import {
   BookOpen,
   FileText,
@@ -17,34 +22,77 @@ import {
   GraduationCap,
   Scale,
   TrendingUp,
+  Plus,
+  ExternalLink,
 } from "lucide-react";
 
 const Library = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [isAddResourceOpen, setIsAddResourceOpen] = useState(false);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: allResources = [], isLoading } = useQuery({
+    queryKey: ["library-resources", searchQuery],
+    queryFn: async () => {
+      let query = supabase
+        .from("library_resources")
+        .select("*")
+        .eq("is_active", true)
+        .order("is_featured", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (searchQuery) {
+        query = query.or(
+          `title.ilike.%${searchQuery}%,description.ilike.%${searchQuery}%`
+        );
+      }
+
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const incrementDownloadMutation = useMutation({
+    mutationFn: async (resourceId: string) => {
+      const resource = allResources.find((r) => r.id === resourceId);
+      if (!resource) return;
+
+      const { error } = await supabase
+        .from("library_resources")
+        .update({ downloads_count: (resource.downloads_count || 0) + 1 })
+        .eq("id", resourceId);
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["library-resources"] });
+    },
+  });
+
+  const handleDownload = (resource: any) => {
+    incrementDownloadMutation.mutate(resource.id);
+    
+    const url = resource.file_url || resource.video_url || resource.external_link;
+    if (url) {
+      window.open(url, "_blank");
+    }
+  };
+
+  const handleResourceAdded = () => {
+    setIsAddResourceOpen(false);
+    queryClient.invalidateQueries({ queryKey: ["library-resources"] });
+    toast({
+      title: "Resource added successfully",
+    });
+  };
 
   const resources = {
-    training: [
-      { id: 1, title: "Panchasutra Training Module", type: "PDF", category: "Training", size: "2.4 MB", downloads: 156 },
-      { id: 2, title: "Financial Literacy Course", type: "Video", category: "Training", size: "45 MB", downloads: 234 },
-      { id: 3, title: "Digital Banking Guide", type: "PDF", category: "Training", size: "1.8 MB", downloads: 189 },
-      { id: 4, title: "Entrepreneurship Workshop", type: "Video", category: "Training", size: "120 MB", downloads: 98 },
-    ],
-    legal: [
-      { id: 5, title: "SHG Registration Guidelines", type: "PDF", category: "Legal", size: "3.2 MB", downloads: 267 },
-      { id: 6, title: "Compliance Checklist 2024", type: "Excel", category: "Legal", size: "0.8 MB", downloads: 312 },
-      { id: 7, title: "Banking Regulations for SHGs", type: "PDF", category: "Legal", size: "2.1 MB", downloads: 145 },
-    ],
-    templates: [
-      { id: 8, title: "Meeting Minutes Template", type: "Excel", category: "Templates", size: "0.3 MB", downloads: 421 },
-      { id: 9, title: "Financial Statement Format", type: "Excel", category: "Templates", size: "0.5 MB", downloads: 389 },
-      { id: 10, title: "Loan Application Form", type: "PDF", category: "Templates", size: "0.4 MB", downloads: 278 },
-      { id: 11, title: "Member Registration Form", type: "PDF", category: "Templates", size: "0.2 MB", downloads: 456 },
-    ],
-    bestPractices: [
-      { id: 12, title: "Success Stories: Top 10 SHGs", type: "PDF", category: "Best Practices", size: "5.6 MB", downloads: 167 },
-      { id: 13, title: "Leadership Case Studies", type: "Video", category: "Best Practices", size: "89 MB", downloads: 134 },
-      { id: 14, title: "Income Generation Models", type: "PDF", category: "Best Practices", size: "3.4 MB", downloads: 201 },
-    ],
+    training: allResources.filter((r) => r.category === "Training"),
+    legal: allResources.filter((r) => r.category === "Legal"),
+    templates: allResources.filter((r) => r.category === "Templates"),
+    bestPractices: allResources.filter((r) => r.category === "Best Practices"),
   };
 
   const getIcon = (type: string) => {
@@ -52,6 +100,9 @@ const Library = () => {
       case "PDF": return <FileText className="h-5 w-5 text-red-500" />;
       case "Video": return <Video className="h-5 w-5 text-purple-500" />;
       case "Excel": return <FileSpreadsheet className="h-5 w-5 text-green-500" />;
+      case "Word": return <FileText className="h-5 w-5 text-blue-500" />;
+      case "PowerPoint": return <FileText className="h-5 w-5 text-orange-500" />;
+      case "Link": return <ExternalLink className="h-5 w-5 text-primary" />;
       default: return <FileText className="h-5 w-5" />;
     }
   };
@@ -66,36 +117,93 @@ const Library = () => {
     }
   };
 
-  const renderResourceList = (items: any[]) => (
-    <div className="grid gap-4 md:grid-cols-2">
-      {items
-        .filter(item => item.title.toLowerCase().includes(searchQuery.toLowerCase()))
-        .map((item) => (
+  const renderResourceList = (items: any[]) => {
+    if (isLoading) {
+      return (
+        <div className="text-center py-12">
+          <p className="text-muted-foreground">Loading resources...</p>
+        </div>
+      );
+    }
+
+    if (items.length === 0) {
+      return (
+        <div className="text-center py-12">
+          <p className="text-muted-foreground">No resources found</p>
+        </div>
+      );
+    }
+
+    return (
+      <div className="grid gap-4 md:grid-cols-2">
+        {items.map((item) => (
           <Card key={item.id} className="hover:shadow-lg transition-shadow">
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  {getIcon(item.type)}
-                  <div>
-                    <CardTitle className="text-base">{item.title}</CardTitle>
+                <div className="flex items-center gap-3 flex-1">
+                  {getIcon(item.resource_type)}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <CardTitle className="text-base truncate">
+                        {item.title}
+                      </CardTitle>
+                      {item.is_featured && (
+                        <Badge variant="default" className="text-xs">Featured</Badge>
+                      )}
+                    </div>
                     <CardDescription className="text-sm mt-1">
-                      {item.size} • {item.downloads} downloads
+                      {item.file_size && `${item.file_size} • `}
+                      {item.downloads_count || 0} downloads
+                      {item.duration && ` • ${item.duration}`}
                     </CardDescription>
+                    {item.description && (
+                      <p className="text-xs text-muted-foreground mt-2 line-clamp-2">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
                 </div>
-                <Badge variant="secondary">{item.type}</Badge>
+                <Badge variant="secondary">{item.resource_type}</Badge>
               </div>
+              {item.tags && item.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1 mt-2">
+                  {item.tags.slice(0, 3).map((tag: string, i: number) => (
+                    <Badge key={i} variant="outline" className="text-xs">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              )}
             </CardHeader>
             <CardContent>
-              <Button variant="outline" className="w-full gap-2">
-                <Download className="h-4 w-4" />
-                Download
+              <Button 
+                variant="outline" 
+                className="w-full gap-2"
+                onClick={() => handleDownload(item)}
+              >
+                {item.resource_type === "Video" || item.video_url ? (
+                  <>
+                    <ExternalLink className="h-4 w-4" />
+                    Watch Video
+                  </>
+                ) : item.resource_type === "Link" || item.external_link ? (
+                  <>
+                    <ExternalLink className="h-4 w-4" />
+                    Open Link
+                  </>
+                ) : (
+                  <>
+                    <Download className="h-4 w-4" />
+                    Download
+                  </>
+                )}
               </Button>
             </CardContent>
           </Card>
         ))}
-    </div>
-  );
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -103,14 +211,20 @@ const Library = () => {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64 p-6">
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
-              <BookOpen className="h-8 w-8 text-primary" />
-              Resource Library
-            </h1>
-            <p className="text-muted-foreground mt-2">
-              Access training materials, templates, and best practices
-            </p>
+          <div className="mb-6 flex items-start justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
+                <BookOpen className="h-8 w-8 text-primary" />
+                Resource Library
+              </h1>
+              <p className="text-muted-foreground mt-2">
+                Access training materials, templates, and best practices
+              </p>
+            </div>
+            <Button onClick={() => setIsAddResourceOpen(true)}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add Resource
+            </Button>
           </div>
 
           <div className="mb-6 flex gap-4">
@@ -201,6 +315,16 @@ const Library = () => {
               {renderResourceList(resources.bestPractices)}
             </TabsContent>
           </Tabs>
+
+          {/* Add Resource Dialog */}
+          <Dialog open={isAddResourceOpen} onOpenChange={setIsAddResourceOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Add New Resource</DialogTitle>
+              </DialogHeader>
+              <ResourceForm onSuccess={handleResourceAdded} />
+            </DialogContent>
+          </Dialog>
         </main>
       </div>
     </div>
