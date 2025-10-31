@@ -27,14 +27,19 @@ const FieldStaff = () => {
         <Sidebar />
         <main className="flex-1 md:ml-64">
           <div className="container py-8">
-            <div className="mb-8">
-              <h1 className="text-3xl font-bold flex items-center gap-2">
-                <MapPin className="h-8 w-8" />
-                Field Staff Management
-              </h1>
-              <p className="text-muted-foreground mt-2">
-                Manage CRPs and Ward Heads for real-time field operations tracking
-              </p>
+            {/* Hero Section */}
+            <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+              <div className="flex items-center gap-3">
+                <MapPin className="h-10 w-10" />
+                <div>
+                  <h1 className="text-3xl font-bold md:text-4xl">
+                    Field Staff Management
+                  </h1>
+                  <p className="text-white/90 text-lg mt-1">
+                    Manage CRPs and Ward Heads for real-time field operations tracking
+                  </p>
+                </div>
+              </div>
             </div>
 
             <Tabs defaultValue="crps" className="space-y-6">
@@ -44,8 +49,8 @@ const FieldStaff = () => {
               </TabsList>
 
               <TabsContent value="crps" className="space-y-6">
-                <Card>
-                  <CardHeader>
+                <Card className="border-primary/20 shadow-primary">
+                  <CardHeader className="bg-gradient-to-br from-primary/5 to-accent/5">
                     <div className="flex items-center justify-between">
                       <div>
                         <CardTitle>Community Resource Persons</CardTitle>
@@ -70,8 +75,8 @@ const FieldStaff = () => {
               </TabsContent>
 
               <TabsContent value="wardheads" className="space-y-6">
-                <Card>
-                  <CardHeader>
+                <Card className="border-secondary/20 shadow-md">
+                  <CardHeader className="bg-gradient-to-br from-secondary/5 to-primary/5">
                     <div className="flex items-center justify-between">
                       <div>
                         <CardTitle>Ward Heads</CardTitle>

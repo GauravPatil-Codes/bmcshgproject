@@ -186,6 +186,11 @@ All colors MUST be HSL.
     transition: var(--transition-bounce);
   }
   
+  /* Hover Effects */
+  .hover-elevate {
+    @apply transition-smooth hover:shadow-lg hover:-translate-y-1;
+  }
+  
   /* Gold Borders */
   .border-gold {
     border-color: hsl(var(--gold));

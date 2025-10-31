@@ -174,14 +174,19 @@ const Analytics = () => {
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64 p-6">
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
-              <TrendingUp className="h-8 w-8 text-primary" />
-              Analytics Dashboard
-            </h1>
-            <p className="text-muted-foreground mt-2">
-              Comprehensive insights and performance metrics
-            </p>
+          {/* Hero Section */}
+          <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+            <div className="flex items-center gap-3">
+              <TrendingUp className="h-10 w-10" />
+              <div>
+                <h1 className="text-3xl font-bold md:text-4xl">
+                  Analytics Dashboard
+                </h1>
+                <p className="text-white/90 text-lg mt-1">
+                  Comprehensive insights and performance metrics
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-4 mb-6">

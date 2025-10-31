@@ -98,28 +98,35 @@ export default function MarketplacePage() {
           <Header />
           <div className="flex">
             <Sidebar />
-            <main className="flex-1 md:ml-64">
-              <div className="container py-8">
+      <main className="flex-1 md:ml-64">
+        <div className="container py-8">
+          {/* Hero Section */}
+          <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+            <div className="flex items-center gap-3">
+              <ShoppingBag className="h-10 w-10" />
+              <div>
+                <h1 className="text-3xl font-bold md:text-4xl" data-testid="text-marketplace-title">
+                  SHGMade Marketplace
+                </h1>
+                <p className="text-white/90 text-lg mt-1">
+                  Discover and connect with SHG-made products and services
+                </p>
+              </div>
+            </div>
+          </div>
+
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight" data-testid="text-marketplace-title">
-            SHGMade Marketplace
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Discover and connect with SHG-made products and services
-          </p>
-        </div>
-        <Button onClick={() => setIsAddProductOpen(true)}>
+      <div className="flex items-center justify-end">
+        <Button onClick={() => setIsAddProductOpen(true)} className="bg-accent hover:bg-accent/90">
           <Plus className="mr-2 h-4 w-4" />
           Add Product
         </Button>
       </div>
 
       {/* Search and Filters */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Browse Products</CardTitle>
+      <Card className="border-secondary/20 shadow-md">
+        <CardHeader className="bg-gradient-to-br from-secondary/5 to-primary/5">
+          <CardTitle className="text-base text-secondary">Browse Products</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex gap-4 flex-wrap">
@@ -139,7 +146,7 @@ export default function MarketplacePage() {
               <SelectTrigger className="w-[200px]" data-testid="select-category">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-background z-50">
                 <SelectItem value="ALL">All Categories</SelectItem>
                 <SelectItem value="Handicrafts">Handicrafts</SelectItem>
                 <SelectItem value="Food Products">Food Products</SelectItem>

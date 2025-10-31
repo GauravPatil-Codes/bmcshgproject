@@ -152,26 +152,32 @@ export default function ReportsPage() {
   };
 
   return (
-        <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <Header />
       <div className="flex">
         <Sidebar />
         <main className="flex-1 md:ml-64">
           <div className="container py-8">
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight" data-testid="text-reports-title">
-          Reports & Analytics
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Generate and download comprehensive reports for program monitoring
-        </p>
+      {/* Hero Section */}
+      <div className="rounded-xl gradient-hero p-8 text-white shadow-primary mb-6">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl font-bold md:text-4xl" data-testid="text-reports-title">
+            Reports & Analytics
+          </h1>
+          <p className="text-white/90 text-lg">
+            Generate and download comprehensive reports for program monitoring
+          </p>
+        </div>
       </div>
 
       {/* Quick Report Generation */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Generate Monthly Reports</CardTitle>
+      <Card className="border-primary/20 shadow-primary">
+        <CardHeader className="bg-gradient-to-br from-primary/5 to-accent/5">
+          <CardTitle className="text-base text-primary flex items-center gap-2">
+            <FileText className="h-5 w-5" />
+            Generate Monthly Reports
+          </CardTitle>
           <CardDescription>Generate reports for the previous month automatically</CardDescription>
         </CardHeader>
         <CardContent>
@@ -197,10 +203,10 @@ export default function ReportsPage() {
       </Card>
 
       {/* Filters and Search */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2">
-            <Filter className="h-4 w-4" />
+      <Card className="border-secondary/20 shadow-md">
+        <CardHeader className="bg-gradient-to-br from-secondary/5 to-primary/5">
+          <CardTitle className="text-base flex items-center gap-2 text-secondary">
+            <Filter className="h-5 w-5" />
             Filter Reports
           </CardTitle>
         </CardHeader>
@@ -315,7 +321,7 @@ export default function ReportsPage() {
         ) : filteredReports && filteredReports.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
             {filteredReports.map((report) => (
-              <Card key={report.id} className="hover-elevate">
+              <Card key={report.id} className="hover:shadow-primary transition-smooth border-l-4 border-l-primary/50">
                 <CardHeader>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
