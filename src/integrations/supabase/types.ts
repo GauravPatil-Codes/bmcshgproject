@@ -919,6 +919,113 @@ export type Database = {
         }
         Relationships: []
       }
+      products: {
+        Row: {
+          available_stock: number | null
+          category: string
+          certifications: string[] | null
+          contact_number: string
+          contact_person: string | null
+          created_at: string | null
+          created_by: string | null
+          description: string | null
+          email: string | null
+          features: string[] | null
+          gi_tag: boolean | null
+          gi_tag_details: string | null
+          id: string
+          image_url_1: string | null
+          image_url_2: string | null
+          image_url_3: string | null
+          is_active: boolean | null
+          minimum_order_quantity: number | null
+          price: number
+          product_name: string
+          rating: number | null
+          region_specialty: string | null
+          shg_id: string | null
+          shg_name: string
+          total_orders: number | null
+          unit: string | null
+          updated_at: string | null
+          ward: string
+          weight: string | null
+          zone: string
+        }
+        Insert: {
+          available_stock?: number | null
+          category: string
+          certifications?: string[] | null
+          contact_number: string
+          contact_person?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          description?: string | null
+          email?: string | null
+          features?: string[] | null
+          gi_tag?: boolean | null
+          gi_tag_details?: string | null
+          id?: string
+          image_url_1?: string | null
+          image_url_2?: string | null
+          image_url_3?: string | null
+          is_active?: boolean | null
+          minimum_order_quantity?: number | null
+          price: number
+          product_name: string
+          rating?: number | null
+          region_specialty?: string | null
+          shg_id?: string | null
+          shg_name: string
+          total_orders?: number | null
+          unit?: string | null
+          updated_at?: string | null
+          ward: string
+          weight?: string | null
+          zone: string
+        }
+        Update: {
+          available_stock?: number | null
+          category?: string
+          certifications?: string[] | null
+          contact_number?: string
+          contact_person?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          description?: string | null
+          email?: string | null
+          features?: string[] | null
+          gi_tag?: boolean | null
+          gi_tag_details?: string | null
+          id?: string
+          image_url_1?: string | null
+          image_url_2?: string | null
+          image_url_3?: string | null
+          is_active?: boolean | null
+          minimum_order_quantity?: number | null
+          price?: number
+          product_name?: string
+          rating?: number | null
+          region_specialty?: string | null
+          shg_id?: string | null
+          shg_name?: string
+          total_orders?: number | null
+          unit?: string | null
+          updated_at?: string | null
+          ward?: string
+          weight?: string | null
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_shg_id_fkey"
+            columns: ["shg_id"]
+            isOneToOne: false
+            referencedRelation: "shgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string | null
