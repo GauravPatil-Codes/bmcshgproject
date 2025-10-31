@@ -4,16 +4,24 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Navigation, Activity, RefreshCw } from "lucide-react";
+import { MapPin, Navigation, Activity, RefreshCw, LogOut } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLocationTracking } from "@/hooks/useLocationTracking";
+import { useNavigate } from "react-router-dom";
 
 const MobileTracker = () => {
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [status, setStatus] = useState<"OFFLINE" | "ACTIVE" | "ON_FIELD">("OFFLINE");
-  const [tracking, setTracking] = useState(false);
-  const [currentLocation, setCurrentLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [visitCount, setVisitCount] = useState(0);
+
+  // Initialize location tracking hook
+  const { isTracking, lastLocation, startTracking, stopTracking } = useLocationTracking({
+    enabled: status !== "OFFLINE",
+    userId: user?.id || null,
+    updateInterval: 5 * 60 * 1000, // Update every 5 minutes
+  });
 
   useEffect(() => {
     if (!user) return;
@@ -27,71 +35,39 @@ const MobileTracker = () => {
         .single();
 
       if (data) {
-        setStatus(data.status as "OFFLINE" | "ACTIVE" | "ON_FIELD");
+        const currentStatus = data.status as "OFFLINE" | "ACTIVE" | "ON_FIELD";
+        setStatus(currentStatus);
         setVisitCount(data.daily_visits || 0);
-        if (data.current_location && typeof data.current_location === 'string') {
-          // Parse location if exists
-          const locationMatch = data.current_location.match(/POINT\(([^ ]+) ([^ ]+)\)/);
-          if (locationMatch) {
-            setCurrentLocation({
-              lng: parseFloat(locationMatch[1]),
-              lat: parseFloat(locationMatch[2]),
-            });
-          }
-        }
       }
     };
 
     fetchStatus();
   }, [user]);
 
-  const updateLocation = async () => {
-    if (!user) return;
+  const handleLogout = async () => {
+    try {
+      // Stop tracking before logout
+      await stopTracking();
+      
+      // Update status to OFFLINE
+      if (user) {
+        await supabase
+          .from('crp_locations')
+          .update({ status: 'OFFLINE' })
+          .eq('user_id', user.id);
+      }
 
-    if (!navigator.geolocation) {
+      // Sign out
+      await signOut();
+      navigate('/login');
+    } catch (error) {
+      console.error('Error during logout:', error);
       toast({
         title: "Error",
-        description: "Geolocation is not supported by your browser",
+        description: "Failed to logout properly",
         variant: "destructive",
       });
-      return;
     }
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-        const locationPoint = `POINT(${longitude} ${latitude})`;
-
-        const { error } = await supabase
-          .from('crp_locations')
-          .update({
-            current_location: locationPoint,
-            last_updated: new Date().toISOString(),
-          })
-          .eq('user_id', user.id);
-
-        if (error) {
-          toast({
-            title: "Error",
-            description: "Failed to update location",
-            variant: "destructive",
-          });
-        } else {
-          setCurrentLocation({ lat: latitude, lng: longitude });
-          toast({
-            title: "Success",
-            description: "Location updated successfully",
-          });
-        }
-      },
-      (error) => {
-        toast({
-          title: "Error",
-          description: "Failed to get your location",
-          variant: "destructive",
-        });
-      }
-    );
   };
 
   const toggleStatus = async (newStatus: "OFFLINE" | "ACTIVE" | "ON_FIELD") => {
@@ -110,9 +86,17 @@ const MobileTracker = () => {
       });
     } else {
       setStatus(newStatus);
+      
+      // Start or stop tracking based on status
+      if (newStatus === "OFFLINE") {
+        await stopTracking();
+      } else if (!isTracking) {
+        startTracking();
+      }
+
       toast({
         title: "Status Updated",
-        description: `You are now ${newStatus}`,
+        description: `You are now ${newStatus}. ${newStatus !== "OFFLINE" ? "Location tracking active." : "Location tracking stopped."}`,
       });
     }
   };
@@ -140,28 +124,23 @@ const MobileTracker = () => {
     }
   };
 
-  const startTracking = () => {
-    setTracking(true);
-    updateLocation();
-    
-    // Update location every 5 minutes
-    const interval = setInterval(() => {
-      updateLocation();
-    }, 5 * 60 * 1000);
-
-    return () => clearInterval(interval);
-  };
 
   return (
     <div className="container max-w-2xl py-8 px-4">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Navigation className="h-6 w-6" />
-          Field Tracker
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Track your field operations and location
-        </p>
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <Navigation className="h-6 w-6" />
+            Field Tracker
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            Track your field operations and location
+          </p>
+        </div>
+        <Button variant="destructive" onClick={handleLogout}>
+          <LogOut className="mr-2 h-4 w-4" />
+          Logout
+        </Button>
       </div>
 
       <div className="space-y-4">
@@ -209,37 +188,46 @@ const MobileTracker = () => {
         <Card>
           <CardHeader>
             <CardTitle className="text-lg">Location Tracking</CardTitle>
-            <CardDescription>Share your real-time location</CardDescription>
+            <CardDescription>
+              {isTracking ? "Your location is being tracked automatically" : "Location tracking is inactive"}
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {currentLocation ? (
+            <div className="flex items-center justify-between p-3 rounded-lg bg-muted">
+              <div>
+                <p className="text-sm font-medium mb-1">Tracking Status</p>
+                <Badge variant={isTracking ? "default" : "secondary"} className="text-xs">
+                  {isTracking ? "Active - Auto-updating every 5 min" : "Inactive"}
+                </Badge>
+              </div>
+              <Activity className={`h-8 w-8 ${isTracking ? 'text-primary animate-pulse' : 'text-muted-foreground'}`} />
+            </div>
+
+            {lastLocation && (
               <div className="bg-muted p-3 rounded-lg">
-                <p className="text-sm font-medium mb-1">Current Location:</p>
+                <p className="text-sm font-medium mb-1">Last Known Location:</p>
                 <p className="text-xs text-muted-foreground">
-                  Lat: {currentLocation.lat.toFixed(6)}, Lng: {currentLocation.lng.toFixed(6)}
+                  Lat: {lastLocation.lat.toFixed(6)}, Lng: {lastLocation.lng.toFixed(6)}
                 </p>
               </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">No location data yet</p>
             )}
 
-            <div className="flex gap-2">
-              <Button onClick={updateLocation} className="flex-1">
-                <MapPin className="mr-2 h-4 w-4" />
-                Update Location
-              </Button>
-              {!tracking && (
-                <Button onClick={startTracking} variant="outline">
-                  <RefreshCw className="mr-2 h-4 w-4" />
-                  Auto-Track
-                </Button>
-              )}
-            </div>
-            
-            {tracking && (
-              <p className="text-xs text-muted-foreground text-center">
-                Auto-tracking enabled (updates every 5 minutes)
-              </p>
+            {!isTracking && status !== "OFFLINE" && (
+              <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-lg">
+                <p className="text-xs text-yellow-800">
+                  ⚠️ Your status is {status} but location tracking is not active. 
+                  Change your status to start tracking.
+                </p>
+              </div>
+            )}
+
+            {isTracking && (
+              <div className="bg-green-50 border border-green-200 p-3 rounded-lg">
+                <p className="text-xs text-green-800">
+                  ✓ Background tracking active. Your location will update even when this app is minimized or closed.
+                  Tracking will stop when you set status to OFFLINE or logout.
+                </p>
+              </div>
             )}
           </CardContent>
         </Card>
