@@ -13,6 +13,7 @@ import {
   MapPin,
   Navigation,
   UserPlus2,
+  UserCog,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -30,6 +31,7 @@ const allNavigation = [
   { name: "Analytics", href: "/analytics", icon: TrendingUp, roles: ['ADMIN', 'PROJECT_MANAGER'] },
   { name: "Field Staff", href: "/fieldstaff", icon: MapPin, roles: ['ADMIN', 'PROJECT_MANAGER'] },
   { name: "Mobile Tracker", href: "/tracker", icon: Navigation, roles: ['ADMIN', 'PROJECT_MANAGER'] },
+  { name: "User Management", href: "/users", icon: UserCog, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR'] },
   { name: "Settings", href: "/settings", icon: Settings, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP', 'MEMBER'] },
 ];
 

@@ -21,6 +21,7 @@ import Library from "./pages/Library";
 import Analytics from "./pages/Analytics";
 import FieldStaff from "./pages/FieldStaff";
 import MobileTracker from "./pages/MobileTracker";
+import UserManagement from "./pages/UserManagement";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
         <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
         <Route path="/fieldstaff" element={<ProtectedRoute><FieldStaff /></ProtectedRoute>} />
         <Route path="/tracker" element={<ProtectedRoute><MobileTracker /></ProtectedRoute>} />
+        <Route path="/users" element={<ProtectedRoute><UserManagement /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
           <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
           <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
