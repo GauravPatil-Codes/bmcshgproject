@@ -14,6 +14,7 @@ import {
   Navigation,
   UserPlus2,
   UserCog,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -29,6 +30,7 @@ const allNavigation = [
   { name: "Compliance", href: "/compliance", icon: Award, roles: ['ADMIN', 'PROJECT_MANAGER'] },
   { name: "Library", href: "/library", icon: BookOpen, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP', 'MEMBER'] },
   { name: "Analytics", href: "/analytics", icon: TrendingUp, roles: ['ADMIN', 'PROJECT_MANAGER'] },
+  { name: "AI Assistant", href: "/ai-assistant", icon: Sparkles, roles: ['ADMIN', 'PROJECT_MANAGER'] },
   { name: "Field Staff", href: "/fieldstaff", icon: MapPin, roles: ['ADMIN', 'PROJECT_MANAGER'] },
   { name: "Mobile Tracker", href: "/tracker", icon: Navigation, roles: ['ADMIN', 'PROJECT_MANAGER'] },
   { name: "User Management", href: "/users", icon: UserCog, roles: ['ADMIN', 'PROJECT_MANAGER'] },

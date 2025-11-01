@@ -22,6 +22,7 @@ import Analytics from "./pages/Analytics";
 import FieldStaff from "./pages/FieldStaff";
 import MobileTracker from "./pages/MobileTracker";
 import UserManagement from "./pages/UserManagement";
+import AIAssistant from "./pages/AIAssistant";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
         <Route path="/fieldstaff" element={<ProtectedRoute><FieldStaff /></ProtectedRoute>} />
         <Route path="/tracker" element={<ProtectedRoute><MobileTracker /></ProtectedRoute>} />
         <Route path="/users" element={<ProtectedRoute><UserManagement /></ProtectedRoute>} />
+        <Route path="/ai-assistant" element={<ProtectedRoute><AIAssistant /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
           <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
           <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />

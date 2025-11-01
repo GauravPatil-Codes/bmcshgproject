@@ -1,1 +1,10 @@
 project_id = "zctnicxdewiiyftuvcwf"
+
+[functions.ai-assistant]
+verify_jwt = true
+
+[functions.generate-report]
+verify_jwt = true
+
+[functions.track-location]
+verify_jwt = true
