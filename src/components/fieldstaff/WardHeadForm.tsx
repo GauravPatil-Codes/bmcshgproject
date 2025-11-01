@@ -12,10 +12,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 const wardHeadSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters")
+  password: z.string()
+    .min(12, "Password must be at least 12 characters")
     .regex(/[A-Z]/, "Must contain uppercase letter")
     .regex(/[a-z]/, "Must contain lowercase letter")
-    .regex(/[0-9]/, "Must contain number"),
+    .regex(/[0-9]/, "Must contain number")
+    .regex(/[!@#$%^&*(),.?":{}|<>]/, "Must contain special character")
+    .refine(
+      val => !/^(Password|Admin|User|Test|Welcome|Nmmc)/i.test(val), 
+      "Common passwords not allowed"
+    ),
   contactNumber: z.string().regex(/^[6-9]\d{9}$/, "Invalid contact number"),
   zone: z.string().min(1, "Zone is required"),
   wardNumber: z.string().min(1, "Ward number is required"),
