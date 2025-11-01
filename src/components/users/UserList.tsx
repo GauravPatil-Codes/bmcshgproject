@@ -25,6 +25,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -37,7 +39,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { UserForm } from "./UserForm";
-import { Pencil, Trash2, Plus } from "lucide-react";
+import { Trash2, Plus, Search, Filter } from "lucide-react";
 
 interface User {
   id: string;
@@ -48,9 +50,12 @@ interface User {
 
 export const UserList = () => {
   const [users, setUsers] = useState<User[]>([]);
+  const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [userToDelete, setUserToDelete] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedRole, setSelectedRole] = useState<UserRole | "ALL">("ALL");
   const { roles: currentUserRoles, isAdmin } = useUserRole();
   const { toast } = useToast();
 
@@ -104,7 +109,9 @@ export const UserList = () => {
         }
       });
 
-      setUsers(Array.from(usersMap.values()));
+      const usersList = Array.from(usersMap.values());
+      setUsers(usersList);
+      setFilteredUsers(usersList);
     } catch (error) {
       console.error('Error fetching users:', error);
       toast({
@@ -120,6 +127,27 @@ export const UserList = () => {
   useEffect(() => {
     fetchUsers();
   }, []);
+
+  // Filter users based on search and role
+  useEffect(() => {
+    let filtered = users;
+
+    // Filter by search query
+    if (searchQuery) {
+      filtered = filtered.filter(user => 
+        user.email.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    // Filter by role
+    if (selectedRole !== "ALL") {
+      filtered = filtered.filter(user => 
+        user.roles.includes(selectedRole)
+      );
+    }
+
+    setFilteredUsers(filtered);
+  }, [searchQuery, selectedRole, users]);
 
   const handleRoleChange = async (userId: string, newRole: UserRole) => {
     try {
@@ -149,7 +177,7 @@ export const UserList = () => {
         description: `Role ${newRole} assigned successfully`,
       });
 
-      fetchUsers();
+      await fetchUsers();
     } catch (error) {
       console.error('Error updating role:', error);
       toast({
@@ -175,7 +203,7 @@ export const UserList = () => {
         description: `Role ${roleToRemove} removed successfully`,
       });
 
-      fetchUsers();
+      await fetchUsers();
     } catch (error) {
       console.error('Error removing role:', error);
       toast({
@@ -210,7 +238,7 @@ export const UserList = () => {
       });
 
       setUserToDelete(null);
-      fetchUsers();
+      await fetchUsers();
     } catch (error) {
       console.error('Error deleting user:', error);
       toast({
@@ -243,29 +271,79 @@ export const UserList = () => {
     );
   }
 
+  const allRoles: Array<UserRole | "ALL"> = [
+    "ALL",
+    "ADMIN",
+    "PROJECT_MANAGER",
+    "WARD_COORDINATOR",
+    "CRP",
+    "CITY_NODAL_OFFICER",
+    "ALF_PRESIDENT",
+    "SHG_PRESIDENT",
+    "MEMBER"
+  ];
+
   return (
     <>
-      <div className="rounded-lg border bg-card">
-        <div className="flex justify-between items-center p-4 border-b">
-          <h2 className="text-lg font-semibold">Users</h2>
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>User Management</CardTitle>
           {isAdmin() && (
             <Button onClick={() => setShowCreateDialog(true)}>
               <Plus className="mr-2 h-4 w-4" />
               Add User
             </Button>
           )}
-        </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Email / Phone</TableHead>
-              <TableHead>Current Roles</TableHead>
-              <TableHead>Assign Role</TableHead>
-              {isAdmin() && <TableHead>Actions</TableHead>}
-            </TableRow>
-          </TableHeader>
-        <TableBody>
-          {users.map((user) => (
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {/* Search and Filter Section */}
+          <div className="flex flex-col md:flex-row gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+              <Input
+                placeholder="Search by email or phone..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+            <div className="flex gap-2 items-center">
+              <Filter className="text-muted-foreground h-4 w-4" />
+              <Select value={selectedRole} onValueChange={(value) => setSelectedRole(value as UserRole | "ALL")}>
+                <SelectTrigger className="w-[200px]">
+                  <SelectValue placeholder="Filter by role" />
+                </SelectTrigger>
+                <SelectContent>
+                  {allRoles.map((role) => (
+                    <SelectItem key={role} value={role}>
+                      {role === "ALL" ? "All Roles" : role}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Users Table */}
+          <div className="rounded-md border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Email / Phone</TableHead>
+                  <TableHead>Current Roles</TableHead>
+                  <TableHead>Assign Role</TableHead>
+                  {isAdmin() && <TableHead>Actions</TableHead>}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredUsers.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={isAdmin() ? 4 : 3} className="text-center py-8 text-muted-foreground">
+                      No users found. {searchQuery || selectedRole !== "ALL" ? "Try adjusting your search or filter." : "Create a user to get started."}
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  filteredUsers.map((user) => (
             <TableRow key={user.id}>
               <TableCell className="font-medium">{user.email}</TableCell>
               <TableCell>
@@ -312,12 +390,15 @@ export const UserList = () => {
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </TableCell>
+                    )}
+                  </TableRow>
+                ))
               )}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-      </div>
+            </TableBody>
+          </Table>
+          </div>
+        </CardContent>
+      </Card>
 
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
         <DialogContent>
@@ -325,9 +406,9 @@ export const UserList = () => {
             <DialogTitle>Create New User</DialogTitle>
           </DialogHeader>
           <UserForm
-            onSuccess={() => {
+            onSuccess={async () => {
               setShowCreateDialog(false);
-              fetchUsers();
+              await fetchUsers();
             }}
             onCancel={() => setShowCreateDialog(false)}
           />
