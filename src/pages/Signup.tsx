@@ -154,6 +154,26 @@ const Signup = () => {
     }
   };
 
+  const handleGoogleSignup = async () => {
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/`,
+        }
+      });
+
+      if (error) {
+        toast.error(error.message || "Failed to sign up with Google");
+      }
+    } catch (error) {
+      toast.error("An error occurred during Google sign-up");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5">
       <Card className="w-full max-w-md mx-4">
@@ -170,9 +190,10 @@ const Signup = () => {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="email" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="email">Email</TabsTrigger>
               <TabsTrigger value="phone">Mobile OTP</TabsTrigger>
+              <TabsTrigger value="google">Google</TabsTrigger>
             </TabsList>
 
             <TabsContent value="email">
@@ -299,6 +320,26 @@ const Signup = () => {
                   </div>
                 </form>
               )}
+            </TabsContent>
+
+            <TabsContent value="google">
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground text-center">
+                  Sign up with your Google account for quick registration
+                </p>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  className="w-full" 
+                  onClick={handleGoogleSignup}
+                  disabled={loading}
+                >
+                  {loading ? "Signing up..." : "Continue with Google"}
+                </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  New accounts will be created with basic member access
+                </p>
+              </div>
             </TabsContent>
           </Tabs>
 

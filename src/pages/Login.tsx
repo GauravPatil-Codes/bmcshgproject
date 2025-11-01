@@ -119,6 +119,26 @@ const Login = () => {
     }
   };
 
+  const handleGoogleLogin = async () => {
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/`,
+        }
+      });
+
+      if (error) {
+        toast.error(error.message || "Failed to sign in with Google");
+      }
+    } catch (error) {
+      toast.error("An error occurred during Google sign-in");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-secondary/5">
       <Card className="w-full max-w-md mx-4">
@@ -135,9 +155,10 @@ const Login = () => {
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="email" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="email">Email</TabsTrigger>
               <TabsTrigger value="phone">Mobile OTP</TabsTrigger>
+              <TabsTrigger value="google">Google</TabsTrigger>
             </TabsList>
             
             <TabsContent value="email">
@@ -238,6 +259,23 @@ const Login = () => {
                   </div>
                 </form>
               )}
+            </TabsContent>
+
+            <TabsContent value="google">
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground text-center">
+                  Sign in with your Google account for quick access
+                </p>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  className="w-full" 
+                  onClick={handleGoogleLogin}
+                  disabled={loading}
+                >
+                  {loading ? "Signing in..." : "Continue with Google"}
+                </Button>
+              </div>
             </TabsContent>
           </Tabs>
 

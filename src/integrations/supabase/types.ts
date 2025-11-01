@@ -1556,6 +1556,7 @@ export type Database = {
         | "CRP"
         | "ALF_PRESIDENT"
         | "SHG_PRESIDENT"
+        | "MEMBER"
       member_role: "PRESIDENT" | "SECRETARY" | "TREASURER" | "MEMBER"
       report_type:
         | "CRP_PERFORMANCE"
@@ -1713,6 +1714,7 @@ export const Constants = {
         "CRP",
         "ALF_PRESIDENT",
         "SHG_PRESIDENT",
+        "MEMBER",
       ],
       member_role: ["PRESIDENT", "SECRETARY", "TREASURER", "MEMBER"],
       report_type: [
