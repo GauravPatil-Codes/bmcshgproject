@@ -65,12 +65,18 @@ export const UserList = () => {
       return ['ADMIN', 'PROJECT_MANAGER', 'CITY_NODAL_OFFICER', 'WARD_COORDINATOR', 'CRP', 'ALF_PRESIDENT', 'SHG_PRESIDENT', 'MEMBER'];
     }
     if (currentUserRoles.includes('PROJECT_MANAGER')) {
-      return ['WARD_COORDINATOR', 'CRP'];
-    }
-    if (currentUserRoles.includes('WARD_COORDINATOR')) {
-      return ['CRP'];
+      return ['PROJECT_MANAGER', 'CITY_NODAL_OFFICER', 'WARD_COORDINATOR', 'CRP', 'ALF_PRESIDENT', 'SHG_PRESIDENT', 'MEMBER'];
     }
     return [];
+  };
+
+  // Check if user can delete a specific user
+  const canDeleteUser = (user: User): boolean => {
+    if (isAdmin()) return true;
+    if (currentUserRoles.includes('PROJECT_MANAGER')) {
+      return !user.roles.includes('ADMIN');
+    }
+    return false;
   };
 
   const fetchUsers = async () => {
@@ -216,6 +222,17 @@ export const UserList = () => {
 
   const handleDeleteUser = async (userId: string) => {
     try {
+      // Check if user is trying to delete an admin (only admins can delete admins)
+      const userToDeleteObj = users.find(u => u.id === userId);
+      if (userToDeleteObj?.roles.includes('ADMIN') && !isAdmin()) {
+        toast({
+          variant: "destructive",
+          title: "Permission Denied",
+          description: "Only admins can delete admin users",
+        });
+        return;
+      }
+
       // Delete user roles first
       const { error: rolesError } = await supabase
         .from('user_roles')
@@ -288,7 +305,7 @@ export const UserList = () => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>User Management</CardTitle>
-          {isAdmin() && (
+          {(isAdmin() || currentUserRoles.includes('PROJECT_MANAGER')) && (
             <Button onClick={() => setShowCreateDialog(true)}>
               <Plus className="mr-2 h-4 w-4" />
               Add User
@@ -332,13 +349,13 @@ export const UserList = () => {
                   <TableHead>Email / Phone</TableHead>
                   <TableHead>Current Roles</TableHead>
                   <TableHead>Assign Role</TableHead>
-                  {isAdmin() && <TableHead>Actions</TableHead>}
+                  {(isAdmin() || currentUserRoles.includes('PROJECT_MANAGER')) && <TableHead>Actions</TableHead>}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredUsers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={isAdmin() ? 4 : 3} className="text-center py-8 text-muted-foreground">
+                    <TableCell colSpan={(isAdmin() || currentUserRoles.includes('PROJECT_MANAGER')) ? 4 : 3} className="text-center py-8 text-muted-foreground">
                       No users found. {searchQuery || selectedRole !== "ALL" ? "Try adjusting your search or filter." : "Create a user to get started."}
                     </TableCell>
                   </TableRow>
@@ -379,18 +396,20 @@ export const UserList = () => {
                   </SelectContent>
                 </Select>
               </TableCell>
-              {isAdmin() && (
+              {(isAdmin() || currentUserRoles.includes('PROJECT_MANAGER')) && (
                 <TableCell>
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => setUserToDelete(user.id)}
                     className="text-destructive hover:text-destructive"
+                    disabled={!canDeleteUser(user)}
+                    title={!canDeleteUser(user) ? "You don't have permission to delete this user" : "Delete user"}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </TableCell>
-                    )}
+              )}
                   </TableRow>
                 ))
               )}
