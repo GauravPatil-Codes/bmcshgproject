@@ -32,6 +32,27 @@ Deno.serve(async (req) => {
     const token = authHeader.replace('Bearer ', '');
     const { data: { user } } = await supabase.auth.getUser(token);
 
+    if (!user) {
+      throw new Error('Unauthorized');
+    }
+
+    // Check user role - only admins and project managers can generate reports
+    const { data: roleData, error: roleError } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .single();
+
+    if (roleError || !roleData || !['ADMIN', 'PROJECT_MANAGER'].includes(roleData.role)) {
+      console.error('Insufficient permissions for user:', user.id, 'Role:', roleData?.role);
+      return new Response(
+        JSON.stringify({ error: 'Insufficient permissions to generate reports' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    console.log('User authorized to generate report:', user.id, 'Role:', roleData.role);
+
     switch (reportType) {
       case 'CRP_PERFORMANCE': {
         reportName = 'CRP Performance Report';
