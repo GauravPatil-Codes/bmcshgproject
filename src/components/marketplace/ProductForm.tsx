@@ -144,11 +144,16 @@ export function ProductForm({ onSuccess }: ProductFormProps) {
         throw uploadError;
       }
 
-      const { data: { publicUrl } } = supabase.storage
+      // Use signed URL for authenticated access (2 hour expiry)
+      const { data, error: signedUrlError } = await supabase.storage
         .from("product-images")
-        .getPublicUrl(filePath);
+        .createSignedUrl(filePath, 7200);
 
-      imageUrls.push(publicUrl);
+      if (signedUrlError || !data) {
+        throw signedUrlError || new Error("Failed to create signed URL");
+      }
+
+      imageUrls.push(data.signedUrl);
     }
 
     return imageUrls;

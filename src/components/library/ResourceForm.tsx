@@ -96,11 +96,16 @@ export function ResourceForm({ onSuccess }: ResourceFormProps) {
       throw uploadError;
     }
 
-    const { data: { publicUrl } } = supabase.storage
+    // Use signed URL for authenticated access (1 hour expiry)
+    const { data, error: signedUrlError } = await supabase.storage
       .from("library-documents")
-      .getPublicUrl(filePath);
+      .createSignedUrl(filePath, 3600);
 
-    return publicUrl;
+    if (signedUrlError || !data) {
+      throw signedUrlError || new Error("Failed to create signed URL");
+    }
+
+    return data.signedUrl;
   };
 
   const getFileSize = () => {
