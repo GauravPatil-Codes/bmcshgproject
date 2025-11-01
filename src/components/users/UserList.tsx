@@ -39,7 +39,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { UserForm } from "./UserForm";
-import { Trash2, Plus, Search, Filter } from "lucide-react";
+import { Trash2, Plus, Search, Filter, Users } from "lucide-react";
 
 interface User {
   id: string;
@@ -303,14 +303,24 @@ export const UserList = () => {
   return (
     <>
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>User Management</CardTitle>
-          {(isAdmin() || currentUserRoles.includes('PROJECT_MANAGER')) && (
-            <Button onClick={() => setShowCreateDialog(true)}>
-              <Plus className="mr-2 h-4 w-4" />
-              Add User
-            </Button>
-          )}
+        <CardHeader className="bg-gradient-to-br from-primary to-primary-light">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Users className="h-6 w-6 text-white" />
+              <div>
+                <CardTitle className="text-white">User Directory</CardTitle>
+                <p className="text-sm text-white/80 mt-1">
+                  Manage user accounts and role assignments
+                </p>
+              </div>
+            </div>
+            {(isAdmin() || currentUserRoles.includes('PROJECT_MANAGER')) && (
+              <Button onClick={() => setShowCreateDialog(true)} variant="secondary">
+                <Plus className="mr-2 h-4 w-4" />
+                Add User
+              </Button>
+            )}
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Search and Filter Section */}
