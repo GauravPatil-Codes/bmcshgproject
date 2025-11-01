@@ -5,6 +5,8 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { Loader2, Users, Shield, UserCog, Award } from "lucide-react";
 import { StatsCard } from "@/components/dashboard/StatsCard";
 import { supabase } from "@/integrations/supabase/client";
+import { Header } from "@/components/layout/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
 
 const UserManagement = () => {
   const { isAdmin, hasRole, loading } = useUserRole();
@@ -68,60 +70,66 @@ const UserManagement = () => {
   }
 
   return (
-    <div className="container py-8">
-      {/* Hero Section */}
-      <div className="mb-8 rounded-xl gradient-hero p-8 text-white shadow-primary">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold md:text-4xl">
-              User Management
-            </h1>
-            <p className="mt-2 text-lg text-white/90">
-              Manage user roles and permissions
-            </p>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <Sidebar />
+      <main className="md:ml-64 pt-16">
+        <div className="container py-8">
+          {/* Hero Section */}
+          <div className="mb-8 rounded-xl gradient-hero p-8 text-white shadow-primary">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h1 className="text-3xl font-bold md:text-4xl">
+                  User Management
+                </h1>
+                <p className="mt-2 text-lg text-white/90">
+                  Manage user roles and permissions
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 text-right">
+                <div className="text-sm text-white/80">Total Users</div>
+                <div className="text-4xl font-bold">{userStats.total}</div>
+                <div className="text-sm text-white/80">Active Accounts</div>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-col gap-2 text-right">
-            <div className="text-sm text-white/80">Total Users</div>
-            <div className="text-4xl font-bold">{userStats.total}</div>
-            <div className="text-sm text-white/80">Active Accounts</div>
+
+          {/* User Stats */}
+          <div className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <StatsCard
+              title="Total Users"
+              value={userStats.total.toString()}
+              subtitle="All Accounts"
+              icon={Users}
+              variant="default"
+            />
+            <StatsCard
+              title="Administrators"
+              value={userStats.admins.toString()}
+              subtitle="Admin Access"
+              icon={Shield}
+              variant="warning"
+            />
+            <StatsCard
+              title="Staff Members"
+              value={userStats.staff.toString()}
+              subtitle="Project Team"
+              icon={UserCog}
+              variant="accent"
+            />
+            <StatsCard
+              title="SHG Members"
+              value={userStats.members.toString()}
+              subtitle="Community Users"
+              icon={Award}
+              variant="success"
+            />
           </div>
+
+          {/* User List */}
+          <UserList />
         </div>
-      </div>
-
-      {/* User Stats */}
-      <div className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatsCard
-          title="Total Users"
-          value={userStats.total.toString()}
-          subtitle="All Accounts"
-          icon={Users}
-          variant="default"
-        />
-        <StatsCard
-          title="Administrators"
-          value={userStats.admins.toString()}
-          subtitle="Admin Access"
-          icon={Shield}
-          variant="warning"
-        />
-        <StatsCard
-          title="Staff Members"
-          value={userStats.staff.toString()}
-          subtitle="Project Team"
-          icon={UserCog}
-          variant="accent"
-        />
-        <StatsCard
-          title="SHG Members"
-          value={userStats.members.toString()}
-          subtitle="Community Users"
-          icon={Award}
-          variant="success"
-        />
-      </div>
-
-      {/* User List */}
-      <UserList />
+      </main>
     </div>
   );
 };
