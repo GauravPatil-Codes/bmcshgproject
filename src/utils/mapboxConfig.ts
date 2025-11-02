@@ -1,13 +1,9 @@
 // Mapbox configuration
-// SECURITY: Mapbox token must be set via environment variable
+// Public Mapbox token (safe to store in codebase)
 // Configure URL restrictions in your Mapbox dashboard:
 // 1. Go to https://account.mapbox.com/access-tokens/
 // 2. Add URL restrictions for your domain and *.lovable.app
-export const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN || '';
-
-if (!MAPBOX_TOKEN) {
-  console.warn('⚠️ VITE_MAPBOX_TOKEN is not set. Map features will not work.');
-}
+export const MAPBOX_TOKEN = 'pk.eyJ1IjoiZ2F1cmF2LWNvZGVzIiwiYSI6ImNtZ2l2Z2tsNjBhcjkycnNoMW5pNTltamIifQ.bb2qbyo3aNJGyfmQlAYiRQ';
 
 export const NAVI_MUMBAI_CENTER: [number, number] = [73.0297, 19.0330];
 export const DEFAULT_ZOOM = 11.5;
