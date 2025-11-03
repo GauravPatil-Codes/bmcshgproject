@@ -7,10 +7,15 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, CheckCircle2, AlertCircle, FileCheck, Download } from "lucide-react";
+import { Award, CheckCircle2, AlertCircle, FileCheck, Download, FileText, Calendar } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { LicenseList } from "@/components/compliance/LicenseList";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const Compliance = () => {
+  const [selectedEntity, setSelectedEntity] = useState<{ type: "SHG" | "MEMBER"; id: string; name: string } | null>(null);
+
   const { data: shgs, isLoading } = useQuery({
     queryKey: ["shgs-compliance"],
     queryFn: async () => {
@@ -18,6 +23,18 @@ const Compliance = () => {
         .from("shgs")
         .select("*")
         .order("grading_score", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const { data: licenses } = useQuery({
+    queryKey: ["all-licenses"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("licenses")
+        .select("*, shgs:entity_id(shg_name), members:entity_id(member_name)")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -70,9 +87,10 @@ const Compliance = () => {
             </div>
 
           <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="grading">Grading Status</TabsTrigger>
+              <TabsTrigger value="licenses">Licenses</TabsTrigger>
               <TabsTrigger value="audit">Audit Trail</TabsTrigger>
             </TabsList>
 
@@ -197,6 +215,118 @@ const Compliance = () => {
               </Card>
             </TabsContent>
 
+            <TabsContent value="licenses" className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-3">
+                <Card className="border-l-4 border-l-primary">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium">Total Licenses</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{licenses?.length || 0}</div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-success">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium">Active Licenses</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold text-green-600">
+                      {licenses?.filter(l => l.license_status === "ACTIVE").length || 0}
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="border-l-4 border-l-warning">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm font-medium">Expiring Soon</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold text-orange-600">
+                      {licenses?.filter(l => {
+                        if (!l.expiry_date) return false;
+                        const daysUntilExpiry = Math.ceil((new Date(l.expiry_date).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+                        return daysUntilExpiry > 0 && daysUntilExpiry <= 30;
+                      }).length || 0}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>License & Certification Overview</CardTitle>
+                  <CardDescription>
+                    View and manage licenses for all SHGs and members
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {isLoading ? (
+                      <>
+                        <Skeleton className="h-20 w-full" />
+                        <Skeleton className="h-20 w-full" />
+                      </>
+                    ) : licenses && licenses.length > 0 ? (
+                      licenses.map((license) => (
+                        <div
+                          key={license.id}
+                          className="p-4 border rounded-lg hover:bg-muted/50 transition-colors"
+                        >
+                          <div className="flex items-start justify-between">
+                            <div className="space-y-1 flex-1">
+                              <div className="flex items-center gap-2">
+                                <FileText className="h-4 w-4 text-muted-foreground" />
+                                <h4 className="font-semibold">
+                                  {license.license_type.replace(/_/g, " ")}
+                                </h4>
+                                <Badge
+                                  variant={
+                                    license.license_status === "ACTIVE"
+                                      ? "default"
+                                      : license.license_status === "EXPIRED"
+                                      ? "destructive"
+                                      : "secondary"
+                                  }
+                                >
+                                  {license.license_status}
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-muted-foreground">
+                                {license.entity_type} • License #{license.license_number || "N/A"}
+                              </p>
+                              {license.expiry_date && (
+                                <p className="text-sm flex items-center gap-1">
+                                  <Calendar className="h-3 w-3" />
+                                  Expires: {new Date(license.expiry_date).toLocaleDateString()}
+                                </p>
+                              )}
+                            </div>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() =>
+                                setSelectedEntity({
+                                  type: license.entity_type as "SHG" | "MEMBER",
+                                  id: license.entity_id,
+                                  name: license.entity_type,
+                                })
+                              }
+                            >
+                              View Details
+                            </Button>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="text-center py-12 text-muted-foreground">
+                        <FileText className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" />
+                        <p>No licenses or certifications added yet</p>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
             <TabsContent value="audit" className="space-y-4">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
@@ -238,6 +368,22 @@ const Compliance = () => {
           </div>
         </main>
       </div>
+
+      {/* License Detail Dialog */}
+      <Dialog open={!!selectedEntity} onOpenChange={() => setSelectedEntity(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Licenses & Certifications</DialogTitle>
+          </DialogHeader>
+          {selectedEntity && (
+            <LicenseList
+              entityType={selectedEntity.type}
+              entityId={selectedEntity.id}
+              entityName={selectedEntity.name}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

@@ -8,7 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { MemberList } from "@/components/members/MemberList";
 import { MemberForm } from "@/components/members/MemberForm";
-import { BaselineSurveyForm } from "@/components/shg/BaselineSurveyForm";
+import { BaselineSurveyForm } from "./BaselineSurveyForm";
+import { LicenseList } from "@/components/compliance/LicenseList";
 import { ArrowLeft, Edit, Users, Building2, TrendingUp, Award } from "lucide-react";
 import { useState } from "react";
 
@@ -341,6 +342,17 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
                   {shg.ecommerce_onboarded ? "Yes" : "No"}
                 </Badge>
               </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="licenses" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Licenses & Certifications</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LicenseList entityType="SHG" entityId={shgId} entityName={shg.shg_name} />
             </CardContent>
           </Card>
         </TabsContent>

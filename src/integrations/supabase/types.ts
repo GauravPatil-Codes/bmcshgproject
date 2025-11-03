@@ -845,6 +845,66 @@ export type Database = {
         }
         Relationships: []
       }
+      licenses: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          document_url: string | null
+          entity_id: string
+          entity_type: string
+          expiry_date: string | null
+          id: string
+          issue_date: string | null
+          issuing_authority: string | null
+          license_number: string | null
+          license_status: Database["public"]["Enums"]["license_status"]
+          license_type: Database["public"]["Enums"]["license_type"]
+          product_category: string | null
+          remarks: string | null
+          test_report_url: string | null
+          test_results: Json | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          document_url?: string | null
+          entity_id: string
+          entity_type: string
+          expiry_date?: string | null
+          id?: string
+          issue_date?: string | null
+          issuing_authority?: string | null
+          license_number?: string | null
+          license_status?: Database["public"]["Enums"]["license_status"]
+          license_type: Database["public"]["Enums"]["license_type"]
+          product_category?: string | null
+          remarks?: string | null
+          test_report_url?: string | null
+          test_results?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          document_url?: string | null
+          entity_id?: string
+          entity_type?: string
+          expiry_date?: string | null
+          id?: string
+          issue_date?: string | null
+          issuing_authority?: string | null
+          license_number?: string | null
+          license_status?: Database["public"]["Enums"]["license_status"]
+          license_type?: Database["public"]["Enums"]["license_type"]
+          product_category?: string | null
+          remarks?: string | null
+          test_report_url?: string | null
+          test_results?: Json | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       member_baseline_surveys: {
         Row: {
           attended_meetings_last_3months: number | null
@@ -1760,6 +1820,28 @@ export type Database = {
         | "ALF_PRESIDENT"
         | "SHG_PRESIDENT"
         | "MEMBER"
+      license_status:
+        | "ACTIVE"
+        | "EXPIRED"
+        | "PENDING"
+        | "REJECTED"
+        | "NOT_APPLIED"
+      license_type:
+        | "FSSAI"
+        | "GST"
+        | "SHOP_ACT"
+        | "HANDLOOM_MARK"
+        | "TEXTILE_WASHING_FASTNESS"
+        | "TEXTILE_COLOR_FASTNESS"
+        | "COSMETICS_PH_BALANCE"
+        | "SOAP_PH_BALANCE"
+        | "ISI_CERTIFICATION"
+        | "ORGANIC_CERTIFICATION"
+        | "TRADEMARK"
+        | "MSME_REGISTRATION"
+        | "POLLUTION_CONTROL"
+        | "FIRE_SAFETY"
+        | "OTHER"
       member_role: "PRESIDENT" | "SECRETARY" | "TREASURER" | "MEMBER"
       report_type:
         | "CRP_PERFORMANCE"
@@ -1918,6 +2000,30 @@ export const Constants = {
         "ALF_PRESIDENT",
         "SHG_PRESIDENT",
         "MEMBER",
+      ],
+      license_status: [
+        "ACTIVE",
+        "EXPIRED",
+        "PENDING",
+        "REJECTED",
+        "NOT_APPLIED",
+      ],
+      license_type: [
+        "FSSAI",
+        "GST",
+        "SHOP_ACT",
+        "HANDLOOM_MARK",
+        "TEXTILE_WASHING_FASTNESS",
+        "TEXTILE_COLOR_FASTNESS",
+        "COSMETICS_PH_BALANCE",
+        "SOAP_PH_BALANCE",
+        "ISI_CERTIFICATION",
+        "ORGANIC_CERTIFICATION",
+        "TRADEMARK",
+        "MSME_REGISTRATION",
+        "POLLUTION_CONTROL",
+        "FIRE_SAFETY",
+        "OTHER",
       ],
       member_role: ["PRESIDENT", "SECRETARY", "TREASURER", "MEMBER"],
       report_type: [

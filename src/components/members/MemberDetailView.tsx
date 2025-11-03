@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Edit, Phone, Mail, MapPin, IndianRupee, Briefcase, GraduationCap } from "lucide-react";
 import { BaselineSurveyForm } from "@/components/shg/BaselineSurveyForm";
 import { MemberBaselineSurveyForm } from "@/components/members/MemberBaselineSurveyForm";
+import { LicenseList } from "@/components/compliance/LicenseList";
 
 interface MemberDetailViewProps {
   memberId: string;
@@ -194,11 +195,12 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
 
       {/* Tabbed Content */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList className="grid w-full grid-cols-7">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="personal">Personal Info</TabsTrigger>
           <TabsTrigger value="financial">Financial</TabsTrigger>
           <TabsTrigger value="skills">Skills & Training</TabsTrigger>
+          <TabsTrigger value="licenses">Licenses</TabsTrigger>
           <TabsTrigger value="member-survey">Member Survey</TabsTrigger>
           <TabsTrigger value="baseline">SHG Survey</TabsTrigger>
         </TabsList>
@@ -417,6 +419,17 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
                   </div>
                 </div>
               )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="licenses" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Member Licenses & Certifications</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LicenseList entityType="MEMBER" entityId={memberId} entityName={member.member_name} />
             </CardContent>
           </Card>
         </TabsContent>
