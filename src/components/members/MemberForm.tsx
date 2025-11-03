@@ -347,6 +347,7 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState("basic");
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
+  const [shgName, setShgName] = useState<string>("");
   const queryClient = useQueryClient();
 
   const form = useForm<MemberFormData>({
@@ -367,7 +368,27 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
     if (memberId) {
       loadMember();
     }
-  }, [memberId]);
+    if (shgId) {
+      loadSHGDetails();
+    }
+  }, [memberId, shgId]);
+
+  const loadSHGDetails = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("shgs")
+        .select("shg_name, shg_code, zone, ward")
+        .eq("id", shgId)
+        .single();
+
+      if (error) throw error;
+      if (data) {
+        setShgName(data.shg_name);
+      }
+    } catch (error) {
+      console.error("Error loading SHG details:", error);
+    }
+  };
 
   const loadMember = async () => {
     if (!memberId) return;
@@ -549,6 +570,13 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
 
   return (
     <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+      {shgName && (
+        <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
+          <p className="text-sm text-muted-foreground">Adding member to SHG:</p>
+          <p className="text-lg font-semibold text-primary">{shgName}</p>
+        </div>
+      )}
+      
       <Tabs value={currentStep} onValueChange={handleTabChange} className="w-full">
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger 
@@ -582,7 +610,7 @@ export const MemberForm = ({ shgId, memberId, onSuccess, onSubmit }: MemberFormP
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="father_husband_name">SHG Name</Label>
+              <Label htmlFor="father_husband_name">Father/Husband Name</Label>
               <Input id="father_husband_name" {...form.register("father_husband_name")} />
             </div>
 

@@ -74,14 +74,51 @@ export const MemberBaselineSurveyForm = ({ memberId, onSuccess }: MemberBaseline
   const [loading, setLoading] = useState(true);
   const [surveyId, setSurveyId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState("personal");
+  const [memberData, setMemberData] = useState<any>(null);
+  const [shgData, setShgData] = useState<any>(null);
 
   const { register, handleSubmit, reset, formState: { errors, isSubmitting }, watch, setValue } = useForm<MemberBaselineSurveyData>({
     resolver: zodResolver(memberBaselineSurveySchema),
   });
 
   useEffect(() => {
+    loadMemberAndSHGData();
     loadSurvey();
   }, [memberId]);
+
+  const loadMemberAndSHGData = async () => {
+    try {
+      // Load member data
+      const { data: member, error: memberError } = await supabase
+        .from("members")
+        .select(`
+          *,
+          shgs:shg_id (
+            shg_name,
+            shg_code,
+            zone,
+            ward
+          )
+        `)
+        .eq("id", memberId)
+        .single();
+
+      if (memberError) throw memberError;
+      
+      if (member) {
+        setMemberData(member);
+        setShgData(member.shgs);
+        
+        // Auto-populate from member data
+        setValue("family_size", member.family_size || undefined);
+        setValue("family_income", member.family_income || undefined);
+        setValue("education_completed", member.education_level || "");
+        setValue("monthly_personal_income", member.family_income || undefined);
+      }
+    } catch (error) {
+      console.error("Error loading member/SHG data:", error);
+    }
+  };
 
   const loadSurvey = async () => {
     try {
@@ -152,6 +189,16 @@ export const MemberBaselineSurveyForm = ({ memberId, onSuccess }: MemberBaseline
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {memberData && shgData && (
+        <div className="bg-primary/5 p-4 rounded-lg border border-primary/20 mb-4">
+          <p className="text-sm text-muted-foreground">Member Baseline Survey for:</p>
+          <p className="text-lg font-semibold text-primary">{memberData.member_name}</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            SHG: {shgData.shg_name} | Zone: {shgData.zone} | Ward: {shgData.ward}
+          </p>
+        </div>
+      )}
+      
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="personal">Personal</TabsTrigger>

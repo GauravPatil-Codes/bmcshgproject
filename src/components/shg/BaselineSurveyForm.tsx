@@ -80,6 +80,7 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
   const [loading, setLoading] = useState(false);
   const [surveyId, setSurveyId] = useState<string | null>(null);
   const [currentTab, setCurrentTab] = useState("header");
+  const [shgData, setShgData] = useState<any>(null);
 
   const form = useForm<BaselineSurveyData>({
     resolver: zodResolver(baselineSurveySchema),
@@ -87,8 +88,48 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
   });
 
   useEffect(() => {
+    loadSHGData();
     loadSurvey();
   }, [shgId]);
+
+  const loadSHGData = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("shgs")
+        .select("*")
+        .eq("id", shgId)
+        .single();
+
+      if (error) throw error;
+      
+      if (data) {
+        setShgData(data);
+        // Auto-populate form fields from SHG data
+        form.setValue("zone", data.zone || "");
+        form.setValue("ward", data.ward || "");
+        form.setValue("shg_name", data.shg_name || "");
+        form.setValue("shg_code", data.shg_code || "");
+        form.setValue("address_line1", data.address || "");
+        form.setValue("mobile_no", data.contact_phone || "");
+        form.setValue("is_registered", !!data.registration_number);
+        form.setValue("registered_with", data.registration_number ? "Yes" : "");
+        form.setValue("registration_number", data.registration_number || "");
+        form.setValue("has_bank_account", !!data.bank_account_number);
+        form.setValue("bank_name", data.bank_name || "");
+        form.setValue("bank_account_number", data.bank_account_number || "");
+        form.setValue("current_savings_amount", data.current_savings_amount || 0);
+        
+        if (data.formation_date) {
+          form.setValue("formation_year", new Date(data.formation_date).getFullYear());
+        }
+        if (data.registration_date) {
+          form.setValue("registration_year", new Date(data.registration_date).getFullYear());
+        }
+      }
+    } catch (error: any) {
+      console.error("Error loading SHG data:", error);
+    }
+  };
 
   const loadSurvey = async () => {
     try {
@@ -103,6 +144,7 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
 
       if (data) {
         setSurveyId(data.id);
+        // Only override form values if survey data exists
         form.reset(data);
       }
     } catch (error: any) {
@@ -156,6 +198,16 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      {shgData && (
+        <div className="bg-primary/5 p-4 rounded-lg border border-primary/20 mb-4">
+          <p className="text-sm text-muted-foreground">Baseline Survey for:</p>
+          <p className="text-lg font-semibold text-primary">{shgData.shg_name}</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            Zone: {shgData.zone} | Ward: {shgData.ward}
+          </p>
+        </div>
+      )}
+      
       <Tabs value={currentTab} onValueChange={setCurrentTab}>
         <TabsList className="grid grid-cols-7 w-full">
           <TabsTrigger value="header">Header</TabsTrigger>
@@ -181,6 +233,8 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
                     id="zone"
                     {...form.register("zone")}
                     placeholder="Enter zone"
+                    disabled
+                    className="bg-muted"
                   />
                 </div>
                 <div>
@@ -189,6 +243,8 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
                     id="ward"
                     {...form.register("ward")}
                     placeholder="Enter ward"
+                    disabled
+                    className="bg-muted"
                   />
                 </div>
                 <div>
@@ -197,6 +253,8 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
                     id="shg_name"
                     {...form.register("shg_name")}
                     placeholder="Enter SHG name"
+                    disabled
+                    className="bg-muted"
                   />
                 </div>
                 <div>
@@ -205,6 +263,8 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
                     id="shg_code"
                     {...form.register("shg_code")}
                     placeholder="Enter SHG code"
+                    disabled
+                    className="bg-muted"
                   />
                 </div>
                 <div>
