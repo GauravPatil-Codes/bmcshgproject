@@ -31,30 +31,141 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter basename="/nmmcshgdashboard">
+      <BrowserRouter basename="/">
         <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
-        <Route path="/fieldstaff" element={<ProtectedRoute><FieldStaff /></ProtectedRoute>} />
-        <Route path="/tracker" element={<ProtectedRoute><MobileTracker /></ProtectedRoute>} />
-        <Route path="/users" element={<ProtectedRoute><UserManagement /></ProtectedRoute>} />
-        <Route path="/ai-assistant" element={<ProtectedRoute><AIAssistant /></ProtectedRoute>} />
-          <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
-          <Route path="/shgmembers" element={<ProtectedRoute><Members /></ProtectedRoute>} />
-          <Route path="/members" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <Index />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/fieldstaff"
+            element={
+              <ProtectedRoute>
+                <FieldStaff />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/tracker"
+            element={
+              <ProtectedRoute>
+                <MobileTracker />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users"
+            element={
+              <ProtectedRoute>
+                <UserManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ai-assistant"
+            element={
+              <ProtectedRoute>
+                <AIAssistant />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/shgs"
+            element={
+              <ProtectedRoute>
+                <SHGManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/shgmembers"
+            element={
+              <ProtectedRoute>
+                <Members />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/members"
+            element={
+              <ProtectedRoute>
+                <MemberDashboard />
+              </ProtectedRoute>
+            }
+          />
 
-           <Route path="/federations" element={<ProtectedRoute><Federation /></ProtectedRoute>} />
-           <Route path="/market" element={<ProtectedRoute><Marketplace /></ProtectedRoute>} />
-           <Route path="/training" element={<ProtectedRoute><Training /></ProtectedRoute>} />
-           <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
-           <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
-           <Route path="/compliance" element={<ProtectedRoute><Compliance /></ProtectedRoute>} />
-           <Route path="/library" element={<ProtectedRoute><Library /></ProtectedRoute>} />
-           <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
+          <Route
+            path="/federations"
+            element={
+              <ProtectedRoute>
+                <Federation />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/market"
+            element={
+              <ProtectedRoute>
+                <Marketplace />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/training"
+            element={
+              <ProtectedRoute>
+                <Training />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/reports"
+            element={
+              <ProtectedRoute>
+                <Reports />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/compliance"
+            element={
+              <ProtectedRoute>
+                <Compliance />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/library"
+            element={
+              <ProtectedRoute>
+                <Library />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute>
+                <Analytics />
+              </ProtectedRoute>
+            }
+          />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
-
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
