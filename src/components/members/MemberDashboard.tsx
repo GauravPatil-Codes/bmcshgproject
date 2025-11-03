@@ -36,7 +36,7 @@ export const MemberDashboard = () => {
         .from("members")
         .select(`
           *,
-          shgs!inner(shg_name, ward, zone, registered_with)
+          shgs!inner(shg_name, ward, zone, registration_number)
         `)
         .order("created_at", { ascending: false });
 
@@ -59,9 +59,9 @@ export const MemberDashboard = () => {
     const matchesScheme = schemeFilter === "all" || 
       (member.training_participation && member.training_participation.includes(schemeFilter));
     
-    // Registration type filter - check SHG registration
+    // Registration type filter - check SHG registration number
     const matchesRegistration = registrationFilter === "all" || 
-      member.shgs?.registered_with === registrationFilter;
+      (member.shgs?.registration_number && member.shgs.registration_number.includes(registrationFilter));
 
     return matchesSearch && matchesWard && matchesCaste && matchesPoverty && matchesScheme && matchesRegistration;
   });
