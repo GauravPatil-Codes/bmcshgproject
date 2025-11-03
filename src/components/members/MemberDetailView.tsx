@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Edit, Phone, Mail, MapPin, IndianRupee, Briefcase, GraduationCap } from "lucide-react";
 import { BaselineSurveyForm } from "@/components/shg/BaselineSurveyForm";
+import { MemberBaselineSurveyForm } from "@/components/members/MemberBaselineSurveyForm";
 
 interface MemberDetailViewProps {
   memberId: string;
@@ -193,12 +194,13 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
 
       {/* Tabbed Content */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-6">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="personal">Personal Info</TabsTrigger>
           <TabsTrigger value="financial">Financial</TabsTrigger>
           <TabsTrigger value="skills">Skills & Training</TabsTrigger>
-          <TabsTrigger value="baseline">Baseline Survey</TabsTrigger>
+          <TabsTrigger value="member-survey">Member Survey</TabsTrigger>
+          <TabsTrigger value="baseline">SHG Survey</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
@@ -419,9 +421,27 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
           </Card>
         </TabsContent>
 
+        <TabsContent value="member-survey" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Member Baseline Survey</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <MemberBaselineSurveyForm memberId={memberId} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="baseline" className="space-y-4">
           {member.shg_id ? (
-            <BaselineSurveyForm shgId={member.shg_id} />
+            <Card>
+              <CardHeader>
+                <CardTitle>SHG Baseline Survey</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <BaselineSurveyForm shgId={member.shg_id} />
+              </CardContent>
+            </Card>
           ) : (
             <Card>
               <CardContent className="py-12 text-center">

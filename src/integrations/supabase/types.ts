@@ -845,6 +845,209 @@ export type Database = {
         }
         Relationships: []
       }
+      member_baseline_surveys: {
+        Row: {
+          attended_meetings_last_3months: number | null
+          availed_govt_schemes: Json | null
+          aware_of_govt_schemes: boolean | null
+          bank_name: string | null
+          business_challenges: Json | null
+          business_monthly_income: number | null
+          business_type: string | null
+          created_at: string | null
+          currently_employed: boolean | null
+          disability_status: string | null
+          education_completed: string | null
+          employment_type: string | null
+          family_expenses: number | null
+          family_income: number | null
+          family_size: number | null
+          future_goals: string | null
+          has_bank_account: boolean | null
+          has_business: boolean | null
+          has_health_insurance: boolean | null
+          has_insurance: boolean | null
+          has_internet_access: boolean | null
+          has_loans: boolean | null
+          has_pension_scheme: boolean | null
+          has_smartphone: boolean | null
+          health_status: string | null
+          housing_type: string | null
+          id: string
+          insurance_types: Json | null
+          interested_in_enterprise: boolean | null
+          interested_in_training: boolean | null
+          interested_schemes: Json | null
+          land_size_acres: number | null
+          literacy_level: string | null
+          livestock_owned: Json | null
+          loan_sources: Json | null
+          member_id: string
+          monthly_household_income: number | null
+          monthly_personal_income: number | null
+          monthly_savings_amount: number | null
+          owns_house: boolean | null
+          owns_land: boolean | null
+          owns_vehicle: boolean | null
+          preferred_training_areas: Json | null
+          primary_income_source: string | null
+          remarks: string | null
+          saves_regularly: boolean | null
+          secondary_income_source: string | null
+          shg_loan_amount: number | null
+          shg_loan_purpose: string | null
+          shg_position: string | null
+          skills_possessed: Json | null
+          social_security_schemes: Json | null
+          support_needed: string | null
+          survey_date: string | null
+          surveyed_by: string | null
+          taken_shg_loan: boolean | null
+          total_loan_amount: number | null
+          updated_at: string | null
+          uses_digital_banking: boolean | null
+          vehicle_types: Json | null
+          vocational_training: Json | null
+          years_in_shg: number | null
+        }
+        Insert: {
+          attended_meetings_last_3months?: number | null
+          availed_govt_schemes?: Json | null
+          aware_of_govt_schemes?: boolean | null
+          bank_name?: string | null
+          business_challenges?: Json | null
+          business_monthly_income?: number | null
+          business_type?: string | null
+          created_at?: string | null
+          currently_employed?: boolean | null
+          disability_status?: string | null
+          education_completed?: string | null
+          employment_type?: string | null
+          family_expenses?: number | null
+          family_income?: number | null
+          family_size?: number | null
+          future_goals?: string | null
+          has_bank_account?: boolean | null
+          has_business?: boolean | null
+          has_health_insurance?: boolean | null
+          has_insurance?: boolean | null
+          has_internet_access?: boolean | null
+          has_loans?: boolean | null
+          has_pension_scheme?: boolean | null
+          has_smartphone?: boolean | null
+          health_status?: string | null
+          housing_type?: string | null
+          id?: string
+          insurance_types?: Json | null
+          interested_in_enterprise?: boolean | null
+          interested_in_training?: boolean | null
+          interested_schemes?: Json | null
+          land_size_acres?: number | null
+          literacy_level?: string | null
+          livestock_owned?: Json | null
+          loan_sources?: Json | null
+          member_id: string
+          monthly_household_income?: number | null
+          monthly_personal_income?: number | null
+          monthly_savings_amount?: number | null
+          owns_house?: boolean | null
+          owns_land?: boolean | null
+          owns_vehicle?: boolean | null
+          preferred_training_areas?: Json | null
+          primary_income_source?: string | null
+          remarks?: string | null
+          saves_regularly?: boolean | null
+          secondary_income_source?: string | null
+          shg_loan_amount?: number | null
+          shg_loan_purpose?: string | null
+          shg_position?: string | null
+          skills_possessed?: Json | null
+          social_security_schemes?: Json | null
+          support_needed?: string | null
+          survey_date?: string | null
+          surveyed_by?: string | null
+          taken_shg_loan?: boolean | null
+          total_loan_amount?: number | null
+          updated_at?: string | null
+          uses_digital_banking?: boolean | null
+          vehicle_types?: Json | null
+          vocational_training?: Json | null
+          years_in_shg?: number | null
+        }
+        Update: {
+          attended_meetings_last_3months?: number | null
+          availed_govt_schemes?: Json | null
+          aware_of_govt_schemes?: boolean | null
+          bank_name?: string | null
+          business_challenges?: Json | null
+          business_monthly_income?: number | null
+          business_type?: string | null
+          created_at?: string | null
+          currently_employed?: boolean | null
+          disability_status?: string | null
+          education_completed?: string | null
+          employment_type?: string | null
+          family_expenses?: number | null
+          family_income?: number | null
+          family_size?: number | null
+          future_goals?: string | null
+          has_bank_account?: boolean | null
+          has_business?: boolean | null
+          has_health_insurance?: boolean | null
+          has_insurance?: boolean | null
+          has_internet_access?: boolean | null
+          has_loans?: boolean | null
+          has_pension_scheme?: boolean | null
+          has_smartphone?: boolean | null
+          health_status?: string | null
+          housing_type?: string | null
+          id?: string
+          insurance_types?: Json | null
+          interested_in_enterprise?: boolean | null
+          interested_in_training?: boolean | null
+          interested_schemes?: Json | null
+          land_size_acres?: number | null
+          literacy_level?: string | null
+          livestock_owned?: Json | null
+          loan_sources?: Json | null
+          member_id?: string
+          monthly_household_income?: number | null
+          monthly_personal_income?: number | null
+          monthly_savings_amount?: number | null
+          owns_house?: boolean | null
+          owns_land?: boolean | null
+          owns_vehicle?: boolean | null
+          preferred_training_areas?: Json | null
+          primary_income_source?: string | null
+          remarks?: string | null
+          saves_regularly?: boolean | null
+          secondary_income_source?: string | null
+          shg_loan_amount?: number | null
+          shg_loan_purpose?: string | null
+          shg_position?: string | null
+          skills_possessed?: Json | null
+          social_security_schemes?: Json | null
+          support_needed?: string | null
+          survey_date?: string | null
+          surveyed_by?: string | null
+          taken_shg_loan?: boolean | null
+          total_loan_amount?: number | null
+          updated_at?: string | null
+          uses_digital_banking?: boolean | null
+          vehicle_types?: Json | null
+          vocational_training?: Json | null
+          years_in_shg?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_baseline_surveys_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       members: {
         Row: {
           aadhaar_number: string | null
