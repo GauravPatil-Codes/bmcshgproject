@@ -30,7 +30,7 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
             shg_code,
             zone,
             ward,
-            registered_with
+            registration_number
           )
         `)
         .eq("id", memberId)
@@ -229,8 +229,8 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
                   <p className="font-medium">{shg?.ward || "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Registered With</p>
-                  <p className="font-medium">{shg?.registered_with || "N/A"}</p>
+                  <p className="text-sm text-muted-foreground">Registration Number</p>
+                  <p className="font-medium">{shg?.registration_number || "N/A"}</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Join Date</p>

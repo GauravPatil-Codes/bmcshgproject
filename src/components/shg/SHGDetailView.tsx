@@ -164,6 +164,7 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
               <TabsTrigger value="members">Members</TabsTrigger>
               <TabsTrigger value="financial">Financial</TabsTrigger>
               <TabsTrigger value="performance">Performance</TabsTrigger>
+              <TabsTrigger value="licenses">Licenses</TabsTrigger>
               <TabsTrigger value="baseline">Baseline Survey</TabsTrigger>
             </TabsList>
 

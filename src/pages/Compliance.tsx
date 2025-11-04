@@ -33,7 +33,7 @@ const Compliance = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("licenses")
-        .select("*, shgs:entity_id(shg_name), members:entity_id(member_name)")
+        .select("*")
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data;
