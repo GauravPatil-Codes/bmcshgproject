@@ -159,10 +159,24 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
     try {
       setLoading(true);
       
+      // Clean up the data - convert empty strings to null for numeric fields
+      const cleanedData = {
+        ...data,
+        formation_year: data.formation_year || null,
+        registration_year: data.registration_year || null,
+        number_of_members: data.number_of_members || null,
+        current_savings_amount: data.current_savings_amount || null,
+        skill_bank_account: data.skill_bank_account || 0,
+        skill_write_cheque: data.skill_write_cheque || 0,
+        skill_atm_withdrawal: data.skill_atm_withdrawal || 0,
+        skill_net_banking: data.skill_net_banking || 0,
+        skill_personal_account: data.skill_personal_account || 0,
+      };
+      
       if (surveyId) {
         const { error } = await supabase
           .from("baseline_surveys")
-          .update(data)
+          .update(cleanedData)
           .eq("id", surveyId);
 
         if (error) throw error;
@@ -170,7 +184,7 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
       } else {
         const { data: newSurvey, error } = await supabase
           .from("baseline_surveys")
-          .insert({ ...data, shg_id: shgId })
+          .insert({ ...cleanedData, shg_id: shgId })
           .select()
           .single();
 
@@ -182,7 +196,7 @@ export const BaselineSurveyForm = ({ shgId, onSuccess }: BaselineSurveyFormProps
       if (onSuccess) onSuccess();
     } catch (error: any) {
       console.error("Error saving survey:", error);
-      toast.error("Failed to save survey");
+      toast.error(`Failed to save survey: ${error.message}`);
     } finally {
       setLoading(false);
     }

@@ -46,6 +46,23 @@ export const WardHeadForm = ({ onSuccess, onCancel }: WardHeadFormProps) => {
   const onSubmit = async (data: WardHeadFormData) => {
     setLoading(true);
     try {
+      // Parse and validate office location first
+      const locationParts = data.officeLocation.split(',').map(s => s.trim());
+      if (locationParts.length !== 2) {
+        throw new Error("Office location must be in format: latitude, longitude");
+      }
+      
+      const lat = parseFloat(locationParts[0]);
+      const lng = parseFloat(locationParts[1]);
+      
+      if (isNaN(lat) || isNaN(lng)) {
+        throw new Error("Invalid coordinates. Please enter valid latitude and longitude");
+      }
+      
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        throw new Error("Coordinates out of range. Latitude: -90 to 90, Longitude: -180 to 180");
+      }
+
       // Create auth user
       const { data: authData, error: authError } = await supabase.auth.signUp({
         email: data.email,
@@ -83,8 +100,7 @@ export const WardHeadForm = ({ onSuccess, onCancel }: WardHeadFormProps) => {
 
       if (roleError) throw roleError;
 
-      // Parse office location (expecting "lat,lng" format for now, can be improved)
-      const [lat, lng] = data.officeLocation.split(',').map(s => parseFloat(s.trim()));
+      // Create PostGIS POINT (note: PostGIS uses lng, lat order)
       const officePoint = `POINT(${lng} ${lat})`;
 
       // Create ward head location entry

@@ -146,10 +146,23 @@ export const MemberBaselineSurveyForm = ({ memberId, onSuccess }: MemberBaseline
     try {
       const { data: { user } } = await supabase.auth.getUser();
       
+      // Clean up data - convert empty strings and undefined to null for numeric fields
       const surveyData = {
         ...data,
         member_id: memberId,
-        surveyed_by: user?.id,
+        surveyed_by: user?.id || null,
+        family_size: data.family_size || null,
+        family_income: data.family_income || null,
+        family_expenses: data.family_expenses || null,
+        monthly_household_income: data.monthly_household_income || null,
+        land_size_acres: data.land_size_acres || null,
+        monthly_personal_income: data.monthly_personal_income || null,
+        business_monthly_income: data.business_monthly_income || null,
+        monthly_savings_amount: data.monthly_savings_amount || null,
+        total_loan_amount: data.total_loan_amount || null,
+        years_in_shg: data.years_in_shg || null,
+        attended_meetings_last_3months: data.attended_meetings_last_3months || null,
+        shg_loan_amount: data.shg_loan_amount || null,
       };
 
       if (surveyId) {
@@ -173,9 +186,9 @@ export const MemberBaselineSurveyForm = ({ memberId, onSuccess }: MemberBaseline
       }
 
       if (onSuccess) onSuccess();
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error saving survey:", error);
-      toast.error("Failed to save baseline survey");
+      toast.error(`Failed to save baseline survey: ${error.message}`);
     }
   };
 
