@@ -10,7 +10,8 @@ import { MemberList } from "@/components/members/MemberList";
 import { MemberForm } from "@/components/members/MemberForm";
 import { BaselineSurveyForm } from "./BaselineSurveyForm";
 import { LicenseList } from "@/components/compliance/LicenseList";
-import { ArrowLeft, Edit, Users, Building2, TrendingUp, Award } from "lucide-react";
+import { SHGIDCard } from "./SHGIDCard";
+import { ArrowLeft, Edit, Users, Building2, TrendingUp, Award, CreditCard } from "lucide-react";
 import { useState } from "react";
 
 interface SHGDetailViewProps {
@@ -164,6 +165,10 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
               <TabsTrigger value="members">Members</TabsTrigger>
               <TabsTrigger value="financial">Financial</TabsTrigger>
               <TabsTrigger value="performance">Performance</TabsTrigger>
+              <TabsTrigger value="idcard">
+                <CreditCard className="h-4 w-4 mr-2" />
+                ID Card
+              </TabsTrigger>
               <TabsTrigger value="licenses">Licenses</TabsTrigger>
               <TabsTrigger value="baseline">Baseline Survey</TabsTrigger>
             </TabsList>
@@ -343,6 +348,26 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
                   {shg.ecommerce_onboarded ? "Yes" : "No"}
                 </Badge>
               </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="idcard" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>SHG ID Card</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SHGIDCard
+                shgId={shgId}
+                shgName={shg.shg_name}
+                shgCode={shg.shg_code}
+                registrationNumber={shg.registration_number}
+                presidentName={shg.president_name}
+                zone={shg.zone}
+                ward={shg.ward}
+                formationDate={shg.formation_date}
+              />
             </CardContent>
           </Card>
         </TabsContent>

@@ -5,10 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Edit, Phone, Mail, MapPin, IndianRupee, Briefcase, GraduationCap } from "lucide-react";
+import { ArrowLeft, Edit, Phone, Mail, MapPin, IndianRupee, Briefcase, GraduationCap, CreditCard } from "lucide-react";
 import { BaselineSurveyForm } from "@/components/shg/BaselineSurveyForm";
 import { MemberBaselineSurveyForm } from "@/components/members/MemberBaselineSurveyForm";
 import { LicenseList } from "@/components/compliance/LicenseList";
+import { MemberIDCard } from "./MemberIDCard";
 
 interface MemberDetailViewProps {
   memberId: string;
@@ -200,6 +201,10 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
           <TabsTrigger value="personal">Personal Info</TabsTrigger>
           <TabsTrigger value="financial">Financial</TabsTrigger>
           <TabsTrigger value="skills">Skills & Training</TabsTrigger>
+          <TabsTrigger value="idcard">
+            <CreditCard className="h-4 w-4 mr-2" />
+            ID Card
+          </TabsTrigger>
           <TabsTrigger value="licenses">Licenses</TabsTrigger>
           <TabsTrigger value="member-survey">Member Survey</TabsTrigger>
           <TabsTrigger value="baseline">SHG Survey</TabsTrigger>
@@ -419,6 +424,25 @@ export const MemberDetailView = ({ memberId, onBack, onEdit }: MemberDetailViewP
                   </div>
                 </div>
               )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="idcard" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Member ID Card</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <MemberIDCard
+                memberId={memberId}
+                memberName={member.member_name}
+                shgName={shg?.shg_name || "N/A"}
+                aadhaarNumber={member.aadhaar_number}
+                mobileNumber={member.mobile_number}
+                memberRole={member.role}
+                joinDate={member.join_date}
+              />
             </CardContent>
           </Card>
         </TabsContent>
