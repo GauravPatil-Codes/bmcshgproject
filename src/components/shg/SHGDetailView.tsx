@@ -160,7 +160,7 @@ export const SHGDetailView = ({ shgId, onBack, onEdit }: SHGDetailViewProps) => 
       </div>
 
       <Tabs defaultValue="overview" className="w-full">
-            <TabsList>
+            <TabsList className="flex flex-wrap h-auto gap-1">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="members">Members</TabsTrigger>
               <TabsTrigger value="financial">Financial</TabsTrigger>
