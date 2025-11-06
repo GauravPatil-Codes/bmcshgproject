@@ -6,6 +6,7 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import nmmcLogo from "@/assets/nmmc-logo.jpeg";
 
 interface MemberIDCardProps {
   memberId: string;
@@ -111,7 +112,7 @@ export const MemberIDCard = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <img 
-                  src="/src/assets/logo.png" 
+                  src={nmmcLogo} 
                   alt="NMMC Logo" 
                   className="h-8 w-8 object-contain"
                 />
@@ -126,7 +127,7 @@ export const MemberIDCard = ({
             </div>
           </div>
 
-          <div className="absolute top-12 left-0 right-0 bottom-0 px-4 py-2">
+          <div className="absolute top-[48px] left-0 right-0 bottom-0 px-4 py-2">
             <div className="flex h-full gap-3">
               <div className="flex-1 flex flex-col justify-between">
                 <div className="space-y-1">

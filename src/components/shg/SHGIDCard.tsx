@@ -6,6 +6,7 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import nmmcLogo from "@/assets/nmmc-logo.jpeg";
 
 interface SHGIDCardProps {
   shgId: string;
@@ -105,11 +106,11 @@ export const SHGIDCard = ({
           className="relative bg-gradient-to-br from-[hsl(210,100%,25%)] to-[hsl(180,100%,35%)]"
           style={{ width: `${cardWidth}px`, height: `${cardHeight}px` }}
         >
-          <div className="absolute top-0 left-0 right-0 bg-white/95 px-3 py-2 border-b-2 border-[hsl(25,100%,50%)]">
+          <div className="absolute top-0 left-0 right-0 bg-white/95 px-3 py-2 border-b-2 border-[hsl(45,100%,45%)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <img 
-                  src="/src/assets/logo.png" 
+                  src={nmmcLogo} 
                   alt="NMMC Logo" 
                   className="h-8 w-8 object-contain"
                 />
@@ -118,13 +119,13 @@ export const SHGIDCard = ({
                   <div>MUNICIPAL CORPORATION</div>
                 </div>
               </div>
-              <div className="text-[7px] font-semibold text-[hsl(25,100%,50%)]">
+              <div className="text-[7px] font-semibold text-[hsl(45,100%,45%)]">
                 SHG ID CARD
               </div>
             </div>
           </div>
 
-          <div className="absolute top-12 left-0 right-0 bottom-0 px-4 py-2">
+          <div className="absolute top-[48px] left-0 right-0 bottom-0 px-4 py-2">
             <div className="flex h-full gap-3">
               <div className="flex-1 flex flex-col justify-between">
                 <div className="space-y-1">
@@ -187,7 +188,7 @@ export const SHGIDCard = ({
             </div>
           </div>
 
-          <div className="absolute bottom-0 left-0 right-0 bg-[hsl(25,100%,50%)] px-3 py-1">
+          <div className="absolute bottom-0 left-0 right-0 bg-[hsl(45,100%,45%)] px-3 py-1">
             <div className="text-[6px] text-white text-center font-medium">
               Self Help Group Identification Card
             </div>
