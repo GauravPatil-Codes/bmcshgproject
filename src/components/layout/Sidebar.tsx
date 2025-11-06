@@ -15,6 +15,8 @@ import {
   UserPlus2,
   UserCog,
   Sparkles,
+  Briefcase,
+  Store,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -23,6 +25,8 @@ const allNavigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP', 'CITY_NODAL_OFFICER'] },
   { name: "SHG Management", href: "/shgs", icon: Users, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP'] },
   { name: "Members Dashboard", href: "/members", icon: UserPlus2, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP'] },
+  { name: "Self Employment", href: "/self-employment", icon: Briefcase, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP'] },
+  { name: "Street Vendors", href: "/street-vendors", icon: Store, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP'] },
   { name: "Federations", href: "/federations", icon: Building2, roles: ['ADMIN', 'PROJECT_MANAGER', 'CITY_NODAL_OFFICER'] },
   { name: "Training", href: "/training", icon: Calendar, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP', 'MEMBER'] },
   { name: "Market Access", href: "/market", icon: ShoppingBag, roles: ['ADMIN', 'PROJECT_MANAGER', 'WARD_COORDINATOR', 'CRP'] },

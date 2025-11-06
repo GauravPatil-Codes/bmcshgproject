@@ -22,6 +22,8 @@ import FieldStaff from "./pages/FieldStaff";
 import MobileTracker from "./pages/MobileTracker";
 import UserManagement from "./pages/UserManagement";
 import AIAssistant from "./pages/AIAssistant";
+import SelfEmploymentProgram from "./pages/SelfEmploymentProgram";
+import StreetVendorsProgram from "./pages/StreetVendorsProgram";
 
 const queryClient = new QueryClient();
 
@@ -41,7 +43,8 @@ const App = () => (
         <Route path="/ai-assistant" element={<ProtectedRoute><AIAssistant /></ProtectedRoute>} />
           <Route path="/shgs" element={<ProtectedRoute><SHGManagement /></ProtectedRoute>} />
           <Route path="/members" element={<ProtectedRoute><Members /></ProtectedRoute>} />
-
+          <Route path="/self-employment" element={<ProtectedRoute><SelfEmploymentProgram /></ProtectedRoute>} />
+          <Route path="/street-vendors" element={<ProtectedRoute><StreetVendorsProgram /></ProtectedRoute>} />
            <Route path="/federations" element={<ProtectedRoute><Federation /></ProtectedRoute>} />
            <Route path="/market" element={<ProtectedRoute><Marketplace /></ProtectedRoute>} />
            <Route path="/training" element={<ProtectedRoute><Training /></ProtectedRoute>} />

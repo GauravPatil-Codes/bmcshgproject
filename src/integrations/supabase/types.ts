@@ -1430,6 +1430,133 @@ export type Database = {
         }
         Relationships: []
       }
+      sep_entrepreneurs: {
+        Row: {
+          bank_account: string | null
+          bank_name: string | null
+          business_registration_status: string | null
+          created_at: string
+          created_by: string | null
+          dpr_status: string
+          email: string | null
+          enterprise_type: string
+          entrepreneur_name: string
+          id: string
+          license_number: string | null
+          member_id: string | null
+          mentoring_sessions_completed: number | null
+          mobile: string
+          seed_grant_amount: number | null
+          seed_grant_status: string | null
+          skill_training_completed: boolean | null
+          status: string
+          support_type: string
+          updated_at: string
+          ward_id: string
+          zone_id: string
+        }
+        Insert: {
+          bank_account?: string | null
+          bank_name?: string | null
+          business_registration_status?: string | null
+          created_at?: string
+          created_by?: string | null
+          dpr_status?: string
+          email?: string | null
+          enterprise_type: string
+          entrepreneur_name: string
+          id?: string
+          license_number?: string | null
+          member_id?: string | null
+          mentoring_sessions_completed?: number | null
+          mobile: string
+          seed_grant_amount?: number | null
+          seed_grant_status?: string | null
+          skill_training_completed?: boolean | null
+          status?: string
+          support_type: string
+          updated_at?: string
+          ward_id: string
+          zone_id: string
+        }
+        Update: {
+          bank_account?: string | null
+          bank_name?: string | null
+          business_registration_status?: string | null
+          created_at?: string
+          created_by?: string | null
+          dpr_status?: string
+          email?: string | null
+          enterprise_type?: string
+          entrepreneur_name?: string
+          id?: string
+          license_number?: string | null
+          member_id?: string | null
+          mentoring_sessions_completed?: number | null
+          mobile?: string
+          seed_grant_amount?: number | null
+          seed_grant_status?: string | null
+          skill_training_completed?: boolean | null
+          status?: string
+          support_type?: string
+          updated_at?: string
+          ward_id?: string
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sep_entrepreneurs_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sep_mentoring_sessions: {
+        Row: {
+          action_items: string | null
+          created_at: string
+          entrepreneur_id: string
+          id: string
+          mentor_name: string
+          next_session_date: string | null
+          session_date: string
+          session_type: string
+          topics_covered: string
+        }
+        Insert: {
+          action_items?: string | null
+          created_at?: string
+          entrepreneur_id: string
+          id?: string
+          mentor_name: string
+          next_session_date?: string | null
+          session_date: string
+          session_type: string
+          topics_covered: string
+        }
+        Update: {
+          action_items?: string | null
+          created_at?: string
+          entrepreneur_id?: string
+          id?: string
+          mentor_name?: string
+          next_session_date?: string | null
+          session_date?: string
+          session_type?: string
+          topics_covered?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sep_mentoring_sessions_entrepreneur_id_fkey"
+            columns: ["entrepreneur_id"]
+            isOneToOne: false
+            referencedRelation: "sep_entrepreneurs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shgs: {
         Row: {
           address: string | null
@@ -1624,6 +1751,99 @@ export type Database = {
           },
         ]
       }
+      street_vendors: {
+        Row: {
+          aadhaar: string | null
+          business_type: string
+          created_at: string
+          created_by: string | null
+          customer_service_training_completed: boolean | null
+          daily_income_estimate: number | null
+          digital_id_issued: boolean | null
+          email: string | null
+          hygiene_training_completed: boolean | null
+          id: string
+          license_number: string | null
+          license_status: string | null
+          microfinance_institution: string | null
+          microfinance_linked: boolean | null
+          mobile: string
+          monthly_income_estimate: number | null
+          product_category: string
+          qr_code_enabled: boolean | null
+          qr_code_id: string | null
+          stall_number: string | null
+          status: string
+          updated_at: string
+          vending_location: string
+          vending_zone: string
+          vendor_id_card: string
+          vendor_name: string
+          ward_id: string
+          zone_id: string
+        }
+        Insert: {
+          aadhaar?: string | null
+          business_type: string
+          created_at?: string
+          created_by?: string | null
+          customer_service_training_completed?: boolean | null
+          daily_income_estimate?: number | null
+          digital_id_issued?: boolean | null
+          email?: string | null
+          hygiene_training_completed?: boolean | null
+          id?: string
+          license_number?: string | null
+          license_status?: string | null
+          microfinance_institution?: string | null
+          microfinance_linked?: boolean | null
+          mobile: string
+          monthly_income_estimate?: number | null
+          product_category: string
+          qr_code_enabled?: boolean | null
+          qr_code_id?: string | null
+          stall_number?: string | null
+          status?: string
+          updated_at?: string
+          vending_location: string
+          vending_zone: string
+          vendor_id_card: string
+          vendor_name: string
+          ward_id: string
+          zone_id: string
+        }
+        Update: {
+          aadhaar?: string | null
+          business_type?: string
+          created_at?: string
+          created_by?: string | null
+          customer_service_training_completed?: boolean | null
+          daily_income_estimate?: number | null
+          digital_id_issued?: boolean | null
+          email?: string | null
+          hygiene_training_completed?: boolean | null
+          id?: string
+          license_number?: string | null
+          license_status?: string | null
+          microfinance_institution?: string | null
+          microfinance_linked?: boolean | null
+          mobile?: string
+          monthly_income_estimate?: number | null
+          product_category?: string
+          qr_code_enabled?: boolean | null
+          qr_code_id?: string | null
+          stall_number?: string | null
+          status?: string
+          updated_at?: string
+          vending_location?: string
+          vending_zone?: string
+          vendor_id_card?: string
+          vendor_name?: string
+          ward_id?: string
+          zone_id?: string
+        }
+        Relationships: []
+      }
       training_participation: {
         Row: {
           attendance_percentage: number | null
@@ -1749,6 +1969,85 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      vendor_sales_records: {
+        Row: {
+          created_at: string
+          daily_sales: number
+          id: string
+          inventory_notes: string | null
+          payment_mode: string | null
+          sale_date: string
+          vendor_id: string
+        }
+        Insert: {
+          created_at?: string
+          daily_sales: number
+          id?: string
+          inventory_notes?: string | null
+          payment_mode?: string | null
+          sale_date: string
+          vendor_id: string
+        }
+        Update: {
+          created_at?: string
+          daily_sales?: number
+          id?: string
+          inventory_notes?: string | null
+          payment_mode?: string | null
+          sale_date?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_sales_records_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "street_vendors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vendor_training_records: {
+        Row: {
+          certificate_issued: boolean | null
+          completion_status: string | null
+          created_at: string
+          id: string
+          trainer_name: string | null
+          training_date: string
+          training_type: string
+          vendor_id: string
+        }
+        Insert: {
+          certificate_issued?: boolean | null
+          completion_status?: string | null
+          created_at?: string
+          id?: string
+          trainer_name?: string | null
+          training_date: string
+          training_type: string
+          vendor_id: string
+        }
+        Update: {
+          certificate_issued?: boolean | null
+          completion_status?: string | null
+          created_at?: string
+          id?: string
+          trainer_name?: string | null
+          training_date?: string
+          training_type?: string
+          vendor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendor_training_records_vendor_id_fkey"
+            columns: ["vendor_id"]
+            isOneToOne: false
+            referencedRelation: "street_vendors"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ward_head_locations: {
         Row: {
