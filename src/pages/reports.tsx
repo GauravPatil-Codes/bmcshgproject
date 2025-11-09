@@ -1,4 +1,4 @@
-import { FileText, Download, Calendar, RefreshCw, Search, Filter } from "lucide-react";
+import { FileText, Download, Calendar, RefreshCw, Search, Filter, FileSpreadsheet } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import jsPDF from "jspdf";
+import * as XLSX from "xlsx";
 
 const reportTypes = [
   { type: 'CRP_PERFORMANCE', name: 'CRP Performance Report', category: 'Performance' },
@@ -140,15 +142,82 @@ export default function ReportsPage() {
     generateReport.mutate({ reportType, periodStart, periodEnd });
   };
 
-  const handleDownloadReport = (report: any) => {
-    const dataStr = JSON.stringify(report.report_data, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${report.report_name}_${report.report_period}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+  const handleDownloadPDF = (report: any) => {
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 20;
+    let yPos = margin;
+
+    // Header
+    doc.setFontSize(20);
+    doc.setTextColor(0, 71, 133); // NMMC Primary color
+    doc.text(report.report_name, margin, yPos);
+    yPos += 10;
+
+    doc.setFontSize(10);
+    doc.setTextColor(100);
+    doc.text(`Period: ${report.report_period}`, margin, yPos);
+    yPos += 5;
+    doc.text(`Generated: ${new Date(report.created_at).toLocaleDateString()}`, margin, yPos);
+    yPos += 15;
+
+    // Report Data
+    doc.setFontSize(12);
+    doc.setTextColor(0);
+    
+    const reportData = report.report_data;
+    if (typeof reportData === 'object') {
+      Object.entries(reportData).forEach(([key, value]) => {
+        if (yPos > pageHeight - margin) {
+          doc.addPage();
+          yPos = margin;
+        }
+        
+        doc.setFont('helvetica', 'bold');
+        doc.text(`${key}:`, margin, yPos);
+        doc.setFont('helvetica', 'normal');
+        
+        const valueStr = typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
+        const lines = doc.splitTextToSize(valueStr, pageWidth - margin * 2 - 30);
+        
+        lines.forEach((line: string) => {
+          if (yPos > pageHeight - margin) {
+            doc.addPage();
+            yPos = margin;
+          }
+          doc.text(line, margin + 30, yPos);
+          yPos += 7;
+        });
+        yPos += 3;
+      });
+    }
+
+    doc.save(`${report.report_name}_${report.report_period}.pdf`);
+    toast({ title: "PDF Downloaded", description: "Report downloaded as PDF successfully" });
+  };
+
+  const handleDownloadExcel = (report: any) => {
+    const reportData = report.report_data;
+    const worksheet = XLSX.utils.json_to_sheet(
+      Array.isArray(reportData) ? reportData : [reportData]
+    );
+    
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Report Data");
+    
+    // Add metadata sheet
+    const metadata = [
+      { Field: "Report Name", Value: report.report_name },
+      { Field: "Period", Value: report.report_period },
+      { Field: "Generated", Value: new Date(report.created_at).toLocaleDateString() },
+      { Field: "Report Type", Value: report.report_type }
+    ];
+    const metaSheet = XLSX.utils.json_to_sheet(metadata);
+    XLSX.utils.book_append_sheet(workbook, metaSheet, "Metadata");
+    
+    XLSX.writeFile(workbook, `${report.report_name}_${report.report_period}.xlsx`);
+    toast({ title: "Excel Downloaded", description: "Report downloaded as Excel successfully" });
   };
 
   return (
@@ -341,14 +410,24 @@ export default function ReportsPage() {
                       <Calendar className="h-4 w-4 inline mr-1" />
                       Generated: {new Date(report.created_at).toLocaleDateString()}
                     </div>
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => handleDownloadReport(report)}
-                    >
-                      <Download className="mr-2 h-4 w-4" />
-                      Download
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => handleDownloadPDF(report)}
+                      >
+                        <FileText className="mr-2 h-4 w-4" />
+                        PDF
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => handleDownloadExcel(report)}
+                      >
+                        <FileSpreadsheet className="mr-2 h-4 w-4" />
+                        Excel
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>

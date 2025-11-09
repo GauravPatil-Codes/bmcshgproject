@@ -46,18 +46,30 @@ const SelfEmploymentProgram = () => {
       <Header />
       <div className="flex">
         <Sidebar />
-        <main className="flex-1 p-6 md:ml-64 mt-16">
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold text-foreground mb-2">
-              Self-Employment Programme (SEP)
-            </h1>
-            <p className="text-muted-foreground">
-              Group Enterprise Cluster Support & Individual Entrepreneur Development
-            </p>
-          </div>
+        <main className="flex-1 md:ml-64">
+          <div className="container py-8">
+            {/* Hero Section */}
+            <div className="mb-8 rounded-xl gradient-hero p-8 text-white shadow-primary">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <h1 className="text-3xl font-bold md:text-4xl">
+                    Self-Employment Programme (SEP)
+                  </h1>
+                  <p className="mt-2 text-lg text-white/90">
+                    Group Enterprise Cluster Support & Individual Entrepreneur Development
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 text-right">
+                  <div className="text-sm text-white/80">Target Achievement</div>
+                  <div className="text-4xl font-bold">{stats?.progress || 0}%</div>
+                  <div className="text-sm text-white/80">{stats?.total || 0} of {stats?.target || 500}</div>
+                </div>
+              </div>
+            </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-6">
-            <Card className="border-l-4 border-l-primary">
+            {/* Key Metrics */}
+            <div className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <Card className="border-l-4 border-l-primary shadow-primary hover:shadow-lg transition-smooth">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Total Entrepreneurs
@@ -72,7 +84,7 @@ const SelfEmploymentProgram = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-success">
+            <Card className="border-l-4 border-l-success shadow-md hover:shadow-lg transition-smooth">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Active Entrepreneurs
@@ -87,7 +99,7 @@ const SelfEmploymentProgram = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-secondary">
+            <Card className="border-l-4 border-l-secondary shadow-md hover:shadow-lg transition-smooth">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Seed Grants Approved
@@ -102,7 +114,7 @@ const SelfEmploymentProgram = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-accent">
+            <Card className="border-l-4 border-l-accent shadow-md hover:shadow-lg transition-smooth">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
                   Business Registered
@@ -116,10 +128,11 @@ const SelfEmploymentProgram = () => {
                 </p>
               </CardContent>
             </Card>
-          </div>
+            </div>
 
-          <Card>
-            <CardContent className="pt-6">
+            {/* Tabs Section */}
+            <Card className="border-primary/20 shadow-lg">
+              <CardContent className="pt-6">
               <Tabs value={activeTab} onValueChange={setActiveTab}>
                 <TabsList className="grid w-full grid-cols-2 mb-6">
                   <TabsTrigger value="overview">Entrepreneurs List</TabsTrigger>
@@ -134,8 +147,9 @@ const SelfEmploymentProgram = () => {
                   <SEPEntrepreneurForm onSuccess={() => setActiveTab("overview")} />
                 </TabsContent>
               </Tabs>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
         </main>
       </div>
     </div>
