@@ -143,6 +143,25 @@ export default function ReportsPage() {
     generateReport.mutate({ reportType, periodStart, periodEnd });
   };
 
+  // Helper function to format complex values for display
+  const formatValueForDisplay = (value: any): string => {
+    if (value === null || value === undefined) return '-';
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+      return String(value);
+    }
+    if (Array.isArray(value)) {
+      // Format arrays as comma-separated values
+      return value.map(v => formatValueForDisplay(v)).join(', ');
+    }
+    if (typeof value === 'object') {
+      // Format objects as key: value pairs
+      return Object.entries(value)
+        .map(([k, v]) => `${k}: ${formatValueForDisplay(v)}`)
+        .join(', ');
+    }
+    return String(value);
+  };
+
   const handleDownloadPDF = (report: any) => {
     const doc = new jsPDF();
     
@@ -173,7 +192,7 @@ export default function ReportsPage() {
           head: [columns.map(col => col.header)],
           body: reportData.map(row => columns.map(col => {
             const value = row[col.dataKey];
-            return value !== null && value !== undefined ? String(value) : '-';
+            return formatValueForDisplay(value);
           })),
           theme: 'striped',
           headStyles: { fillColor: [0, 71, 133], textColor: 255 },
@@ -183,26 +202,66 @@ export default function ReportsPage() {
         });
       }
     } else if (typeof reportData === 'object' && reportData !== null) {
-      // If data is an object, convert to key-value table
-      const dataArray = Object.entries(reportData).map(([key, value]) => ({
-        metric: key.replace(/_/g, ' ').toUpperCase(),
-        value: Array.isArray(value) || typeof value === 'object' 
-          ? JSON.stringify(value) 
-          : String(value ?? '-')
-      }));
+      // If data is an object, iterate through sections
+      Object.entries(reportData).forEach(([sectionKey, sectionValue], index) => {
+        const sectionTitle = sectionKey.replace(/_/g, ' ').toUpperCase();
+        
+        // Add section title
+        if (index > 0) startY += 10;
+        doc.setFontSize(12);
+        doc.setTextColor(0, 71, 133);
+        doc.text(sectionTitle, 14, startY);
+        startY += 7;
 
-      autoTable(doc, {
-        startY: startY,
-        head: [['METRIC', 'VALUE']],
-        body: dataArray.map(item => [item.metric, item.value]),
-        theme: 'striped',
-        headStyles: { fillColor: [0, 71, 133], textColor: 255 },
-        styles: { fontSize: 9, cellPadding: 3 },
-        columnStyles: {
-          0: { cellWidth: 80, fontStyle: 'bold' },
-          1: { cellWidth: 'auto' }
-        },
-        margin: { top: 45 }
+        if (Array.isArray(sectionValue) && sectionValue.length > 0) {
+          // Array of objects - create a table
+          const columns = Object.keys(sectionValue[0]).map(key => ({
+            header: key.replace(/_/g, ' ').toUpperCase(),
+            dataKey: key
+          }));
+
+          autoTable(doc, {
+            startY: startY,
+            head: [columns.map(col => col.header)],
+            body: sectionValue.map(row => columns.map(col => {
+              const value = row[col.dataKey];
+              return formatValueForDisplay(value);
+            })),
+            theme: 'striped',
+            headStyles: { fillColor: [0, 71, 133], textColor: 255 },
+            styles: { fontSize: 8, cellPadding: 2 },
+            margin: { left: 14 }
+          });
+          
+          // Update startY for next section
+          startY = (doc as any).lastAutoTable.finalY + 10;
+        } else if (typeof sectionValue === 'object' && sectionValue !== null) {
+          // Nested object - create key-value table
+          const dataArray = Object.entries(sectionValue).map(([key, value]) => [
+            key.replace(/_/g, ' ').toUpperCase(),
+            formatValueForDisplay(value)
+          ]);
+
+          autoTable(doc, {
+            startY: startY,
+            body: dataArray,
+            theme: 'striped',
+            styles: { fontSize: 9, cellPadding: 3 },
+            columnStyles: {
+              0: { cellWidth: 80, fontStyle: 'bold', fillColor: [240, 240, 240] },
+              1: { cellWidth: 'auto' }
+            },
+            margin: { left: 14 }
+          });
+          
+          startY = (doc as any).lastAutoTable.finalY + 10;
+        } else {
+          // Simple value
+          doc.setFontSize(9);
+          doc.setTextColor(60);
+          doc.text(formatValueForDisplay(sectionValue), 14, startY);
+          startY += 7;
+        }
       });
     }
 
@@ -212,12 +271,51 @@ export default function ReportsPage() {
 
   const handleDownloadExcel = (report: any) => {
     const reportData = report.report_data;
-    const worksheet = XLSX.utils.json_to_sheet(
-      Array.isArray(reportData) ? reportData : [reportData]
-    );
-    
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Report Data");
+    
+    // Helper function to flatten nested data for Excel
+    const flattenForExcel = (data: any): any[] => {
+      if (Array.isArray(data)) {
+        return data.map(row => {
+          const flatRow: any = {};
+          Object.entries(row).forEach(([key, value]) => {
+            flatRow[key] = formatValueForDisplay(value);
+          });
+          return flatRow;
+        });
+      }
+      return [data];
+    };
+
+    // Process report data
+    if (Array.isArray(reportData)) {
+      const flattened = flattenForExcel(reportData);
+      const worksheet = XLSX.utils.json_to_sheet(flattened);
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Report Data");
+    } else if (typeof reportData === 'object' && reportData !== null) {
+      // Create separate sheets for each section
+      Object.entries(reportData).forEach(([sectionKey, sectionValue]) => {
+        const sheetName = sectionKey.substring(0, 31); // Excel sheet name limit
+        
+        if (Array.isArray(sectionValue) && sectionValue.length > 0) {
+          const flattened = flattenForExcel(sectionValue);
+          const worksheet = XLSX.utils.json_to_sheet(flattened);
+          XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+        } else if (typeof sectionValue === 'object' && sectionValue !== null) {
+          const kvData = Object.entries(sectionValue).map(([key, value]) => ({
+            Metric: key.replace(/_/g, ' ').toUpperCase(),
+            Value: formatValueForDisplay(value)
+          }));
+          const worksheet = XLSX.utils.json_to_sheet(kvData);
+          XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+        } else {
+          const worksheet = XLSX.utils.json_to_sheet([
+            { Metric: sectionKey.replace(/_/g, ' ').toUpperCase(), Value: formatValueForDisplay(sectionValue) }
+          ]);
+          XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+        }
+      });
+    }
     
     // Add metadata sheet
     const metadata = [
