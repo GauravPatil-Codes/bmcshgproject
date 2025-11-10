@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
 
 const reportTypes = [
@@ -144,52 +145,64 @@ export default function ReportsPage() {
 
   const handleDownloadPDF = (report: any) => {
     const doc = new jsPDF();
-    const pageWidth = doc.internal.pageSize.getWidth();
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const margin = 20;
-    let yPos = margin;
-
+    
     // Header
     doc.setFontSize(20);
     doc.setTextColor(0, 71, 133); // NMMC Primary color
-    doc.text(report.report_name, margin, yPos);
-    yPos += 10;
-
+    doc.text(report.report_name, 14, 20);
+    
     doc.setFontSize(10);
     doc.setTextColor(100);
-    doc.text(`Period: ${report.report_period}`, margin, yPos);
-    yPos += 5;
-    doc.text(`Generated: ${new Date(report.created_at).toLocaleDateString()}`, margin, yPos);
-    yPos += 15;
+    doc.text(`Period: ${report.report_period}`, 14, 28);
+    doc.text(`Generated: ${new Date(report.created_at).toLocaleDateString()}`, 14, 33);
 
-    // Report Data
-    doc.setFontSize(12);
-    doc.setTextColor(0);
-    
+    // Report Data as Tables
     const reportData = report.report_data;
-    if (typeof reportData === 'object') {
-      Object.entries(reportData).forEach(([key, value]) => {
-        if (yPos > pageHeight - margin) {
-          doc.addPage();
-          yPos = margin;
-        }
-        
-        doc.setFont('helvetica', 'bold');
-        doc.text(`${key}:`, margin, yPos);
-        doc.setFont('helvetica', 'normal');
-        
-        const valueStr = typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
-        const lines = doc.splitTextToSize(valueStr, pageWidth - margin * 2 - 30);
-        
-        lines.forEach((line: string) => {
-          if (yPos > pageHeight - margin) {
-            doc.addPage();
-            yPos = margin;
-          }
-          doc.text(line, margin + 30, yPos);
-          yPos += 7;
+    let startY = 45;
+
+    if (Array.isArray(reportData)) {
+      // If data is an array, create a table
+      if (reportData.length > 0) {
+        const columns = Object.keys(reportData[0]).map(key => ({
+          header: key.replace(/_/g, ' ').toUpperCase(),
+          dataKey: key
+        }));
+
+        autoTable(doc, {
+          startY: startY,
+          head: [columns.map(col => col.header)],
+          body: reportData.map(row => columns.map(col => {
+            const value = row[col.dataKey];
+            return value !== null && value !== undefined ? String(value) : '-';
+          })),
+          theme: 'striped',
+          headStyles: { fillColor: [0, 71, 133], textColor: 255 },
+          styles: { fontSize: 8, cellPadding: 2 },
+          columnStyles: {},
+          margin: { top: 45 }
         });
-        yPos += 3;
+      }
+    } else if (typeof reportData === 'object' && reportData !== null) {
+      // If data is an object, convert to key-value table
+      const dataArray = Object.entries(reportData).map(([key, value]) => ({
+        metric: key.replace(/_/g, ' ').toUpperCase(),
+        value: Array.isArray(value) || typeof value === 'object' 
+          ? JSON.stringify(value) 
+          : String(value ?? '-')
+      }));
+
+      autoTable(doc, {
+        startY: startY,
+        head: [['METRIC', 'VALUE']],
+        body: dataArray.map(item => [item.metric, item.value]),
+        theme: 'striped',
+        headStyles: { fillColor: [0, 71, 133], textColor: 255 },
+        styles: { fontSize: 9, cellPadding: 3 },
+        columnStyles: {
+          0: { cellWidth: 80, fontStyle: 'bold' },
+          1: { cellWidth: 'auto' }
+        },
+        margin: { top: 45 }
       });
     }
 

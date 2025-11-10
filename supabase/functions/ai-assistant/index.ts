@@ -60,38 +60,79 @@ serve(async (req) => {
     // Fetch relevant data based on query context
     let contextData = '';
 
-    // Fetch statistics
+    // Fetch comprehensive statistics
     const { data: shgStats } = await supabase.from('shgs').select('count');
     const { data: memberStats } = await supabase.from('members').select('count');
     const { data: alfStats } = await supabase.from('alf').select('count');
     const { data: clfStats } = await supabase.from('clf').select('count');
+    const { data: sepStats } = await supabase.from('sep_entrepreneurs').select('count');
+    const { data: vendorStats } = await supabase.from('street_vendors').select('count');
+
+    // BPL/APL Statistics
+    const { data: bplMembers } = await supabase
+      .from('members')
+      .select('count')
+      .eq('ration_card_type', 'BPL');
+    
+    const { data: aplMembers } = await supabase
+      .from('members')
+      .select('count')
+      .eq('ration_card_type', 'APL');
+
+    // Caste statistics
+    const { data: casteBreakdown } = await supabase
+      .from('members')
+      .select('caste, count');
+
+    // Scheme utilization
+    const { data: schemeData } = await supabase
+      .from('member_baseline_surveys')
+      .select('availed_govt_schemes, interested_schemes');
 
     // Fetch sample data from key tables for context
     const { data: recentSHGs } = await supabase
       .from('shgs')
-      .select('shg_name, zone, ward, status, formation_date, current_savings_amount')
+      .select('shg_name, zone, ward, status, formation_date, current_savings_amount, bank_loan_amount, internal_lending_active')
       .order('created_at', { ascending: false })
-      .limit(10);
+      .limit(15);
 
     const { data: recentMembers } = await supabase
       .from('members')
-      .select('member_name, caste, education_level, occupation, join_date')
+      .select('member_name, caste, education_level, occupation, ration_card_type, aadhar_number, join_date, monthly_income')
       .order('created_at', { ascending: false })
-      .limit(10);
+      .limit(15);
 
     const { data: baselineSurveys } = await supabase
       .from('baseline_surveys')
-      .select('shg_name, zone, ward, has_bank_account, number_of_members, survey_date')
+      .select('shg_name, zone, ward, has_bank_account, number_of_members, survey_date, has_bank_loan, bank_loan_amount, internal_lending_started')
       .order('created_at', { ascending: false })
-      .limit(10);
+      .limit(15);
 
     const { data: trainings } = await supabase
       .from('training_sessions')
-      .select('training_name, training_type, start_date, participants_enrolled, participants_completed')
+      .select('training_name, training_type, start_date, participants_enrolled, participants_completed, completion_rate')
       .order('start_date', { ascending: false })
+      .limit(15);
+
+    const { data: memberBaselineSurveys } = await supabase
+      .from('member_baseline_surveys')
+      .select('family_income, family_expenses, has_bank_account, currently_employed, monthly_personal_income, has_business, availed_govt_schemes, interested_schemes')
+      .order('created_at', { ascending: false })
       .limit(10);
 
-    // Build context
+    const { data: sepEntrepreneurs } = await supabase
+      .from('sep_entrepreneurs')
+      .select('entrepreneur_name, support_type, enterprise_type, dpr_status, seed_grant_status, zone_id, ward_id')
+      .order('created_at', { ascending: false })
+      .limit(10);
+
+    const { data: vendors } = await supabase
+      .from('street_vendors')
+      .select('vendor_name, business_type, product_category, vending_zone, license_status, qr_code_enabled, digital_id_issued')
+      .order('created_at', { ascending: false })
+      .limit(10);
+
+    // Build comprehensive context
     contextData = `
 # NMMC SHG Portal Database Context
 
@@ -100,11 +141,20 @@ serve(async (req) => {
 - Total Members: ${memberStats?.[0]?.count || 0}
 - Total ALFs: ${alfStats?.[0]?.count || 0}
 - Total CLFs: ${clfStats?.[0]?.count || 0}
+- Total SEP Entrepreneurs: ${sepStats?.[0]?.count || 0}
+- Total Street Vendors: ${vendorStats?.[0]?.count || 0}
+
+## BPL/APL Breakdown:
+- BPL Members: ${bplMembers?.[0]?.count || 0}
+- APL Members: ${aplMembers?.[0]?.count || 0}
+
+## Caste Distribution:
+${JSON.stringify(casteBreakdown, null, 2)}
 
 ## Recent SHGs (Sample):
 ${JSON.stringify(recentSHGs, null, 2)}
 
-## Recent Members (Sample):
+## Recent Members (Sample - includes BPL/APL status):
 ${JSON.stringify(recentMembers, null, 2)}
 
 ## Recent Baseline Surveys:
@@ -113,50 +163,79 @@ ${JSON.stringify(baselineSurveys, null, 2)}
 ## Recent Training Sessions:
 ${JSON.stringify(trainings, null, 2)}
 
-## Available Data Tables:
-- shgs: SHG information including formation dates, savings, compliance, performance
-- members: Member details including demographics, education, occupation, caste
-- baseline_surveys: Comprehensive baseline survey data
-- training_sessions: Training programs and participation
+## Member Baseline Surveys (Financial & Schemes):
+${JSON.stringify(memberBaselineSurveys, null, 2)}
+
+## SEP Entrepreneurs:
+${JSON.stringify(sepEntrepreneurs, null, 2)}
+
+## Street Vendors:
+${JSON.stringify(vendors, null, 2)}
+
+## Government Schemes Data:
+${JSON.stringify(schemeData?.slice(0, 10), null, 2)}
+
+## Available Data Tables with Full Access:
+- shgs: SHG formation, savings, loans, compliance, performance, geographic data
+- members: Complete member demographics including BPL/APL status, caste, education, occupation, income, Aadhar
+- baseline_surveys: Comprehensive SHG baseline including banking, lending, training
+- member_baseline_surveys: Individual member financial status, schemes availed/interested, employment, business
+- training_sessions: Training programs, participation, completion rates
+- training_participation: Individual training attendance and certification
 - alf: Area Level Federation information
 - clf: City Level Federation information
+- sep_entrepreneurs: Self-employment program beneficiaries, DPR status, seed grants
+- street_vendors: Vendor formalization, licenses, QR codes, digital IDs, sales
+- vendor_sales_records: Daily sales tracking
+- vendor_training_records: Vendor training completion
 - products: Marketplace products
 - library_resources: Training materials and resources
+- licenses: Licensing compliance for entities
 - generated_reports: System-generated reports
 - crp_locations: CRP field staff locations and activities
+- profiles: User profiles with zone/ward assignments
 
 ## Key Fields for Analysis:
-- Demographic: caste, religion, education_level, occupation, marital_status
-- Financial: savings_amount, loans_received, bank_loan_amount, current_savings_amount
-- Geographic: zone, ward
-- Performance: status, attendance_rate, compliance metrics
-- Capacity Building: training_participation, skills_certified, vocational_courses
+- Demographic: caste, religion, education_level, occupation, marital_status, ration_card_type (BPL/APL)
+- Financial: family_income, monthly_income, savings_amount, loans_received, bank_loan_amount, has_business
+- Geographic: zone, ward, vending_zone, coverage_area
+- Performance: status, attendance_rate, compliance metrics, completion_rate
+- Capacity Building: training_participation, skills_certified, vocational_courses, skill_training_completed
+- Schemes: availed_govt_schemes, interested_schemes, social_security_schemes
+- Livelihood: currently_employed, has_business, enterprise_type, business_type
 `;
 
-    const systemPrompt = `You are an AI assistant for the NMMC SHG (Self Help Group) Management Portal. You have access to comprehensive data about SHGs, members, federations, training programs, and all portal activities.
+    const systemPrompt = `You are an AI assistant for the NMMC SHG (Self Help Group) Management Portal. You have COMPLETE ACCESS to all database tables and comprehensive data about SHGs, members, federations, training programs, SEP entrepreneurs, street vendors, and all portal activities.
 
 Your role is to:
 1. Analyze data and provide actionable insights for policy making and decision making
 2. Generate reports and summaries based on available data
-3. Answer queries about capacity building, demographics, financial performance, and program effectiveness
+3. Answer ANY queries about the data including BPL/APL members, scheme utilization, lending, baseline surveys, demographics, financial performance, and program effectiveness
 4. Highlight key trends, patterns, and areas requiring attention
 5. Provide data-driven recommendations for program improvement
+6. Answer specific questions like "how many BPL members", "who accessed scheme X", "lending statistics", etc.
 
-You have access to data including:
-- SHG information (formation, savings, compliance, performance)
-- Member demographics (caste, education, occupation, skills)
-- Baseline surveys and assessments
+You have FULL ACCESS to data including:
+- SHG information (formation, savings, compliance, performance, lending)
+- Member demographics (caste, education, occupation, BPL/APL status, income)
+- Baseline surveys (SHG-level and member-level with financial & scheme data)
 - Training programs and completion rates
 - Federation structures (ALF, CLF)
+- SEP Entrepreneurs (self-employment support)
+- Street Vendors (formalization, licensing, sales)
 - Geographic distribution (zones, wards)
-- Financial metrics (savings, loans, revolving funds)
+- Financial metrics (savings, loans, revolving funds, income)
+- Government scheme utilization and interest
+- Licensing and compliance data
 
 When answering:
-- Be specific and cite data when possible
-- Provide actionable insights
+- Be specific and cite exact numbers from the data
+- Use the sample data provided to give accurate counts and statistics
+- Provide actionable insights with supporting data
 - Highlight both achievements and areas for improvement
 - Suggest data-driven interventions
-- Format responses clearly with headings and bullet points when appropriate
+- Format responses clearly with headings, bullet points, and tables when appropriate
+- When asked about specific groups (BPL, scheme beneficiaries, etc.), reference the actual data provided
 
 Current Database Context:
 ${contextData}`;
